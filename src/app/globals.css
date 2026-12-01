@@ -120,11 +120,172 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
-    }
+  }
+  html {
+    @apply font-sans scroll-smooth;
+  }
   body {
     @apply bg-background text-foreground;
-    }
+  }
+}
+
+@keyframes gallery-scroll-up {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes gallery-scroll-down {
+  from {
+    transform: translateY(-50%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.hero-gallery {
+  position: relative;
+  height: 535px;
+  margin-top: 5px;
+  isolation: isolate;
+}
+
+.hero-gallery-viewport {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  perspective: 1200px;
+  perspective-origin: 50% 0%;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.12) 12%,
+    rgba(0, 0, 0, 0.6) 26%,
+    #000 38%,
+    #000 54%,
+    rgba(0, 0, 0, 0.55) 70%,
+    rgba(0, 0, 0, 0.12) 88%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.12) 12%,
+    rgba(0, 0, 0, 0.6) 26%,
+    #000 38%,
+    #000 54%,
+    rgba(0, 0, 0, 0.55) 70%,
+    rgba(0, 0, 0, 0.12) 88%,
+    transparent 100%
+  );
+}
+
+.hero-gallery-plane {
+  position: absolute;
+  top: -170px;
+  left: 50%;
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  width: max-content;
+  transform: translateX(-50%) rotateX(25deg) rotateY(-5deg) rotateZ(-10deg);
+  transform-origin: 50% 30%;
+}
+
+.hero-gallery-column {
+  flex: 0 0 385px;
+  width: 385px;
+  animation: gallery-scroll-up var(--gallery-duration, 42s) linear infinite;
+  animation-delay: var(--gallery-delay, 0s);
+  will-change: transform;
+}
+
+.hero-gallery-column-down {
+  animation-name: gallery-scroll-down;
+}
+
+.hero-gallery-group {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding-bottom: 22px;
+}
+
+.hero-gallery-card {
+  position: relative;
+  overflow: hidden;
+  flex: none;
+  aspect-ratio: 640 / 440;
+  border-radius: 12px;
+  border: 1px solid color-mix(in oklch, var(--foreground) 12%, transparent);
+  background: var(--card);
+  box-shadow: 0 6px 30px rgb(0 0 0 / 0.21);
+}
+
+.hero-gallery-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+
+@media (min-width: 1700px) {
+  .hero-gallery {
+    height: 600px;
+  }
+  .hero-gallery-column {
+    flex-basis: 455px;
+    width: 455px;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero-gallery {
+    height: 480px;
+  }
+  .hero-gallery-column {
+    flex-basis: 330px;
+    width: 330px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-gallery {
+    height: 420px;
+    margin-top: 12px;
+  }
+  .hero-gallery-plane {
+    top: -110px;
+    gap: 15px;
+    transform: translateX(-50%) rotateX(22deg) rotateY(-5deg) rotateZ(-12deg);
+  }
+  .hero-gallery-column {
+    flex-basis: 260px;
+    width: 260px;
+  }
+  .hero-gallery-group {
+    gap: 15px;
+    padding-bottom: 15px;
+  }
+  .hero-gallery-card {
+    border-radius: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
   html {
-    @apply font-sans;
-    }
+    scroll-behavior: auto;
+  }
+  .hero-gallery-column {
+    animation: none;
+    will-change: auto;
+  }
+  .hero-gallery-column:nth-child(2n) {
+    transform: translateY(-120px);
+  }
 }
