@@ -1,6 +1,13 @@
 {
   "version": 2,
   "skills": {
+    "documentation-writer": {
+      "source": "github/awesome-copilot",
+      "commit": "c6c7ee0fccacd621aa968a4aa2a486caafe6e794",
+      "sourceType": "github",
+      "skillPath": "skills/documentation-writer/SKILL.md",
+      "computedHash": "b2de0a266264b7a994d9bf1b771d3b35ab3780d16ccd658ffceb2936d3df1db6"
+    },
     "shadcn": {
       "source": "shadcn-ui/ui",
       "commit": "c1ead5c92572ce6e95dc7bb3221feaf2b3aa59a7",
