@@ -13,7 +13,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
-import { ChevronsUpDownIcon, CheckIcon, TicketsPlane } from "lucide-react"
+import { ChevronsUpDownIcon, CheckIcon, Compass } from "lucide-react"
 
 export function VersionSwitcher({
   versions,
@@ -36,7 +36,7 @@ export function VersionSwitcher({
             }
           >
             <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
-              <TicketsPlane className="size-4" />
+              <Compass className="size-4" />
             </div>
             <div className="flex flex-col gap-0.5 leading-none">
               <span className="font-medium">Planejador de Viagens</span>
