@@ -1,0 +1,5593 @@
+[
+  {
+    "id": "collection.accounts.create",
+    "label": "Create collection accounts",
+    "operationClass": "additive",
+    "precheck": [
+      {
+        "description": "collection accounts does not exist",
+        "source": {
+          "kind": "listCollections"
+        },
+        "filter": {
+          "kind": "field",
+          "field": "name",
+          "op": "$eq",
+          "value": "accounts"
+        },
+        "expect": "notExists",
+        "object": "collection \"accounts\""
+      }
+    ],
+    "execute": [
+      {
+        "description": "create collection accounts",
+        "command": {
+          "kind": "createCollection",
+          "collection": "accounts",
+          "validator": {
+            "$jsonSchema": {
+              "additionalProperties": false,
+              "bsonType": "object",
+              "properties": {
+                "_id": {
+                  "bsonType": "objectId"
+                },
+                "access_token": {
+                  "bsonType": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "expires_at": {
+                  "bsonType": [
+                    "null",
+                    "int"
+                  ]
+                },
+                "id_token": {
+                  "bsonType": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "provider": {
+                  "bsonType": "string"
+                },
+                "providerAccountId": {
+                  "bsonType": "string"
+                },
+                "refresh_token": {
+                  "bsonType": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "scope": {
+                  "bsonType": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "session_state": {
+                  "bsonType": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "token_type": {
+                  "bsonType": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "type": {
+                  "bsonType": "string"
+                },
+                "userId": {
+                  "bsonType": "objectId"
+                }
+              },
+              "required": [
+                "_id",
+                "provider",
+                "providerAccountId",
+                "type",
+                "userId"
+              ]
+            }
+          },
+          "validationLevel": "strict",
+          "validationAction": "error"
+        }
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "collection accounts exists with the options it is created with",
+        "source": {
+          "kind": "listCollections"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "name",
+              "op": "$eq",
+              "value": "accounts"
+            },
+            {
+              "kind": "field",
+              "field": "type",
+              "op": "$eq",
+              "value": "collection"
+            },
+            {
+              "kind": "field",
+              "field": "options.validator",
+              "op": "$eq",
+              "value": {
+                "$jsonSchema": {
+                  "additionalProperties": false,
+                  "bsonType": "object",
+                  "properties": {
+                    "_id": {
+                      "bsonType": "objectId"
+                    },
+                    "access_token": {
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "expires_at": {
+                      "bsonType": [
+                        "null",
+                        "int"
+                      ]
+                    },
+                    "id_token": {
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "provider": {
+                      "bsonType": "string"
+                    },
+                    "providerAccountId": {
+                      "bsonType": "string"
+                    },
+                    "refresh_token": {
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "scope": {
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "session_state": {
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "token_type": {
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "type": {
+                      "bsonType": "string"
+                    },
+                    "userId": {
+                      "bsonType": "objectId"
+                    }
+                  },
+                  "required": [
+                    "_id",
+                    "provider",
+                    "providerAccountId",
+                    "type",
+                    "userId"
+                  ]
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "field": "options.validationLevel",
+              "op": "$eq",
+              "value": "strict"
+            },
+            {
+              "kind": "field",
+              "field": "options.validationAction",
+              "op": "$eq",
+              "value": "error"
+            },
+            {
+              "kind": "exists",
+              "field": "options.capped",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.size",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.max",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.timeseries",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.collation",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.changeStreamPreAndPostImages",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.clusteredIndex",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.viewOn",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.pipeline",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.expireAfterSeconds",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.storageEngine",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.indexOptionDefaults",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.encryptedFields",
+              "exists": false
+            }
+          ]
+        },
+        "expect": "exists",
+        "object": "collection \"accounts\""
+      }
+    ]
+  },
+  {
+    "id": "collection.checklist_items.create",
+    "label": "Create collection checklist_items",
+    "operationClass": "additive",
+    "precheck": [
+      {
+        "description": "collection checklist_items does not exist",
+        "source": {
+          "kind": "listCollections"
+        },
+        "filter": {
+          "kind": "field",
+          "field": "name",
+          "op": "$eq",
+          "value": "checklist_items"
+        },
+        "expect": "notExists",
+        "object": "collection \"checklist_items\""
+      }
+    ],
+    "execute": [
+      {
+        "description": "create collection checklist_items",
+        "command": {
+          "kind": "createCollection",
+          "collection": "checklist_items",
+          "validator": {
+            "$jsonSchema": {
+              "additionalProperties": false,
+              "bsonType": "object",
+              "properties": {
+                "_id": {
+                  "bsonType": "objectId"
+                },
+                "assignedToId": {
+                  "bsonType": [
+                    "null",
+                    "objectId"
+                  ]
+                },
+                "createdAt": {
+                  "bsonType": "date"
+                },
+                "group": {
+                  "bsonType": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "isCompleted": {
+                  "bsonType": "bool"
+                },
+                "order": {
+                  "bsonType": "int"
+                },
+                "title": {
+                  "bsonType": "string"
+                },
+                "tripId": {
+                  "bsonType": "objectId"
+                },
+                "updatedAt": {
+                  "bsonType": "date"
+                }
+              },
+              "required": [
+                "_id",
+                "createdAt",
+                "isCompleted",
+                "order",
+                "title",
+                "tripId",
+                "updatedAt"
+              ]
+            }
+          },
+          "validationLevel": "strict",
+          "validationAction": "error"
+        }
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "collection checklist_items exists with the options it is created with",
+        "source": {
+          "kind": "listCollections"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "name",
+              "op": "$eq",
+              "value": "checklist_items"
+            },
+            {
+              "kind": "field",
+              "field": "type",
+              "op": "$eq",
+              "value": "collection"
+            },
+            {
+              "kind": "field",
+              "field": "options.validator",
+              "op": "$eq",
+              "value": {
+                "$jsonSchema": {
+                  "additionalProperties": false,
+                  "bsonType": "object",
+                  "properties": {
+                    "_id": {
+                      "bsonType": "objectId"
+                    },
+                    "assignedToId": {
+                      "bsonType": [
+                        "null",
+                        "objectId"
+                      ]
+                    },
+                    "createdAt": {
+                      "bsonType": "date"
+                    },
+                    "group": {
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "isCompleted": {
+                      "bsonType": "bool"
+                    },
+                    "order": {
+                      "bsonType": "int"
+                    },
+                    "title": {
+                      "bsonType": "string"
+                    },
+                    "tripId": {
+                      "bsonType": "objectId"
+                    },
+                    "updatedAt": {
+                      "bsonType": "date"
+                    }
+                  },
+                  "required": [
+                    "_id",
+                    "createdAt",
+                    "isCompleted",
+                    "order",
+                    "title",
+                    "tripId",
+                    "updatedAt"
+                  ]
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "field": "options.validationLevel",
+              "op": "$eq",
+              "value": "strict"
+            },
+            {
+              "kind": "field",
+              "field": "options.validationAction",
+              "op": "$eq",
+              "value": "error"
+            },
+            {
+              "kind": "exists",
+              "field": "options.capped",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.size",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.max",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.timeseries",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.collation",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.changeStreamPreAndPostImages",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.clusteredIndex",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.viewOn",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.pipeline",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.expireAfterSeconds",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.storageEngine",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.indexOptionDefaults",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.encryptedFields",
+              "exists": false
+            }
+          ]
+        },
+        "expect": "exists",
+        "object": "collection \"checklist_items\""
+      }
+    ]
+  },
+  {
+    "id": "collection.expenses.create",
+    "label": "Create collection expenses",
+    "operationClass": "additive",
+    "precheck": [
+      {
+        "description": "collection expenses does not exist",
+        "source": {
+          "kind": "listCollections"
+        },
+        "filter": {
+          "kind": "field",
+          "field": "name",
+          "op": "$eq",
+          "value": "expenses"
+        },
+        "expect": "notExists",
+        "object": "collection \"expenses\""
+      }
+    ],
+    "execute": [
+      {
+        "description": "create collection expenses",
+        "command": {
+          "kind": "createCollection",
+          "collection": "expenses",
+          "validator": {
+            "$jsonSchema": {
+              "additionalProperties": false,
+              "bsonType": "object",
+              "properties": {
+                "_id": {
+                  "bsonType": "objectId"
+                },
+                "amountCents": {
+                  "bsonType": "int"
+                },
+                "category": {
+                  "bsonType": "string",
+                  "enum": [
+                    "flight",
+                    "accommodation",
+                    "food",
+                    "transport",
+                    "activity",
+                    "shopping",
+                    "other"
+                  ]
+                },
+                "createdAt": {
+                  "bsonType": "date"
+                },
+                "currency": {
+                  "bsonType": "string"
+                },
+                "itineraryItemId": {
+                  "bsonType": [
+                    "null",
+                    "objectId"
+                  ]
+                },
+                "notes": {
+                  "bsonType": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "paidById": {
+                  "bsonType": "objectId"
+                },
+                "spentAt": {
+                  "bsonType": "date"
+                },
+                "title": {
+                  "bsonType": "string"
+                },
+                "tripId": {
+                  "bsonType": "objectId"
+                },
+                "updatedAt": {
+                  "bsonType": "date"
+                }
+              },
+              "required": [
+                "_id",
+                "amountCents",
+                "category",
+                "createdAt",
+                "currency",
+                "paidById",
+                "spentAt",
+                "title",
+                "tripId",
+                "updatedAt"
+              ]
+            }
+          },
+          "validationLevel": "strict",
+          "validationAction": "error"
+        }
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "collection expenses exists with the options it is created with",
+        "source": {
+          "kind": "listCollections"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "name",
+              "op": "$eq",
+              "value": "expenses"
+            },
+            {
+              "kind": "field",
+              "field": "type",
+              "op": "$eq",
+              "value": "collection"
+            },
+            {
+              "kind": "field",
+              "field": "options.validator",
+              "op": "$eq",
+              "value": {
+                "$jsonSchema": {
+                  "additionalProperties": false,
+                  "bsonType": "object",
+                  "properties": {
+                    "_id": {
+                      "bsonType": "objectId"
+                    },
+                    "amountCents": {
+                      "bsonType": "int"
+                    },
+                    "category": {
+                      "bsonType": "string",
+                      "enum": [
+                        "flight",
+                        "accommodation",
+                        "food",
+                        "transport",
+                        "activity",
+                        "shopping",
+                        "other"
+                      ]
+                    },
+                    "createdAt": {
+                      "bsonType": "date"
+                    },
+                    "currency": {
+                      "bsonType": "string"
+                    },
+                    "itineraryItemId": {
+                      "bsonType": [
+                        "null",
+                        "objectId"
+                      ]
+                    },
+                    "notes": {
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "paidById": {
+                      "bsonType": "objectId"
+                    },
+                    "spentAt": {
+                      "bsonType": "date"
+                    },
+                    "title": {
+                      "bsonType": "string"
+                    },
+                    "tripId": {
+                      "bsonType": "objectId"
+                    },
+                    "updatedAt": {
+                      "bsonType": "date"
+                    }
+                  },
+                  "required": [
+                    "_id",
+                    "amountCents",
+                    "category",
+                    "createdAt",
+                    "currency",
+                    "paidById",
+                    "spentAt",
+                    "title",
+                    "tripId",
+                    "updatedAt"
+                  ]
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "field": "options.validationLevel",
+              "op": "$eq",
+              "value": "strict"
+            },
+            {
+              "kind": "field",
+              "field": "options.validationAction",
+              "op": "$eq",
+              "value": "error"
+            },
+            {
+              "kind": "exists",
+              "field": "options.capped",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.size",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.max",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.timeseries",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.collation",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.changeStreamPreAndPostImages",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.clusteredIndex",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.viewOn",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.pipeline",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.expireAfterSeconds",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.storageEngine",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.indexOptionDefaults",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.encryptedFields",
+              "exists": false
+            }
+          ]
+        },
+        "expect": "exists",
+        "object": "collection \"expenses\""
+      }
+    ]
+  },
+  {
+    "id": "collection.itinerary_items.create",
+    "label": "Create collection itinerary_items",
+    "operationClass": "additive",
+    "precheck": [
+      {
+        "description": "collection itinerary_items does not exist",
+        "source": {
+          "kind": "listCollections"
+        },
+        "filter": {
+          "kind": "field",
+          "field": "name",
+          "op": "$eq",
+          "value": "itinerary_items"
+        },
+        "expect": "notExists",
+        "object": "collection \"itinerary_items\""
+      }
+    ],
+    "execute": [
+      {
+        "description": "create collection itinerary_items",
+        "command": {
+          "kind": "createCollection",
+          "collection": "itinerary_items",
+          "validator": {
+            "$jsonSchema": {
+              "additionalProperties": false,
+              "bsonType": "object",
+              "properties": {
+                "_id": {
+                  "bsonType": "objectId"
+                },
+                "bookingCode": {
+                  "bsonType": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "bookingUrl": {
+                  "bsonType": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "category": {
+                  "bsonType": "string",
+                  "enum": [
+                    "flight",
+                    "accommodation",
+                    "activity",
+                    "food",
+                    "transport",
+                    "other"
+                  ]
+                },
+                "createdAt": {
+                  "bsonType": "date"
+                },
+                "createdById": {
+                  "bsonType": "objectId"
+                },
+                "currency": {
+                  "bsonType": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "dayDate": {
+                  "bsonType": "date"
+                },
+                "endTime": {
+                  "bsonType": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "estimatedCostCents": {
+                  "bsonType": [
+                    "null",
+                    "int"
+                  ]
+                },
+                "isConfirmed": {
+                  "bsonType": "bool"
+                },
+                "location": {
+                  "oneOf": [
+                    {
+                      "bsonType": "null"
+                    },
+                    {
+                      "additionalProperties": false,
+                      "bsonType": "object",
+                      "properties": {
+                        "address": {
+                          "bsonType": [
+                            "null",
+                            "string"
+                          ]
+                        },
+                        "city": {
+                          "bsonType": [
+                            "null",
+                            "string"
+                          ]
+                        },
+                        "country": {
+                          "bsonType": [
+                            "null",
+                            "string"
+                          ]
+                        },
+                        "latitude": {
+                          "bsonType": [
+                            "null",
+                            "double"
+                          ]
+                        },
+                        "longitude": {
+                          "bsonType": [
+                            "null",
+                            "double"
+                          ]
+                        },
+                        "name": {
+                          "bsonType": "string"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    }
+                  ]
+                },
+                "notes": {
+                  "bsonType": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "order": {
+                  "bsonType": "int"
+                },
+                "startTime": {
+                  "bsonType": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "title": {
+                  "bsonType": "string"
+                },
+                "tripId": {
+                  "bsonType": "objectId"
+                },
+                "updatedAt": {
+                  "bsonType": "date"
+                }
+              },
+              "required": [
+                "_id",
+                "category",
+                "createdAt",
+                "createdById",
+                "dayDate",
+                "isConfirmed",
+                "order",
+                "title",
+                "tripId",
+                "updatedAt"
+              ]
+            }
+          },
+          "validationLevel": "strict",
+          "validationAction": "error"
+        }
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "collection itinerary_items exists with the options it is created with",
+        "source": {
+          "kind": "listCollections"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "name",
+              "op": "$eq",
+              "value": "itinerary_items"
+            },
+            {
+              "kind": "field",
+              "field": "type",
+              "op": "$eq",
+              "value": "collection"
+            },
+            {
+              "kind": "field",
+              "field": "options.validator",
+              "op": "$eq",
+              "value": {
+                "$jsonSchema": {
+                  "additionalProperties": false,
+                  "bsonType": "object",
+                  "properties": {
+                    "_id": {
+                      "bsonType": "objectId"
+                    },
+                    "bookingCode": {
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "bookingUrl": {
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "category": {
+                      "bsonType": "string",
+                      "enum": [
+                        "flight",
+                        "accommodation",
+                        "activity",
+                        "food",
+                        "transport",
+                        "other"
+                      ]
+                    },
+                    "createdAt": {
+                      "bsonType": "date"
+                    },
+                    "createdById": {
+                      "bsonType": "objectId"
+                    },
+                    "currency": {
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "dayDate": {
+                      "bsonType": "date"
+                    },
+                    "endTime": {
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "estimatedCostCents": {
+                      "bsonType": [
+                        "null",
+                        "int"
+                      ]
+                    },
+                    "isConfirmed": {
+                      "bsonType": "bool"
+                    },
+                    "location": {
+                      "oneOf": [
+                        {
+                          "bsonType": "null"
+                        },
+                        {
+                          "additionalProperties": false,
+                          "bsonType": "object",
+                          "properties": {
+                            "address": {
+                              "bsonType": [
+                                "null",
+                                "string"
+                              ]
+                            },
+                            "city": {
+                              "bsonType": [
+                                "null",
+                                "string"
+                              ]
+                            },
+                            "country": {
+                              "bsonType": [
+                                "null",
+                                "string"
+                              ]
+                            },
+                            "latitude": {
+                              "bsonType": [
+                                "null",
+                                "double"
+                              ]
+                            },
+                            "longitude": {
+                              "bsonType": [
+                                "null",
+                                "double"
+                              ]
+                            },
+                            "name": {
+                              "bsonType": "string"
+                            }
+                          },
+                          "required": [
+                            "name"
+                          ]
+                        }
+                      ]
+                    },
+                    "notes": {
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "order": {
+                      "bsonType": "int"
+                    },
+                    "startTime": {
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "title": {
+                      "bsonType": "string"
+                    },
+                    "tripId": {
+                      "bsonType": "objectId"
+                    },
+                    "updatedAt": {
+                      "bsonType": "date"
+                    }
+                  },
+                  "required": [
+                    "_id",
+                    "category",
+                    "createdAt",
+                    "createdById",
+                    "dayDate",
+                    "isConfirmed",
+                    "order",
+                    "title",
+                    "tripId",
+                    "updatedAt"
+                  ]
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "field": "options.validationLevel",
+              "op": "$eq",
+              "value": "strict"
+            },
+            {
+              "kind": "field",
+              "field": "options.validationAction",
+              "op": "$eq",
+              "value": "error"
+            },
+            {
+              "kind": "exists",
+              "field": "options.capped",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.size",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.max",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.timeseries",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.collation",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.changeStreamPreAndPostImages",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.clusteredIndex",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.viewOn",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.pipeline",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.expireAfterSeconds",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.storageEngine",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.indexOptionDefaults",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.encryptedFields",
+              "exists": false
+            }
+          ]
+        },
+        "expect": "exists",
+        "object": "collection \"itinerary_items\""
+      }
+    ]
+  },
+  {
+    "id": "collection.sessions.create",
+    "label": "Create collection sessions",
+    "operationClass": "additive",
+    "precheck": [
+      {
+        "description": "collection sessions does not exist",
+        "source": {
+          "kind": "listCollections"
+        },
+        "filter": {
+          "kind": "field",
+          "field": "name",
+          "op": "$eq",
+          "value": "sessions"
+        },
+        "expect": "notExists",
+        "object": "collection \"sessions\""
+      }
+    ],
+    "execute": [
+      {
+        "description": "create collection sessions",
+        "command": {
+          "kind": "createCollection",
+          "collection": "sessions",
+          "validator": {
+            "$jsonSchema": {
+              "additionalProperties": false,
+              "bsonType": "object",
+              "properties": {
+                "_id": {
+                  "bsonType": "objectId"
+                },
+                "expires": {
+                  "bsonType": "date"
+                },
+                "sessionToken": {
+                  "bsonType": "string"
+                },
+                "userId": {
+                  "bsonType": "objectId"
+                }
+              },
+              "required": [
+                "_id",
+                "expires",
+                "sessionToken",
+                "userId"
+              ]
+            }
+          },
+          "validationLevel": "strict",
+          "validationAction": "error"
+        }
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "collection sessions exists with the options it is created with",
+        "source": {
+          "kind": "listCollections"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "name",
+              "op": "$eq",
+              "value": "sessions"
+            },
+            {
+              "kind": "field",
+              "field": "type",
+              "op": "$eq",
+              "value": "collection"
+            },
+            {
+              "kind": "field",
+              "field": "options.validator",
+              "op": "$eq",
+              "value": {
+                "$jsonSchema": {
+                  "additionalProperties": false,
+                  "bsonType": "object",
+                  "properties": {
+                    "_id": {
+                      "bsonType": "objectId"
+                    },
+                    "expires": {
+                      "bsonType": "date"
+                    },
+                    "sessionToken": {
+                      "bsonType": "string"
+                    },
+                    "userId": {
+                      "bsonType": "objectId"
+                    }
+                  },
+                  "required": [
+                    "_id",
+                    "expires",
+                    "sessionToken",
+                    "userId"
+                  ]
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "field": "options.validationLevel",
+              "op": "$eq",
+              "value": "strict"
+            },
+            {
+              "kind": "field",
+              "field": "options.validationAction",
+              "op": "$eq",
+              "value": "error"
+            },
+            {
+              "kind": "exists",
+              "field": "options.capped",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.size",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.max",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.timeseries",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.collation",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.changeStreamPreAndPostImages",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.clusteredIndex",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.viewOn",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.pipeline",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.expireAfterSeconds",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.storageEngine",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.indexOptionDefaults",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.encryptedFields",
+              "exists": false
+            }
+          ]
+        },
+        "expect": "exists",
+        "object": "collection \"sessions\""
+      }
+    ]
+  },
+  {
+    "id": "collection.trip_members.create",
+    "label": "Create collection trip_members",
+    "operationClass": "additive",
+    "precheck": [
+      {
+        "description": "collection trip_members does not exist",
+        "source": {
+          "kind": "listCollections"
+        },
+        "filter": {
+          "kind": "field",
+          "field": "name",
+          "op": "$eq",
+          "value": "trip_members"
+        },
+        "expect": "notExists",
+        "object": "collection \"trip_members\""
+      }
+    ],
+    "execute": [
+      {
+        "description": "create collection trip_members",
+        "command": {
+          "kind": "createCollection",
+          "collection": "trip_members",
+          "validator": {
+            "$jsonSchema": {
+              "additionalProperties": false,
+              "bsonType": "object",
+              "properties": {
+                "_id": {
+                  "bsonType": "objectId"
+                },
+                "createdAt": {
+                  "bsonType": "date"
+                },
+                "invitedEmail": {
+                  "bsonType": "string"
+                },
+                "role": {
+                  "bsonType": "string",
+                  "enum": [
+                    "owner",
+                    "editor",
+                    "viewer"
+                  ]
+                },
+                "status": {
+                  "bsonType": "string",
+                  "enum": [
+                    "pending",
+                    "accepted",
+                    "declined"
+                  ]
+                },
+                "tripId": {
+                  "bsonType": "objectId"
+                },
+                "updatedAt": {
+                  "bsonType": "date"
+                },
+                "userId": {
+                  "bsonType": [
+                    "null",
+                    "objectId"
+                  ]
+                }
+              },
+              "required": [
+                "_id",
+                "createdAt",
+                "invitedEmail",
+                "role",
+                "status",
+                "tripId",
+                "updatedAt"
+              ]
+            }
+          },
+          "validationLevel": "strict",
+          "validationAction": "error"
+        }
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "collection trip_members exists with the options it is created with",
+        "source": {
+          "kind": "listCollections"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "name",
+              "op": "$eq",
+              "value": "trip_members"
+            },
+            {
+              "kind": "field",
+              "field": "type",
+              "op": "$eq",
+              "value": "collection"
+            },
+            {
+              "kind": "field",
+              "field": "options.validator",
+              "op": "$eq",
+              "value": {
+                "$jsonSchema": {
+                  "additionalProperties": false,
+                  "bsonType": "object",
+                  "properties": {
+                    "_id": {
+                      "bsonType": "objectId"
+                    },
+                    "createdAt": {
+                      "bsonType": "date"
+                    },
+                    "invitedEmail": {
+                      "bsonType": "string"
+                    },
+                    "role": {
+                      "bsonType": "string",
+                      "enum": [
+                        "owner",
+                        "editor",
+                        "viewer"
+                      ]
+                    },
+                    "status": {
+                      "bsonType": "string",
+                      "enum": [
+                        "pending",
+                        "accepted",
+                        "declined"
+                      ]
+                    },
+                    "tripId": {
+                      "bsonType": "objectId"
+                    },
+                    "updatedAt": {
+                      "bsonType": "date"
+                    },
+                    "userId": {
+                      "bsonType": [
+                        "null",
+                        "objectId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "_id",
+                    "createdAt",
+                    "invitedEmail",
+                    "role",
+                    "status",
+                    "tripId",
+                    "updatedAt"
+                  ]
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "field": "options.validationLevel",
+              "op": "$eq",
+              "value": "strict"
+            },
+            {
+              "kind": "field",
+              "field": "options.validationAction",
+              "op": "$eq",
+              "value": "error"
+            },
+            {
+              "kind": "exists",
+              "field": "options.capped",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.size",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.max",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.timeseries",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.collation",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.changeStreamPreAndPostImages",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.clusteredIndex",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.viewOn",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.pipeline",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.expireAfterSeconds",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.storageEngine",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.indexOptionDefaults",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.encryptedFields",
+              "exists": false
+            }
+          ]
+        },
+        "expect": "exists",
+        "object": "collection \"trip_members\""
+      }
+    ]
+  },
+  {
+    "id": "collection.trips.create",
+    "label": "Create collection trips",
+    "operationClass": "additive",
+    "precheck": [
+      {
+        "description": "collection trips does not exist",
+        "source": {
+          "kind": "listCollections"
+        },
+        "filter": {
+          "kind": "field",
+          "field": "name",
+          "op": "$eq",
+          "value": "trips"
+        },
+        "expect": "notExists",
+        "object": "collection \"trips\""
+      }
+    ],
+    "execute": [
+      {
+        "description": "create collection trips",
+        "command": {
+          "kind": "createCollection",
+          "collection": "trips",
+          "validator": {
+            "$jsonSchema": {
+              "additionalProperties": false,
+              "bsonType": "object",
+              "properties": {
+                "_id": {
+                  "bsonType": "objectId"
+                },
+                "budgetCents": {
+                  "bsonType": [
+                    "null",
+                    "int"
+                  ]
+                },
+                "coverImageUrl": {
+                  "bsonType": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "createdAt": {
+                  "bsonType": "date"
+                },
+                "currency": {
+                  "bsonType": "string"
+                },
+                "description": {
+                  "bsonType": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "destination": {
+                  "additionalProperties": false,
+                  "bsonType": "object",
+                  "properties": {
+                    "address": {
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "city": {
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "country": {
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "latitude": {
+                      "bsonType": [
+                        "null",
+                        "double"
+                      ]
+                    },
+                    "longitude": {
+                      "bsonType": [
+                        "null",
+                        "double"
+                      ]
+                    },
+                    "name": {
+                      "bsonType": "string"
+                    }
+                  },
+                  "required": [
+                    "name"
+                  ]
+                },
+                "endDate": {
+                  "bsonType": "date"
+                },
+                "ownerId": {
+                  "bsonType": "objectId"
+                },
+                "startDate": {
+                  "bsonType": "date"
+                },
+                "status": {
+                  "bsonType": "string",
+                  "enum": [
+                    "planning",
+                    "confirmed",
+                    "ongoing",
+                    "completed",
+                    "archived"
+                  ]
+                },
+                "title": {
+                  "bsonType": "string"
+                },
+                "updatedAt": {
+                  "bsonType": "date"
+                }
+              },
+              "required": [
+                "_id",
+                "createdAt",
+                "currency",
+                "destination",
+                "endDate",
+                "ownerId",
+                "startDate",
+                "status",
+                "title",
+                "updatedAt"
+              ]
+            }
+          },
+          "validationLevel": "strict",
+          "validationAction": "error"
+        }
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "collection trips exists with the options it is created with",
+        "source": {
+          "kind": "listCollections"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "name",
+              "op": "$eq",
+              "value": "trips"
+            },
+            {
+              "kind": "field",
+              "field": "type",
+              "op": "$eq",
+              "value": "collection"
+            },
+            {
+              "kind": "field",
+              "field": "options.validator",
+              "op": "$eq",
+              "value": {
+                "$jsonSchema": {
+                  "additionalProperties": false,
+                  "bsonType": "object",
+                  "properties": {
+                    "_id": {
+                      "bsonType": "objectId"
+                    },
+                    "budgetCents": {
+                      "bsonType": [
+                        "null",
+                        "int"
+                      ]
+                    },
+                    "coverImageUrl": {
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "createdAt": {
+                      "bsonType": "date"
+                    },
+                    "currency": {
+                      "bsonType": "string"
+                    },
+                    "description": {
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "destination": {
+                      "additionalProperties": false,
+                      "bsonType": "object",
+                      "properties": {
+                        "address": {
+                          "bsonType": [
+                            "null",
+                            "string"
+                          ]
+                        },
+                        "city": {
+                          "bsonType": [
+                            "null",
+                            "string"
+                          ]
+                        },
+                        "country": {
+                          "bsonType": [
+                            "null",
+                            "string"
+                          ]
+                        },
+                        "latitude": {
+                          "bsonType": [
+                            "null",
+                            "double"
+                          ]
+                        },
+                        "longitude": {
+                          "bsonType": [
+                            "null",
+                            "double"
+                          ]
+                        },
+                        "name": {
+                          "bsonType": "string"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "endDate": {
+                      "bsonType": "date"
+                    },
+                    "ownerId": {
+                      "bsonType": "objectId"
+                    },
+                    "startDate": {
+                      "bsonType": "date"
+                    },
+                    "status": {
+                      "bsonType": "string",
+                      "enum": [
+                        "planning",
+                        "confirmed",
+                        "ongoing",
+                        "completed",
+                        "archived"
+                      ]
+                    },
+                    "title": {
+                      "bsonType": "string"
+                    },
+                    "updatedAt": {
+                      "bsonType": "date"
+                    }
+                  },
+                  "required": [
+                    "_id",
+                    "createdAt",
+                    "currency",
+                    "destination",
+                    "endDate",
+                    "ownerId",
+                    "startDate",
+                    "status",
+                    "title",
+                    "updatedAt"
+                  ]
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "field": "options.validationLevel",
+              "op": "$eq",
+              "value": "strict"
+            },
+            {
+              "kind": "field",
+              "field": "options.validationAction",
+              "op": "$eq",
+              "value": "error"
+            },
+            {
+              "kind": "exists",
+              "field": "options.capped",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.size",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.max",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.timeseries",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.collation",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.changeStreamPreAndPostImages",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.clusteredIndex",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.viewOn",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.pipeline",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.expireAfterSeconds",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.storageEngine",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.indexOptionDefaults",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.encryptedFields",
+              "exists": false
+            }
+          ]
+        },
+        "expect": "exists",
+        "object": "collection \"trips\""
+      }
+    ]
+  },
+  {
+    "id": "collection.verification_tokens.create",
+    "label": "Create collection verification_tokens",
+    "operationClass": "additive",
+    "precheck": [
+      {
+        "description": "collection verification_tokens does not exist",
+        "source": {
+          "kind": "listCollections"
+        },
+        "filter": {
+          "kind": "field",
+          "field": "name",
+          "op": "$eq",
+          "value": "verification_tokens"
+        },
+        "expect": "notExists",
+        "object": "collection \"verification_tokens\""
+      }
+    ],
+    "execute": [
+      {
+        "description": "create collection verification_tokens",
+        "command": {
+          "kind": "createCollection",
+          "collection": "verification_tokens",
+          "validator": {
+            "$jsonSchema": {
+              "additionalProperties": false,
+              "bsonType": "object",
+              "properties": {
+                "_id": {
+                  "bsonType": "objectId"
+                },
+                "expires": {
+                  "bsonType": "date"
+                },
+                "identifier": {
+                  "bsonType": "string"
+                },
+                "token": {
+                  "bsonType": "string"
+                }
+              },
+              "required": [
+                "_id",
+                "expires",
+                "identifier",
+                "token"
+              ]
+            }
+          },
+          "validationLevel": "strict",
+          "validationAction": "error"
+        }
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "collection verification_tokens exists with the options it is created with",
+        "source": {
+          "kind": "listCollections"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "name",
+              "op": "$eq",
+              "value": "verification_tokens"
+            },
+            {
+              "kind": "field",
+              "field": "type",
+              "op": "$eq",
+              "value": "collection"
+            },
+            {
+              "kind": "field",
+              "field": "options.validator",
+              "op": "$eq",
+              "value": {
+                "$jsonSchema": {
+                  "additionalProperties": false,
+                  "bsonType": "object",
+                  "properties": {
+                    "_id": {
+                      "bsonType": "objectId"
+                    },
+                    "expires": {
+                      "bsonType": "date"
+                    },
+                    "identifier": {
+                      "bsonType": "string"
+                    },
+                    "token": {
+                      "bsonType": "string"
+                    }
+                  },
+                  "required": [
+                    "_id",
+                    "expires",
+                    "identifier",
+                    "token"
+                  ]
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "field": "options.validationLevel",
+              "op": "$eq",
+              "value": "strict"
+            },
+            {
+              "kind": "field",
+              "field": "options.validationAction",
+              "op": "$eq",
+              "value": "error"
+            },
+            {
+              "kind": "exists",
+              "field": "options.capped",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.size",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.max",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.timeseries",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.collation",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.changeStreamPreAndPostImages",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.clusteredIndex",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.viewOn",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.pipeline",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.expireAfterSeconds",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.storageEngine",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.indexOptionDefaults",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.encryptedFields",
+              "exists": false
+            }
+          ]
+        },
+        "expect": "exists",
+        "object": "collection \"verification_tokens\""
+      }
+    ]
+  },
+  {
+    "id": "field.users.defaultCurrency.fill",
+    "meta": {
+      "rewrite": {
+        "kind": "fill",
+        "collection": "users",
+        "field": "defaultCurrency"
+      }
+    },
+    "label": "Fill field defaultCurrency in collection users where it is missing or null",
+    "operationClass": "widening",
+    "name": "field.users.defaultCurrency.fill",
+    "precheck": [],
+    "run": [
+      {
+        "collection": "users",
+        "command": {
+          "kind": "rawUpdateMany",
+          "collection": "users",
+          "filter": {
+            "$expr": {
+              "$in": [
+                {
+                  "$type": "$defaultCurrency"
+                },
+                [
+                  "missing",
+                  "null"
+                ]
+              ]
+            }
+          },
+          "update": [
+            {
+              "$set": {
+                "defaultCurrency": {
+                  "$literal": ""
+                }
+              }
+            }
+          ],
+          "bypassDocumentValidation": true
+        },
+        "meta": {
+          "target": "mongo",
+          "storageHash": "",
+          "lane": "mongo-raw"
+        }
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "no document in users has defaultCurrency missing or null",
+        "source": {
+          "collection": "users",
+          "command": {
+            "kind": "rawAggregate",
+            "collection": "users",
+            "pipeline": [
+              {
+                "$match": {
+                  "$expr": {
+                    "$in": [
+                      {
+                        "$type": "$defaultCurrency"
+                      },
+                      [
+                        "missing",
+                        "null"
+                      ]
+                    ]
+                  }
+                }
+              },
+              {
+                "$limit": 1
+              }
+            ]
+          },
+          "meta": {
+            "target": "mongo",
+            "storageHash": "",
+            "lane": "mongo-raw"
+          }
+        },
+        "filter": {
+          "kind": "exists",
+          "field": "_id",
+          "exists": true
+        },
+        "expect": "notExists"
+      }
+    ]
+  },
+  {
+    "id": "field.users.username.unset",
+    "label": "Remove field username from collection users",
+    "operationClass": "destructive",
+    "name": "field.users.username.unset",
+    "precheck": [],
+    "run": [
+      {
+        "collection": "users",
+        "command": {
+          "kind": "rawUpdateMany",
+          "collection": "users",
+          "filter": {
+            "username": {
+              "$exists": true
+            }
+          },
+          "update": {
+            "$unset": {
+              "username": ""
+            }
+          },
+          "bypassDocumentValidation": true
+        },
+        "meta": {
+          "target": "mongo",
+          "storageHash": "",
+          "lane": "mongo-raw"
+        }
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "no document in users holds username",
+        "source": {
+          "collection": "users",
+          "command": {
+            "kind": "rawAggregate",
+            "collection": "users",
+            "pipeline": [
+              {
+                "$match": {
+                  "username": {
+                    "$exists": true
+                  }
+                }
+              },
+              {
+                "$limit": 1
+              }
+            ]
+          },
+          "meta": {
+            "target": "mongo",
+            "storageHash": "",
+            "lane": "mongo-raw"
+          }
+        },
+        "filter": {
+          "kind": "exists",
+          "field": "_id",
+          "exists": true
+        },
+        "expect": "notExists"
+      }
+    ]
+  },
+  {
+    "id": "index.accounts.create(provider_1_providerAccountId_1)",
+    "label": "Create index provider_1_providerAccountId_1 on accounts (provider:1, providerAccountId:1)",
+    "operationClass": "additive",
+    "precheck": [
+      {
+        "description": "no index named provider_1_providerAccountId_1 exists on accounts",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "accounts"
+        },
+        "filter": {
+          "kind": "field",
+          "field": "name",
+          "op": "$eq",
+          "value": "provider_1_providerAccountId_1"
+        },
+        "expect": "notExists",
+        "object": "an index named \"provider_1_providerAccountId_1\" in \"accounts\""
+      },
+      {
+        "description": "no index with the same keys and options exists on accounts",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "accounts"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "key",
+              "op": "$eq",
+              "value": {
+                "provider": 1,
+                "providerAccountId": 1
+              }
+            },
+            {
+              "kind": "field",
+              "field": "unique",
+              "op": "$eq",
+              "value": true
+            },
+            {
+              "kind": "not",
+              "expr": {
+                "kind": "field",
+                "field": "sparse",
+                "op": "$eq",
+                "value": true
+              }
+            },
+            {
+              "kind": "exists",
+              "field": "expireAfterSeconds",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "partialFilterExpression",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "wildcardProjection",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "collation",
+              "exists": false
+            }
+          ]
+        },
+        "expect": "notExists",
+        "object": "an index on { provider: 1, providerAccountId: 1 } in \"accounts\""
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index provider_1_providerAccountId_1 on accounts",
+        "command": {
+          "kind": "createIndex",
+          "collection": "accounts",
+          "keys": [
+            {
+              "direction": 1,
+              "field": "provider"
+            },
+            {
+              "direction": 1,
+              "field": "providerAccountId"
+            }
+          ],
+          "unique": true,
+          "name": "provider_1_providerAccountId_1"
+        }
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "index provider_1_providerAccountId_1 exists on accounts",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "accounts"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "name",
+              "op": "$eq",
+              "value": "provider_1_providerAccountId_1"
+            },
+            {
+              "kind": "and",
+              "exprs": [
+                {
+                  "kind": "field",
+                  "field": "key",
+                  "op": "$eq",
+                  "value": {
+                    "provider": 1,
+                    "providerAccountId": 1
+                  }
+                },
+                {
+                  "kind": "field",
+                  "field": "unique",
+                  "op": "$eq",
+                  "value": true
+                },
+                {
+                  "kind": "not",
+                  "expr": {
+                    "kind": "field",
+                    "field": "sparse",
+                    "op": "$eq",
+                    "value": true
+                  }
+                },
+                {
+                  "kind": "exists",
+                  "field": "expireAfterSeconds",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "partialFilterExpression",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "wildcardProjection",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "collation",
+                  "exists": false
+                }
+              ]
+            }
+          ]
+        },
+        "expect": "exists"
+      }
+    ]
+  },
+  {
+    "id": "index.accounts.create(userId_1)",
+    "label": "Create index userId_1 on accounts (userId:1)",
+    "operationClass": "additive",
+    "precheck": [
+      {
+        "description": "no index named userId_1 exists on accounts",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "accounts"
+        },
+        "filter": {
+          "kind": "field",
+          "field": "name",
+          "op": "$eq",
+          "value": "userId_1"
+        },
+        "expect": "notExists",
+        "object": "an index named \"userId_1\" in \"accounts\""
+      },
+      {
+        "description": "no index with the same keys and options exists on accounts",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "accounts"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "key",
+              "op": "$eq",
+              "value": {
+                "userId": 1
+              }
+            },
+            {
+              "kind": "not",
+              "expr": {
+                "kind": "field",
+                "field": "unique",
+                "op": "$eq",
+                "value": true
+              }
+            },
+            {
+              "kind": "not",
+              "expr": {
+                "kind": "field",
+                "field": "sparse",
+                "op": "$eq",
+                "value": true
+              }
+            },
+            {
+              "kind": "exists",
+              "field": "expireAfterSeconds",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "partialFilterExpression",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "wildcardProjection",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "collation",
+              "exists": false
+            }
+          ]
+        },
+        "expect": "notExists",
+        "object": "an index on { userId: 1 } in \"accounts\""
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index userId_1 on accounts",
+        "command": {
+          "kind": "createIndex",
+          "collection": "accounts",
+          "keys": [
+            {
+              "direction": 1,
+              "field": "userId"
+            }
+          ],
+          "name": "userId_1"
+        }
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "index userId_1 exists on accounts",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "accounts"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "name",
+              "op": "$eq",
+              "value": "userId_1"
+            },
+            {
+              "kind": "and",
+              "exprs": [
+                {
+                  "kind": "field",
+                  "field": "key",
+                  "op": "$eq",
+                  "value": {
+                    "userId": 1
+                  }
+                },
+                {
+                  "kind": "not",
+                  "expr": {
+                    "kind": "field",
+                    "field": "unique",
+                    "op": "$eq",
+                    "value": true
+                  }
+                },
+                {
+                  "kind": "not",
+                  "expr": {
+                    "kind": "field",
+                    "field": "sparse",
+                    "op": "$eq",
+                    "value": true
+                  }
+                },
+                {
+                  "kind": "exists",
+                  "field": "expireAfterSeconds",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "partialFilterExpression",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "wildcardProjection",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "collation",
+                  "exists": false
+                }
+              ]
+            }
+          ]
+        },
+        "expect": "exists"
+      }
+    ]
+  },
+  {
+    "id": "index.checklist_items.create(assignedToId_1)",
+    "label": "Create index assignedToId_1 on checklist_items (assignedToId:1)",
+    "operationClass": "additive",
+    "precheck": [
+      {
+        "description": "no index named assignedToId_1 exists on checklist_items",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "checklist_items"
+        },
+        "filter": {
+          "kind": "field",
+          "field": "name",
+          "op": "$eq",
+          "value": "assignedToId_1"
+        },
+        "expect": "notExists",
+        "object": "an index named \"assignedToId_1\" in \"checklist_items\""
+      },
+      {
+        "description": "no index with the same keys and options exists on checklist_items",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "checklist_items"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "key",
+              "op": "$eq",
+              "value": {
+                "assignedToId": 1
+              }
+            },
+            {
+              "kind": "not",
+              "expr": {
+                "kind": "field",
+                "field": "unique",
+                "op": "$eq",
+                "value": true
+              }
+            },
+            {
+              "kind": "not",
+              "expr": {
+                "kind": "field",
+                "field": "sparse",
+                "op": "$eq",
+                "value": true
+              }
+            },
+            {
+              "kind": "exists",
+              "field": "expireAfterSeconds",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "partialFilterExpression",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "wildcardProjection",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "collation",
+              "exists": false
+            }
+          ]
+        },
+        "expect": "notExists",
+        "object": "an index on { assignedToId: 1 } in \"checklist_items\""
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index assignedToId_1 on checklist_items",
+        "command": {
+          "kind": "createIndex",
+          "collection": "checklist_items",
+          "keys": [
+            {
+              "direction": 1,
+              "field": "assignedToId"
+            }
+          ],
+          "name": "assignedToId_1"
+        }
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "index assignedToId_1 exists on checklist_items",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "checklist_items"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "name",
+              "op": "$eq",
+              "value": "assignedToId_1"
+            },
+            {
+              "kind": "and",
+              "exprs": [
+                {
+                  "kind": "field",
+                  "field": "key",
+                  "op": "$eq",
+                  "value": {
+                    "assignedToId": 1
+                  }
+                },
+                {
+                  "kind": "not",
+                  "expr": {
+                    "kind": "field",
+                    "field": "unique",
+                    "op": "$eq",
+                    "value": true
+                  }
+                },
+                {
+                  "kind": "not",
+                  "expr": {
+                    "kind": "field",
+                    "field": "sparse",
+                    "op": "$eq",
+                    "value": true
+                  }
+                },
+                {
+                  "kind": "exists",
+                  "field": "expireAfterSeconds",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "partialFilterExpression",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "wildcardProjection",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "collation",
+                  "exists": false
+                }
+              ]
+            }
+          ]
+        },
+        "expect": "exists"
+      }
+    ]
+  },
+  {
+    "id": "index.checklist_items.create(tripId_1_order_1)",
+    "label": "Create index tripId_1_order_1 on checklist_items (tripId:1, order:1)",
+    "operationClass": "additive",
+    "precheck": [
+      {
+        "description": "no index named tripId_1_order_1 exists on checklist_items",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "checklist_items"
+        },
+        "filter": {
+          "kind": "field",
+          "field": "name",
+          "op": "$eq",
+          "value": "tripId_1_order_1"
+        },
+        "expect": "notExists",
+        "object": "an index named \"tripId_1_order_1\" in \"checklist_items\""
+      },
+      {
+        "description": "no index with the same keys and options exists on checklist_items",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "checklist_items"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "key",
+              "op": "$eq",
+              "value": {
+                "tripId": 1,
+                "order": 1
+              }
+            },
+            {
+              "kind": "not",
+              "expr": {
+                "kind": "field",
+                "field": "unique",
+                "op": "$eq",
+                "value": true
+              }
+            },
+            {
+              "kind": "not",
+              "expr": {
+                "kind": "field",
+                "field": "sparse",
+                "op": "$eq",
+                "value": true
+              }
+            },
+            {
+              "kind": "exists",
+              "field": "expireAfterSeconds",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "partialFilterExpression",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "wildcardProjection",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "collation",
+              "exists": false
+            }
+          ]
+        },
+        "expect": "notExists",
+        "object": "an index on { tripId: 1, order: 1 } in \"checklist_items\""
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index tripId_1_order_1 on checklist_items",
+        "command": {
+          "kind": "createIndex",
+          "collection": "checklist_items",
+          "keys": [
+            {
+              "direction": 1,
+              "field": "tripId"
+            },
+            {
+              "direction": 1,
+              "field": "order"
+            }
+          ],
+          "name": "tripId_1_order_1"
+        }
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "index tripId_1_order_1 exists on checklist_items",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "checklist_items"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "name",
+              "op": "$eq",
+              "value": "tripId_1_order_1"
+            },
+            {
+              "kind": "and",
+              "exprs": [
+                {
+                  "kind": "field",
+                  "field": "key",
+                  "op": "$eq",
+                  "value": {
+                    "tripId": 1,
+                    "order": 1
+                  }
+                },
+                {
+                  "kind": "not",
+                  "expr": {
+                    "kind": "field",
+                    "field": "unique",
+                    "op": "$eq",
+                    "value": true
+                  }
+                },
+                {
+                  "kind": "not",
+                  "expr": {
+                    "kind": "field",
+                    "field": "sparse",
+                    "op": "$eq",
+                    "value": true
+                  }
+                },
+                {
+                  "kind": "exists",
+                  "field": "expireAfterSeconds",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "partialFilterExpression",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "wildcardProjection",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "collation",
+                  "exists": false
+                }
+              ]
+            }
+          ]
+        },
+        "expect": "exists"
+      }
+    ]
+  },
+  {
+    "id": "index.expenses.create(paidById_1)",
+    "label": "Create index paidById_1 on expenses (paidById:1)",
+    "operationClass": "additive",
+    "precheck": [
+      {
+        "description": "no index named paidById_1 exists on expenses",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "expenses"
+        },
+        "filter": {
+          "kind": "field",
+          "field": "name",
+          "op": "$eq",
+          "value": "paidById_1"
+        },
+        "expect": "notExists",
+        "object": "an index named \"paidById_1\" in \"expenses\""
+      },
+      {
+        "description": "no index with the same keys and options exists on expenses",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "expenses"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "key",
+              "op": "$eq",
+              "value": {
+                "paidById": 1
+              }
+            },
+            {
+              "kind": "not",
+              "expr": {
+                "kind": "field",
+                "field": "unique",
+                "op": "$eq",
+                "value": true
+              }
+            },
+            {
+              "kind": "not",
+              "expr": {
+                "kind": "field",
+                "field": "sparse",
+                "op": "$eq",
+                "value": true
+              }
+            },
+            {
+              "kind": "exists",
+              "field": "expireAfterSeconds",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "partialFilterExpression",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "wildcardProjection",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "collation",
+              "exists": false
+            }
+          ]
+        },
+        "expect": "notExists",
+        "object": "an index on { paidById: 1 } in \"expenses\""
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index paidById_1 on expenses",
+        "command": {
+          "kind": "createIndex",
+          "collection": "expenses",
+          "keys": [
+            {
+              "direction": 1,
+              "field": "paidById"
+            }
+          ],
+          "name": "paidById_1"
+        }
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "index paidById_1 exists on expenses",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "expenses"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "name",
+              "op": "$eq",
+              "value": "paidById_1"
+            },
+            {
+              "kind": "and",
+              "exprs": [
+                {
+                  "kind": "field",
+                  "field": "key",
+                  "op": "$eq",
+                  "value": {
+                    "paidById": 1
+                  }
+                },
+                {
+                  "kind": "not",
+                  "expr": {
+                    "kind": "field",
+                    "field": "unique",
+                    "op": "$eq",
+                    "value": true
+                  }
+                },
+                {
+                  "kind": "not",
+                  "expr": {
+                    "kind": "field",
+                    "field": "sparse",
+                    "op": "$eq",
+                    "value": true
+                  }
+                },
+                {
+                  "kind": "exists",
+                  "field": "expireAfterSeconds",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "partialFilterExpression",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "wildcardProjection",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "collation",
+                  "exists": false
+                }
+              ]
+            }
+          ]
+        },
+        "expect": "exists"
+      }
+    ]
+  },
+  {
+    "id": "index.expenses.create(tripId_1_category_1)",
+    "label": "Create index tripId_1_category_1 on expenses (tripId:1, category:1)",
+    "operationClass": "additive",
+    "precheck": [
+      {
+        "description": "no index named tripId_1_category_1 exists on expenses",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "expenses"
+        },
+        "filter": {
+          "kind": "field",
+          "field": "name",
+          "op": "$eq",
+          "value": "tripId_1_category_1"
+        },
+        "expect": "notExists",
+        "object": "an index named \"tripId_1_category_1\" in \"expenses\""
+      },
+      {
+        "description": "no index with the same keys and options exists on expenses",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "expenses"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "key",
+              "op": "$eq",
+              "value": {
+                "tripId": 1,
+                "category": 1
+              }
+            },
+            {
+              "kind": "not",
+              "expr": {
+                "kind": "field",
+                "field": "unique",
+                "op": "$eq",
+                "value": true
+              }
+            },
+            {
+              "kind": "not",
+              "expr": {
+                "kind": "field",
+                "field": "sparse",
+                "op": "$eq",
+                "value": true
+              }
+            },
+            {
+              "kind": "exists",
+              "field": "expireAfterSeconds",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "partialFilterExpression",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "wildcardProjection",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "collation",
+              "exists": false
+            }
+          ]
+        },
+        "expect": "notExists",
+        "object": "an index on { tripId: 1, category: 1 } in \"expenses\""
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index tripId_1_category_1 on expenses",
+        "command": {
+          "kind": "createIndex",
+          "collection": "expenses",
+          "keys": [
+            {
+              "direction": 1,
+              "field": "tripId"
+            },
+            {
+              "direction": 1,
+              "field": "category"
+            }
+          ],
+          "name": "tripId_1_category_1"
+        }
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "index tripId_1_category_1 exists on expenses",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "expenses"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "name",
+              "op": "$eq",
+              "value": "tripId_1_category_1"
+            },
+            {
+              "kind": "and",
+              "exprs": [
+                {
+                  "kind": "field",
+                  "field": "key",
+                  "op": "$eq",
+                  "value": {
+                    "tripId": 1,
+                    "category": 1
+                  }
+                },
+                {
+                  "kind": "not",
+                  "expr": {
+                    "kind": "field",
+                    "field": "unique",
+                    "op": "$eq",
+                    "value": true
+                  }
+                },
+                {
+                  "kind": "not",
+                  "expr": {
+                    "kind": "field",
+                    "field": "sparse",
+                    "op": "$eq",
+                    "value": true
+                  }
+                },
+                {
+                  "kind": "exists",
+                  "field": "expireAfterSeconds",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "partialFilterExpression",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "wildcardProjection",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "collation",
+                  "exists": false
+                }
+              ]
+            }
+          ]
+        },
+        "expect": "exists"
+      }
+    ]
+  },
+  {
+    "id": "index.expenses.create(tripId_1_spentAt_1)",
+    "label": "Create index tripId_1_spentAt_1 on expenses (tripId:1, spentAt:1)",
+    "operationClass": "additive",
+    "precheck": [
+      {
+        "description": "no index named tripId_1_spentAt_1 exists on expenses",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "expenses"
+        },
+        "filter": {
+          "kind": "field",
+          "field": "name",
+          "op": "$eq",
+          "value": "tripId_1_spentAt_1"
+        },
+        "expect": "notExists",
+        "object": "an index named \"tripId_1_spentAt_1\" in \"expenses\""
+      },
+      {
+        "description": "no index with the same keys and options exists on expenses",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "expenses"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "key",
+              "op": "$eq",
+              "value": {
+                "tripId": 1,
+                "spentAt": 1
+              }
+            },
+            {
+              "kind": "not",
+              "expr": {
+                "kind": "field",
+                "field": "unique",
+                "op": "$eq",
+                "value": true
+              }
+            },
+            {
+              "kind": "not",
+              "expr": {
+                "kind": "field",
+                "field": "sparse",
+                "op": "$eq",
+                "value": true
+              }
+            },
+            {
+              "kind": "exists",
+              "field": "expireAfterSeconds",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "partialFilterExpression",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "wildcardProjection",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "collation",
+              "exists": false
+            }
+          ]
+        },
+        "expect": "notExists",
+        "object": "an index on { tripId: 1, spentAt: 1 } in \"expenses\""
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index tripId_1_spentAt_1 on expenses",
+        "command": {
+          "kind": "createIndex",
+          "collection": "expenses",
+          "keys": [
+            {
+              "direction": 1,
+              "field": "tripId"
+            },
+            {
+              "direction": 1,
+              "field": "spentAt"
+            }
+          ],
+          "name": "tripId_1_spentAt_1"
+        }
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "index tripId_1_spentAt_1 exists on expenses",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "expenses"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "name",
+              "op": "$eq",
+              "value": "tripId_1_spentAt_1"
+            },
+            {
+              "kind": "and",
+              "exprs": [
+                {
+                  "kind": "field",
+                  "field": "key",
+                  "op": "$eq",
+                  "value": {
+                    "tripId": 1,
+                    "spentAt": 1
+                  }
+                },
+                {
+                  "kind": "not",
+                  "expr": {
+                    "kind": "field",
+                    "field": "unique",
+                    "op": "$eq",
+                    "value": true
+                  }
+                },
+                {
+                  "kind": "not",
+                  "expr": {
+                    "kind": "field",
+                    "field": "sparse",
+                    "op": "$eq",
+                    "value": true
+                  }
+                },
+                {
+                  "kind": "exists",
+                  "field": "expireAfterSeconds",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "partialFilterExpression",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "wildcardProjection",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "collation",
+                  "exists": false
+                }
+              ]
+            }
+          ]
+        },
+        "expect": "exists"
+      }
+    ]
+  },
+  {
+    "id": "index.itinerary_items.create(createdById_1)",
+    "label": "Create index createdById_1 on itinerary_items (createdById:1)",
+    "operationClass": "additive",
+    "precheck": [
+      {
+        "description": "no index named createdById_1 exists on itinerary_items",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "itinerary_items"
+        },
+        "filter": {
+          "kind": "field",
+          "field": "name",
+          "op": "$eq",
+          "value": "createdById_1"
+        },
+        "expect": "notExists",
+        "object": "an index named \"createdById_1\" in \"itinerary_items\""
+      },
+      {
+        "description": "no index with the same keys and options exists on itinerary_items",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "itinerary_items"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "key",
+              "op": "$eq",
+              "value": {
+                "createdById": 1
+              }
+            },
+            {
+              "kind": "not",
+              "expr": {
+                "kind": "field",
+                "field": "unique",
+                "op": "$eq",
+                "value": true
+              }
+            },
+            {
+              "kind": "not",
+              "expr": {
+                "kind": "field",
+                "field": "sparse",
+                "op": "$eq",
+                "value": true
+              }
+            },
+            {
+              "kind": "exists",
+              "field": "expireAfterSeconds",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "partialFilterExpression",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "wildcardProjection",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "collation",
+              "exists": false
+            }
+          ]
+        },
+        "expect": "notExists",
+        "object": "an index on { createdById: 1 } in \"itinerary_items\""
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index createdById_1 on itinerary_items",
+        "command": {
+          "kind": "createIndex",
+          "collection": "itinerary_items",
+          "keys": [
+            {
+              "direction": 1,
+              "field": "createdById"
+            }
+          ],
+          "name": "createdById_1"
+        }
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "index createdById_1 exists on itinerary_items",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "itinerary_items"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "name",
+              "op": "$eq",
+              "value": "createdById_1"
+            },
+            {
+              "kind": "and",
+              "exprs": [
+                {
+                  "kind": "field",
+                  "field": "key",
+                  "op": "$eq",
+                  "value": {
+                    "createdById": 1
+                  }
+                },
+                {
+                  "kind": "not",
+                  "expr": {
+                    "kind": "field",
+                    "field": "unique",
+                    "op": "$eq",
+                    "value": true
+                  }
+                },
+                {
+                  "kind": "not",
+                  "expr": {
+                    "kind": "field",
+                    "field": "sparse",
+                    "op": "$eq",
+                    "value": true
+                  }
+                },
+                {
+                  "kind": "exists",
+                  "field": "expireAfterSeconds",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "partialFilterExpression",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "wildcardProjection",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "collation",
+                  "exists": false
+                }
+              ]
+            }
+          ]
+        },
+        "expect": "exists"
+      }
+    ]
+  },
+  {
+    "id": "index.itinerary_items.create(tripId_1_dayDate_1_order_1)",
+    "label": "Create index tripId_1_dayDate_1_order_1 on itinerary_items (tripId:1, dayDate:1, order:1)",
+    "operationClass": "additive",
+    "precheck": [
+      {
+        "description": "no index named tripId_1_dayDate_1_order_1 exists on itinerary_items",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "itinerary_items"
+        },
+        "filter": {
+          "kind": "field",
+          "field": "name",
+          "op": "$eq",
+          "value": "tripId_1_dayDate_1_order_1"
+        },
+        "expect": "notExists",
+        "object": "an index named \"tripId_1_dayDate_1_order_1\" in \"itinerary_items\""
+      },
+      {
+        "description": "no index with the same keys and options exists on itinerary_items",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "itinerary_items"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "key",
+              "op": "$eq",
+              "value": {
+                "tripId": 1,
+                "dayDate": 1,
+                "order": 1
+              }
+            },
+            {
+              "kind": "not",
+              "expr": {
+                "kind": "field",
+                "field": "unique",
+                "op": "$eq",
+                "value": true
+              }
+            },
+            {
+              "kind": "not",
+              "expr": {
+                "kind": "field",
+                "field": "sparse",
+                "op": "$eq",
+                "value": true
+              }
+            },
+            {
+              "kind": "exists",
+              "field": "expireAfterSeconds",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "partialFilterExpression",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "wildcardProjection",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "collation",
+              "exists": false
+            }
+          ]
+        },
+        "expect": "notExists",
+        "object": "an index on { tripId: 1, dayDate: 1, order: 1 } in \"itinerary_items\""
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index tripId_1_dayDate_1_order_1 on itinerary_items",
+        "command": {
+          "kind": "createIndex",
+          "collection": "itinerary_items",
+          "keys": [
+            {
+              "direction": 1,
+              "field": "tripId"
+            },
+            {
+              "direction": 1,
+              "field": "dayDate"
+            },
+            {
+              "direction": 1,
+              "field": "order"
+            }
+          ],
+          "name": "tripId_1_dayDate_1_order_1"
+        }
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "index tripId_1_dayDate_1_order_1 exists on itinerary_items",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "itinerary_items"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "name",
+              "op": "$eq",
+              "value": "tripId_1_dayDate_1_order_1"
+            },
+            {
+              "kind": "and",
+              "exprs": [
+                {
+                  "kind": "field",
+                  "field": "key",
+                  "op": "$eq",
+                  "value": {
+                    "tripId": 1,
+                    "dayDate": 1,
+                    "order": 1
+                  }
+                },
+                {
+                  "kind": "not",
+                  "expr": {
+                    "kind": "field",
+                    "field": "unique",
+                    "op": "$eq",
+                    "value": true
+                  }
+                },
+                {
+                  "kind": "not",
+                  "expr": {
+                    "kind": "field",
+                    "field": "sparse",
+                    "op": "$eq",
+                    "value": true
+                  }
+                },
+                {
+                  "kind": "exists",
+                  "field": "expireAfterSeconds",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "partialFilterExpression",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "wildcardProjection",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "collation",
+                  "exists": false
+                }
+              ]
+            }
+          ]
+        },
+        "expect": "exists"
+      }
+    ]
+  },
+  {
+    "id": "index.sessions.create(sessionToken_1)",
+    "label": "Create index sessionToken_1 on sessions (sessionToken:1)",
+    "operationClass": "additive",
+    "precheck": [
+      {
+        "description": "no index named sessionToken_1 exists on sessions",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "sessions"
+        },
+        "filter": {
+          "kind": "field",
+          "field": "name",
+          "op": "$eq",
+          "value": "sessionToken_1"
+        },
+        "expect": "notExists",
+        "object": "an index named \"sessionToken_1\" in \"sessions\""
+      },
+      {
+        "description": "no index with the same keys and options exists on sessions",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "sessions"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "key",
+              "op": "$eq",
+              "value": {
+                "sessionToken": 1
+              }
+            },
+            {
+              "kind": "field",
+              "field": "unique",
+              "op": "$eq",
+              "value": true
+            },
+            {
+              "kind": "not",
+              "expr": {
+                "kind": "field",
+                "field": "sparse",
+                "op": "$eq",
+                "value": true
+              }
+            },
+            {
+              "kind": "exists",
+              "field": "expireAfterSeconds",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "partialFilterExpression",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "wildcardProjection",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "collation",
+              "exists": false
+            }
+          ]
+        },
+        "expect": "notExists",
+        "object": "an index on { sessionToken: 1 } in \"sessions\""
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index sessionToken_1 on sessions",
+        "command": {
+          "kind": "createIndex",
+          "collection": "sessions",
+          "keys": [
+            {
+              "direction": 1,
+              "field": "sessionToken"
+            }
+          ],
+          "unique": true,
+          "name": "sessionToken_1"
+        }
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "index sessionToken_1 exists on sessions",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "sessions"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "name",
+              "op": "$eq",
+              "value": "sessionToken_1"
+            },
+            {
+              "kind": "and",
+              "exprs": [
+                {
+                  "kind": "field",
+                  "field": "key",
+                  "op": "$eq",
+                  "value": {
+                    "sessionToken": 1
+                  }
+                },
+                {
+                  "kind": "field",
+                  "field": "unique",
+                  "op": "$eq",
+                  "value": true
+                },
+                {
+                  "kind": "not",
+                  "expr": {
+                    "kind": "field",
+                    "field": "sparse",
+                    "op": "$eq",
+                    "value": true
+                  }
+                },
+                {
+                  "kind": "exists",
+                  "field": "expireAfterSeconds",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "partialFilterExpression",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "wildcardProjection",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "collation",
+                  "exists": false
+                }
+              ]
+            }
+          ]
+        },
+        "expect": "exists"
+      }
+    ]
+  },
+  {
+    "id": "index.sessions.create(userId_1)",
+    "label": "Create index userId_1 on sessions (userId:1)",
+    "operationClass": "additive",
+    "precheck": [
+      {
+        "description": "no index named userId_1 exists on sessions",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "sessions"
+        },
+        "filter": {
+          "kind": "field",
+          "field": "name",
+          "op": "$eq",
+          "value": "userId_1"
+        },
+        "expect": "notExists",
+        "object": "an index named \"userId_1\" in \"sessions\""
+      },
+      {
+        "description": "no index with the same keys and options exists on sessions",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "sessions"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "key",
+              "op": "$eq",
+              "value": {
+                "userId": 1
+              }
+            },
+            {
+              "kind": "not",
+              "expr": {
+                "kind": "field",
+                "field": "unique",
+                "op": "$eq",
+                "value": true
+              }
+            },
+            {
+              "kind": "not",
+              "expr": {
+                "kind": "field",
+                "field": "sparse",
+                "op": "$eq",
+                "value": true
+              }
+            },
+            {
+              "kind": "exists",
+              "field": "expireAfterSeconds",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "partialFilterExpression",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "wildcardProjection",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "collation",
+              "exists": false
+            }
+          ]
+        },
+        "expect": "notExists",
+        "object": "an index on { userId: 1 } in \"sessions\""
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index userId_1 on sessions",
+        "command": {
+          "kind": "createIndex",
+          "collection": "sessions",
+          "keys": [
+            {
+              "direction": 1,
+              "field": "userId"
+            }
+          ],
+          "name": "userId_1"
+        }
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "index userId_1 exists on sessions",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "sessions"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "name",
+              "op": "$eq",
+              "value": "userId_1"
+            },
+            {
+              "kind": "and",
+              "exprs": [
+                {
+                  "kind": "field",
+                  "field": "key",
+                  "op": "$eq",
+                  "value": {
+                    "userId": 1
+                  }
+                },
+                {
+                  "kind": "not",
+                  "expr": {
+                    "kind": "field",
+                    "field": "unique",
+                    "op": "$eq",
+                    "value": true
+                  }
+                },
+                {
+                  "kind": "not",
+                  "expr": {
+                    "kind": "field",
+                    "field": "sparse",
+                    "op": "$eq",
+                    "value": true
+                  }
+                },
+                {
+                  "kind": "exists",
+                  "field": "expireAfterSeconds",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "partialFilterExpression",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "wildcardProjection",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "collation",
+                  "exists": false
+                }
+              ]
+            }
+          ]
+        },
+        "expect": "exists"
+      }
+    ]
+  },
+  {
+    "id": "index.trip_members.create(tripId_1)",
+    "label": "Create index tripId_1 on trip_members (tripId:1)",
+    "operationClass": "additive",
+    "precheck": [
+      {
+        "description": "no index named tripId_1 exists on trip_members",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "trip_members"
+        },
+        "filter": {
+          "kind": "field",
+          "field": "name",
+          "op": "$eq",
+          "value": "tripId_1"
+        },
+        "expect": "notExists",
+        "object": "an index named \"tripId_1\" in \"trip_members\""
+      },
+      {
+        "description": "no index with the same keys and options exists on trip_members",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "trip_members"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "key",
+              "op": "$eq",
+              "value": {
+                "tripId": 1
+              }
+            },
+            {
+              "kind": "not",
+              "expr": {
+                "kind": "field",
+                "field": "unique",
+                "op": "$eq",
+                "value": true
+              }
+            },
+            {
+              "kind": "not",
+              "expr": {
+                "kind": "field",
+                "field": "sparse",
+                "op": "$eq",
+                "value": true
+              }
+            },
+            {
+              "kind": "exists",
+              "field": "expireAfterSeconds",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "partialFilterExpression",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "wildcardProjection",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "collation",
+              "exists": false
+            }
+          ]
+        },
+        "expect": "notExists",
+        "object": "an index on { tripId: 1 } in \"trip_members\""
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index tripId_1 on trip_members",
+        "command": {
+          "kind": "createIndex",
+          "collection": "trip_members",
+          "keys": [
+            {
+              "direction": 1,
+              "field": "tripId"
+            }
+          ],
+          "name": "tripId_1"
+        }
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "index tripId_1 exists on trip_members",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "trip_members"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "name",
+              "op": "$eq",
+              "value": "tripId_1"
+            },
+            {
+              "kind": "and",
+              "exprs": [
+                {
+                  "kind": "field",
+                  "field": "key",
+                  "op": "$eq",
+                  "value": {
+                    "tripId": 1
+                  }
+                },
+                {
+                  "kind": "not",
+                  "expr": {
+                    "kind": "field",
+                    "field": "unique",
+                    "op": "$eq",
+                    "value": true
+                  }
+                },
+                {
+                  "kind": "not",
+                  "expr": {
+                    "kind": "field",
+                    "field": "sparse",
+                    "op": "$eq",
+                    "value": true
+                  }
+                },
+                {
+                  "kind": "exists",
+                  "field": "expireAfterSeconds",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "partialFilterExpression",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "wildcardProjection",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "collation",
+                  "exists": false
+                }
+              ]
+            }
+          ]
+        },
+        "expect": "exists"
+      }
+    ]
+  },
+  {
+    "id": "index.trip_members.create(tripId_1_invitedEmail_1)",
+    "label": "Create index tripId_1_invitedEmail_1 on trip_members (tripId:1, invitedEmail:1)",
+    "operationClass": "additive",
+    "precheck": [
+      {
+        "description": "no index named tripId_1_invitedEmail_1 exists on trip_members",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "trip_members"
+        },
+        "filter": {
+          "kind": "field",
+          "field": "name",
+          "op": "$eq",
+          "value": "tripId_1_invitedEmail_1"
+        },
+        "expect": "notExists",
+        "object": "an index named \"tripId_1_invitedEmail_1\" in \"trip_members\""
+      },
+      {
+        "description": "no index with the same keys and options exists on trip_members",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "trip_members"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "key",
+              "op": "$eq",
+              "value": {
+                "tripId": 1,
+                "invitedEmail": 1
+              }
+            },
+            {
+              "kind": "field",
+              "field": "unique",
+              "op": "$eq",
+              "value": true
+            },
+            {
+              "kind": "not",
+              "expr": {
+                "kind": "field",
+                "field": "sparse",
+                "op": "$eq",
+                "value": true
+              }
+            },
+            {
+              "kind": "exists",
+              "field": "expireAfterSeconds",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "partialFilterExpression",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "wildcardProjection",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "collation",
+              "exists": false
+            }
+          ]
+        },
+        "expect": "notExists",
+        "object": "an index on { tripId: 1, invitedEmail: 1 } in \"trip_members\""
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index tripId_1_invitedEmail_1 on trip_members",
+        "command": {
+          "kind": "createIndex",
+          "collection": "trip_members",
+          "keys": [
+            {
+              "direction": 1,
+              "field": "tripId"
+            },
+            {
+              "direction": 1,
+              "field": "invitedEmail"
+            }
+          ],
+          "unique": true,
+          "name": "tripId_1_invitedEmail_1"
+        }
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "index tripId_1_invitedEmail_1 exists on trip_members",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "trip_members"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "name",
+              "op": "$eq",
+              "value": "tripId_1_invitedEmail_1"
+            },
+            {
+              "kind": "and",
+              "exprs": [
+                {
+                  "kind": "field",
+                  "field": "key",
+                  "op": "$eq",
+                  "value": {
+                    "tripId": 1,
+                    "invitedEmail": 1
+                  }
+                },
+                {
+                  "kind": "field",
+                  "field": "unique",
+                  "op": "$eq",
+                  "value": true
+                },
+                {
+                  "kind": "not",
+                  "expr": {
+                    "kind": "field",
+                    "field": "sparse",
+                    "op": "$eq",
+                    "value": true
+                  }
+                },
+                {
+                  "kind": "exists",
+                  "field": "expireAfterSeconds",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "partialFilterExpression",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "wildcardProjection",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "collation",
+                  "exists": false
+                }
+              ]
+            }
+          ]
+        },
+        "expect": "exists"
+      }
+    ]
+  },
+  {
+    "id": "index.trip_members.create(userId_1)",
+    "label": "Create index userId_1 on trip_members (userId:1)",
+    "operationClass": "additive",
+    "precheck": [
+      {
+        "description": "no index named userId_1 exists on trip_members",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "trip_members"
+        },
+        "filter": {
+          "kind": "field",
+          "field": "name",
+          "op": "$eq",
+          "value": "userId_1"
+        },
+        "expect": "notExists",
+        "object": "an index named \"userId_1\" in \"trip_members\""
+      },
+      {
+        "description": "no index with the same keys and options exists on trip_members",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "trip_members"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "key",
+              "op": "$eq",
+              "value": {
+                "userId": 1
+              }
+            },
+            {
+              "kind": "not",
+              "expr": {
+                "kind": "field",
+                "field": "unique",
+                "op": "$eq",
+                "value": true
+              }
+            },
+            {
+              "kind": "not",
+              "expr": {
+                "kind": "field",
+                "field": "sparse",
+                "op": "$eq",
+                "value": true
+              }
+            },
+            {
+              "kind": "exists",
+              "field": "expireAfterSeconds",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "partialFilterExpression",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "wildcardProjection",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "collation",
+              "exists": false
+            }
+          ]
+        },
+        "expect": "notExists",
+        "object": "an index on { userId: 1 } in \"trip_members\""
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index userId_1 on trip_members",
+        "command": {
+          "kind": "createIndex",
+          "collection": "trip_members",
+          "keys": [
+            {
+              "direction": 1,
+              "field": "userId"
+            }
+          ],
+          "name": "userId_1"
+        }
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "index userId_1 exists on trip_members",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "trip_members"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "name",
+              "op": "$eq",
+              "value": "userId_1"
+            },
+            {
+              "kind": "and",
+              "exprs": [
+                {
+                  "kind": "field",
+                  "field": "key",
+                  "op": "$eq",
+                  "value": {
+                    "userId": 1
+                  }
+                },
+                {
+                  "kind": "not",
+                  "expr": {
+                    "kind": "field",
+                    "field": "unique",
+                    "op": "$eq",
+                    "value": true
+                  }
+                },
+                {
+                  "kind": "not",
+                  "expr": {
+                    "kind": "field",
+                    "field": "sparse",
+                    "op": "$eq",
+                    "value": true
+                  }
+                },
+                {
+                  "kind": "exists",
+                  "field": "expireAfterSeconds",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "partialFilterExpression",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "wildcardProjection",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "collation",
+                  "exists": false
+                }
+              ]
+            }
+          ]
+        },
+        "expect": "exists"
+      }
+    ]
+  },
+  {
+    "id": "index.trips.create(ownerId_1_startDate_1)",
+    "label": "Create index ownerId_1_startDate_1 on trips (ownerId:1, startDate:1)",
+    "operationClass": "additive",
+    "precheck": [
+      {
+        "description": "no index named ownerId_1_startDate_1 exists on trips",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "trips"
+        },
+        "filter": {
+          "kind": "field",
+          "field": "name",
+          "op": "$eq",
+          "value": "ownerId_1_startDate_1"
+        },
+        "expect": "notExists",
+        "object": "an index named \"ownerId_1_startDate_1\" in \"trips\""
+      },
+      {
+        "description": "no index with the same keys and options exists on trips",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "trips"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "key",
+              "op": "$eq",
+              "value": {
+                "ownerId": 1,
+                "startDate": 1
+              }
+            },
+            {
+              "kind": "not",
+              "expr": {
+                "kind": "field",
+                "field": "unique",
+                "op": "$eq",
+                "value": true
+              }
+            },
+            {
+              "kind": "not",
+              "expr": {
+                "kind": "field",
+                "field": "sparse",
+                "op": "$eq",
+                "value": true
+              }
+            },
+            {
+              "kind": "exists",
+              "field": "expireAfterSeconds",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "partialFilterExpression",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "wildcardProjection",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "collation",
+              "exists": false
+            }
+          ]
+        },
+        "expect": "notExists",
+        "object": "an index on { ownerId: 1, startDate: 1 } in \"trips\""
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index ownerId_1_startDate_1 on trips",
+        "command": {
+          "kind": "createIndex",
+          "collection": "trips",
+          "keys": [
+            {
+              "direction": 1,
+              "field": "ownerId"
+            },
+            {
+              "direction": 1,
+              "field": "startDate"
+            }
+          ],
+          "name": "ownerId_1_startDate_1"
+        }
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "index ownerId_1_startDate_1 exists on trips",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "trips"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "name",
+              "op": "$eq",
+              "value": "ownerId_1_startDate_1"
+            },
+            {
+              "kind": "and",
+              "exprs": [
+                {
+                  "kind": "field",
+                  "field": "key",
+                  "op": "$eq",
+                  "value": {
+                    "ownerId": 1,
+                    "startDate": 1
+                  }
+                },
+                {
+                  "kind": "not",
+                  "expr": {
+                    "kind": "field",
+                    "field": "unique",
+                    "op": "$eq",
+                    "value": true
+                  }
+                },
+                {
+                  "kind": "not",
+                  "expr": {
+                    "kind": "field",
+                    "field": "sparse",
+                    "op": "$eq",
+                    "value": true
+                  }
+                },
+                {
+                  "kind": "exists",
+                  "field": "expireAfterSeconds",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "partialFilterExpression",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "wildcardProjection",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "collation",
+                  "exists": false
+                }
+              ]
+            }
+          ]
+        },
+        "expect": "exists"
+      }
+    ]
+  },
+  {
+    "id": "index.verification_tokens.create(identifier_1_token_1)",
+    "label": "Create index identifier_1_token_1 on verification_tokens (identifier:1, token:1)",
+    "operationClass": "additive",
+    "precheck": [
+      {
+        "description": "no index named identifier_1_token_1 exists on verification_tokens",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "verification_tokens"
+        },
+        "filter": {
+          "kind": "field",
+          "field": "name",
+          "op": "$eq",
+          "value": "identifier_1_token_1"
+        },
+        "expect": "notExists",
+        "object": "an index named \"identifier_1_token_1\" in \"verification_tokens\""
+      },
+      {
+        "description": "no index with the same keys and options exists on verification_tokens",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "verification_tokens"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "key",
+              "op": "$eq",
+              "value": {
+                "identifier": 1,
+                "token": 1
+              }
+            },
+            {
+              "kind": "field",
+              "field": "unique",
+              "op": "$eq",
+              "value": true
+            },
+            {
+              "kind": "not",
+              "expr": {
+                "kind": "field",
+                "field": "sparse",
+                "op": "$eq",
+                "value": true
+              }
+            },
+            {
+              "kind": "exists",
+              "field": "expireAfterSeconds",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "partialFilterExpression",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "wildcardProjection",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "collation",
+              "exists": false
+            }
+          ]
+        },
+        "expect": "notExists",
+        "object": "an index on { identifier: 1, token: 1 } in \"verification_tokens\""
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index identifier_1_token_1 on verification_tokens",
+        "command": {
+          "kind": "createIndex",
+          "collection": "verification_tokens",
+          "keys": [
+            {
+              "direction": 1,
+              "field": "identifier"
+            },
+            {
+              "direction": 1,
+              "field": "token"
+            }
+          ],
+          "unique": true,
+          "name": "identifier_1_token_1"
+        }
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "index identifier_1_token_1 exists on verification_tokens",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "verification_tokens"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "name",
+              "op": "$eq",
+              "value": "identifier_1_token_1"
+            },
+            {
+              "kind": "and",
+              "exprs": [
+                {
+                  "kind": "field",
+                  "field": "key",
+                  "op": "$eq",
+                  "value": {
+                    "identifier": 1,
+                    "token": 1
+                  }
+                },
+                {
+                  "kind": "field",
+                  "field": "unique",
+                  "op": "$eq",
+                  "value": true
+                },
+                {
+                  "kind": "not",
+                  "expr": {
+                    "kind": "field",
+                    "field": "sparse",
+                    "op": "$eq",
+                    "value": true
+                  }
+                },
+                {
+                  "kind": "exists",
+                  "field": "expireAfterSeconds",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "partialFilterExpression",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "wildcardProjection",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "collation",
+                  "exists": false
+                }
+              ]
+            }
+          ]
+        },
+        "expect": "exists"
+      }
+    ]
+  },
+  {
+    "id": "index.verification_tokens.create(token_1)",
+    "label": "Create index token_1 on verification_tokens (token:1)",
+    "operationClass": "additive",
+    "precheck": [
+      {
+        "description": "no index named token_1 exists on verification_tokens",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "verification_tokens"
+        },
+        "filter": {
+          "kind": "field",
+          "field": "name",
+          "op": "$eq",
+          "value": "token_1"
+        },
+        "expect": "notExists",
+        "object": "an index named \"token_1\" in \"verification_tokens\""
+      },
+      {
+        "description": "no index with the same keys and options exists on verification_tokens",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "verification_tokens"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "key",
+              "op": "$eq",
+              "value": {
+                "token": 1
+              }
+            },
+            {
+              "kind": "field",
+              "field": "unique",
+              "op": "$eq",
+              "value": true
+            },
+            {
+              "kind": "not",
+              "expr": {
+                "kind": "field",
+                "field": "sparse",
+                "op": "$eq",
+                "value": true
+              }
+            },
+            {
+              "kind": "exists",
+              "field": "expireAfterSeconds",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "partialFilterExpression",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "wildcardProjection",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "collation",
+              "exists": false
+            }
+          ]
+        },
+        "expect": "notExists",
+        "object": "an index on { token: 1 } in \"verification_tokens\""
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index token_1 on verification_tokens",
+        "command": {
+          "kind": "createIndex",
+          "collection": "verification_tokens",
+          "keys": [
+            {
+              "direction": 1,
+              "field": "token"
+            }
+          ],
+          "unique": true,
+          "name": "token_1"
+        }
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "index token_1 exists on verification_tokens",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "verification_tokens"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "name",
+              "op": "$eq",
+              "value": "token_1"
+            },
+            {
+              "kind": "and",
+              "exprs": [
+                {
+                  "kind": "field",
+                  "field": "key",
+                  "op": "$eq",
+                  "value": {
+                    "token": 1
+                  }
+                },
+                {
+                  "kind": "field",
+                  "field": "unique",
+                  "op": "$eq",
+                  "value": true
+                },
+                {
+                  "kind": "not",
+                  "expr": {
+                    "kind": "field",
+                    "field": "sparse",
+                    "op": "$eq",
+                    "value": true
+                  }
+                },
+                {
+                  "kind": "exists",
+                  "field": "expireAfterSeconds",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "partialFilterExpression",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "wildcardProjection",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "collation",
+                  "exists": false
+                }
+              ]
+            }
+          ]
+        },
+        "expect": "exists"
+      }
+    ]
+  },
+  {
+    "id": "validator.users.update",
+    "label": "Update validator on users (added: createdAt, defaultCurrency, emailVerified, image, updatedAt; removed: username)",
+    "operationClass": "widening",
+    "precheck": [
+      {
+        "description": "collection users exists",
+        "source": {
+          "kind": "listCollections"
+        },
+        "filter": {
+          "kind": "field",
+          "field": "name",
+          "op": "$eq",
+          "value": "users"
+        },
+        "expect": "exists",
+        "object": "collection \"users\""
+      },
+      {
+        "description": "every document in users fits the new validator",
+        "source": {
+          "collection": "users",
+          "command": {
+            "kind": "rawAggregate",
+            "collection": "users",
+            "pipeline": [
+              {
+                "$match": {
+                  "$nor": [
+                    {
+                      "$jsonSchema": {
+                        "additionalProperties": false,
+                        "bsonType": "object",
+                        "properties": {
+                          "_id": {
+                            "bsonType": "objectId"
+                          },
+                          "createdAt": {
+                            "bsonType": "date"
+                          },
+                          "defaultCurrency": {
+                            "bsonType": "string"
+                          },
+                          "email": {
+                            "bsonType": "string"
+                          },
+                          "emailVerified": {
+                            "bsonType": [
+                              "null",
+                              "date"
+                            ]
+                          },
+                          "image": {
+                            "bsonType": [
+                              "null",
+                              "string"
+                            ]
+                          },
+                          "name": {
+                            "bsonType": [
+                              "null",
+                              "string"
+                            ]
+                          },
+                          "updatedAt": {
+                            "bsonType": "date"
+                          }
+                        },
+                        "required": [
+                          "_id",
+                          "createdAt",
+                          "defaultCurrency",
+                          "email",
+                          "updatedAt"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "$limit": 1
+              }
+            ]
+          },
+          "meta": {
+            "target": "mongo",
+            "storageHash": "",
+            "lane": "mongo-raw"
+          }
+        },
+        "filter": {
+          "kind": "exists",
+          "field": "_id",
+          "exists": true
+        },
+        "expect": "notExists"
+      }
+    ],
+    "execute": [
+      {
+        "description": "modify users",
+        "command": {
+          "kind": "collMod",
+          "collection": "users",
+          "validator": {
+            "$jsonSchema": {
+              "additionalProperties": false,
+              "bsonType": "object",
+              "properties": {
+                "_id": {
+                  "bsonType": "objectId"
+                },
+                "createdAt": {
+                  "bsonType": "date"
+                },
+                "defaultCurrency": {
+                  "bsonType": "string"
+                },
+                "email": {
+                  "bsonType": "string"
+                },
+                "emailVerified": {
+                  "bsonType": [
+                    "null",
+                    "date"
+                  ]
+                },
+                "image": {
+                  "bsonType": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "name": {
+                  "bsonType": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "updatedAt": {
+                  "bsonType": "date"
+                }
+              },
+              "required": [
+                "_id",
+                "createdAt",
+                "defaultCurrency",
+                "email",
+                "updatedAt"
+              ]
+            }
+          },
+          "validationLevel": "strict",
+          "validationAction": "error"
+        }
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "validator applied on users",
+        "source": {
+          "kind": "listCollections"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "name",
+              "op": "$eq",
+              "value": "users"
+            },
+            {
+              "kind": "field",
+              "field": "options.validationLevel",
+              "op": "$eq",
+              "value": "strict"
+            },
+            {
+              "kind": "field",
+              "field": "options.validationAction",
+              "op": "$eq",
+              "value": "error"
+            },
+            {
+              "kind": "field",
+              "field": "options.validator.$jsonSchema",
+              "op": "$eq",
+              "value": {
+                "additionalProperties": false,
+                "bsonType": "object",
+                "properties": {
+                  "_id": {
+                    "bsonType": "objectId"
+                  },
+                  "createdAt": {
+                    "bsonType": "date"
+                  },
+                  "defaultCurrency": {
+                    "bsonType": "string"
+                  },
+                  "email": {
+                    "bsonType": "string"
+                  },
+                  "emailVerified": {
+                    "bsonType": [
+                      "null",
+                      "date"
+                    ]
+                  },
+                  "image": {
+                    "bsonType": [
+                      "null",
+                      "string"
+                    ]
+                  },
+                  "name": {
+                    "bsonType": [
+                      "null",
+                      "string"
+                    ]
+                  },
+                  "updatedAt": {
+                    "bsonType": "date"
+                  }
+                },
+                "required": [
+                  "_id",
+                  "createdAt",
+                  "defaultCurrency",
+                  "email",
+                  "updatedAt"
+                ]
+              }
+            }
+          ]
+        },
+        "expect": "exists"
+      }
+    ]
+  },
+  {
+    "id": "collection.posts.drop",
+    "label": "Drop collection posts",
+    "operationClass": "destructive",
+    "precheck": [],
+    "execute": [
+      {
+        "description": "drop collection posts",
+        "command": {
+          "kind": "dropCollection",
+          "collection": "posts"
+        }
+      }
+    ],
+    "postcheck": []
+  }
+]

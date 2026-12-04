@@ -14,19 +14,71 @@ import type {
   ProfileHashBase,
   RelationKeys,
   StorageHashBase,
+  ValueObjectTypesFromStorage,
 } from '@prisma/orm-mongo/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'59a02aaa1b17af18da9827b9abd6e84e2f1ca0bae0056c8a9b1115d90d367ca9'>;
-export type ExecutionHash = ExecutionHashBase<string>;
+  StorageHashBase<'9fc39cac9f11fc6c746b820cb2fe068b75925d6deb741d257db4d2404556682f'>;
+export type ExecutionHash =
+  ExecutionHashBase<'af8c8afdd3fdb06db7f918c36958733abd53a9893968c06a2ca6ed37c3135780'>;
 export type ProfileHash =
   ProfileHashBase<'67feb08173c52ded68d78fc12ab21d028c4bb9a0b90d162f518e67a8bad4c589'>;
 
 export type CodecTypes = MongoCodecTypes;
 
 type ParameterizedOutputTypeFunctions = MongoParameterizedOutputTypes;
-
-type FieldTypeOverrides = {};
+type ValueObjectOutputTypes = ValueObjectTypesFromStorage<
+  ContractBase['storage']['namespaces'],
+  CodecTypes,
+  ParameterizedOutputTypeFunctions,
+  FieldTypeOverrides,
+  'output'
+>;
+type ValueObjectInputTypes = ValueObjectTypesFromStorage<
+  ContractBase['storage']['namespaces'],
+  CodecTypes,
+  ParameterizedOutputTypeFunctions,
+  FieldTypeOverrides,
+  'input'
+>;
+export type LocationOutput = ValueObjectOutputTypes['__unbound__']['Location'];
+export type LocationInput = ValueObjectInputTypes['__unbound__']['Location'];
+type FieldTypeOverrides = {
+  readonly __unbound__: {
+    readonly models: {
+      readonly Expense: {
+        readonly category: {
+          readonly output:
+            'flight' | 'accommodation' | 'food' | 'transport' | 'activity' | 'shopping' | 'other';
+          readonly input:
+            'flight' | 'accommodation' | 'food' | 'transport' | 'activity' | 'shopping' | 'other';
+        };
+      };
+      readonly ItineraryItem: {
+        readonly category: {
+          readonly output: 'flight' | 'accommodation' | 'activity' | 'food' | 'transport' | 'other';
+          readonly input: 'flight' | 'accommodation' | 'activity' | 'food' | 'transport' | 'other';
+        };
+      };
+      readonly Trip: {
+        readonly status: {
+          readonly output: 'planning' | 'confirmed' | 'ongoing' | 'completed' | 'archived';
+          readonly input: 'planning' | 'confirmed' | 'ongoing' | 'completed' | 'archived';
+        };
+      };
+      readonly TripMember: {
+        readonly role: {
+          readonly output: 'owner' | 'editor' | 'viewer';
+          readonly input: 'owner' | 'editor' | 'viewer';
+        };
+        readonly status: {
+          readonly output: 'pending' | 'accepted' | 'declined';
+          readonly input: 'pending' | 'accepted' | 'declined';
+        };
+      };
+    };
+  };
+};
 export type FieldOutputTypes = FieldTypesFromDomain<
   ContractBase['domain']['namespaces'],
   CodecTypes,
@@ -45,28 +97,166 @@ export type FieldInputTypes = FieldTypesFromDomain<
 >;
 
 export namespace Models {
-  export type unbound_Post = {
-    authorId: FieldOutputTypes['__unbound__']['Post']['authorId'];
-    content: FieldOutputTypes['__unbound__']['Post']['content'];
-    id: FieldOutputTypes['__unbound__']['Post']['id'];
-    title: FieldOutputTypes['__unbound__']['Post']['title'];
-    author: unbound_User;
-    readonly [RelationKeys]?: 'author';
+  export type unbound_Account = {
+    access_token: FieldOutputTypes['__unbound__']['Account']['access_token'];
+    expires_at: FieldOutputTypes['__unbound__']['Account']['expires_at'];
+    id: FieldOutputTypes['__unbound__']['Account']['id'];
+    id_token: FieldOutputTypes['__unbound__']['Account']['id_token'];
+    provider: FieldOutputTypes['__unbound__']['Account']['provider'];
+    providerAccountId: FieldOutputTypes['__unbound__']['Account']['providerAccountId'];
+    refresh_token: FieldOutputTypes['__unbound__']['Account']['refresh_token'];
+    scope: FieldOutputTypes['__unbound__']['Account']['scope'];
+    session_state: FieldOutputTypes['__unbound__']['Account']['session_state'];
+    token_type: FieldOutputTypes['__unbound__']['Account']['token_type'];
+    type: FieldOutputTypes['__unbound__']['Account']['type'];
+    userId: FieldOutputTypes['__unbound__']['Account']['userId'];
+    user: unbound_User;
+    readonly [RelationKeys]?: 'user';
+  };
+  export type unbound_ChecklistItem = {
+    assignedToId: FieldOutputTypes['__unbound__']['ChecklistItem']['assignedToId'];
+    createdAt: FieldOutputTypes['__unbound__']['ChecklistItem']['createdAt'];
+    group: FieldOutputTypes['__unbound__']['ChecklistItem']['group'];
+    id: FieldOutputTypes['__unbound__']['ChecklistItem']['id'];
+    isCompleted: FieldOutputTypes['__unbound__']['ChecklistItem']['isCompleted'];
+    order: FieldOutputTypes['__unbound__']['ChecklistItem']['order'];
+    title: FieldOutputTypes['__unbound__']['ChecklistItem']['title'];
+    tripId: FieldOutputTypes['__unbound__']['ChecklistItem']['tripId'];
+    updatedAt: FieldOutputTypes['__unbound__']['ChecklistItem']['updatedAt'];
+    assignedTo: unbound_User | null;
+    trip: unbound_Trip;
+    readonly [RelationKeys]?: 'assignedTo' | 'trip';
+  };
+  export type unbound_Expense = {
+    amountCents: FieldOutputTypes['__unbound__']['Expense']['amountCents'];
+    category: FieldOutputTypes['__unbound__']['Expense']['category'];
+    createdAt: FieldOutputTypes['__unbound__']['Expense']['createdAt'];
+    currency: FieldOutputTypes['__unbound__']['Expense']['currency'];
+    id: FieldOutputTypes['__unbound__']['Expense']['id'];
+    itineraryItemId: FieldOutputTypes['__unbound__']['Expense']['itineraryItemId'];
+    notes: FieldOutputTypes['__unbound__']['Expense']['notes'];
+    paidById: FieldOutputTypes['__unbound__']['Expense']['paidById'];
+    spentAt: FieldOutputTypes['__unbound__']['Expense']['spentAt'];
+    title: FieldOutputTypes['__unbound__']['Expense']['title'];
+    tripId: FieldOutputTypes['__unbound__']['Expense']['tripId'];
+    updatedAt: FieldOutputTypes['__unbound__']['Expense']['updatedAt'];
+    itineraryItem: unbound_ItineraryItem | null;
+    paidBy: unbound_User;
+    trip: unbound_Trip;
+    readonly [RelationKeys]?: 'itineraryItem' | 'paidBy' | 'trip';
+  };
+  export type unbound_ItineraryItem = {
+    bookingCode: FieldOutputTypes['__unbound__']['ItineraryItem']['bookingCode'];
+    bookingUrl: FieldOutputTypes['__unbound__']['ItineraryItem']['bookingUrl'];
+    category: FieldOutputTypes['__unbound__']['ItineraryItem']['category'];
+    createdAt: FieldOutputTypes['__unbound__']['ItineraryItem']['createdAt'];
+    createdById: FieldOutputTypes['__unbound__']['ItineraryItem']['createdById'];
+    currency: FieldOutputTypes['__unbound__']['ItineraryItem']['currency'];
+    dayDate: FieldOutputTypes['__unbound__']['ItineraryItem']['dayDate'];
+    endTime: FieldOutputTypes['__unbound__']['ItineraryItem']['endTime'];
+    estimatedCostCents: FieldOutputTypes['__unbound__']['ItineraryItem']['estimatedCostCents'];
+    id: FieldOutputTypes['__unbound__']['ItineraryItem']['id'];
+    isConfirmed: FieldOutputTypes['__unbound__']['ItineraryItem']['isConfirmed'];
+    location: FieldOutputTypes['__unbound__']['ItineraryItem']['location'];
+    notes: FieldOutputTypes['__unbound__']['ItineraryItem']['notes'];
+    order: FieldOutputTypes['__unbound__']['ItineraryItem']['order'];
+    startTime: FieldOutputTypes['__unbound__']['ItineraryItem']['startTime'];
+    title: FieldOutputTypes['__unbound__']['ItineraryItem']['title'];
+    tripId: FieldOutputTypes['__unbound__']['ItineraryItem']['tripId'];
+    updatedAt: FieldOutputTypes['__unbound__']['ItineraryItem']['updatedAt'];
+    createdBy: unbound_User;
+    expenses: unbound_Expense[];
+    trip: unbound_Trip;
+    readonly [RelationKeys]?: 'createdBy' | 'expenses' | 'trip';
+  };
+  export type unbound_Session = {
+    expires: FieldOutputTypes['__unbound__']['Session']['expires'];
+    id: FieldOutputTypes['__unbound__']['Session']['id'];
+    sessionToken: FieldOutputTypes['__unbound__']['Session']['sessionToken'];
+    userId: FieldOutputTypes['__unbound__']['Session']['userId'];
+    user: unbound_User;
+    readonly [RelationKeys]?: 'user';
+  };
+  export type unbound_Trip = {
+    budgetCents: FieldOutputTypes['__unbound__']['Trip']['budgetCents'];
+    coverImageUrl: FieldOutputTypes['__unbound__']['Trip']['coverImageUrl'];
+    createdAt: FieldOutputTypes['__unbound__']['Trip']['createdAt'];
+    currency: FieldOutputTypes['__unbound__']['Trip']['currency'];
+    description: FieldOutputTypes['__unbound__']['Trip']['description'];
+    destination: FieldOutputTypes['__unbound__']['Trip']['destination'];
+    endDate: FieldOutputTypes['__unbound__']['Trip']['endDate'];
+    id: FieldOutputTypes['__unbound__']['Trip']['id'];
+    ownerId: FieldOutputTypes['__unbound__']['Trip']['ownerId'];
+    startDate: FieldOutputTypes['__unbound__']['Trip']['startDate'];
+    status: FieldOutputTypes['__unbound__']['Trip']['status'];
+    title: FieldOutputTypes['__unbound__']['Trip']['title'];
+    updatedAt: FieldOutputTypes['__unbound__']['Trip']['updatedAt'];
+    checklistItems: unbound_ChecklistItem[];
+    expenses: unbound_Expense[];
+    itineraryItems: unbound_ItineraryItem[];
+    members: unbound_TripMember[];
+    owner: unbound_User;
+    readonly [RelationKeys]?:
+      'checklistItems' | 'expenses' | 'itineraryItems' | 'members' | 'owner';
+  };
+  export type unbound_TripMember = {
+    createdAt: FieldOutputTypes['__unbound__']['TripMember']['createdAt'];
+    id: FieldOutputTypes['__unbound__']['TripMember']['id'];
+    invitedEmail: FieldOutputTypes['__unbound__']['TripMember']['invitedEmail'];
+    role: FieldOutputTypes['__unbound__']['TripMember']['role'];
+    status: FieldOutputTypes['__unbound__']['TripMember']['status'];
+    tripId: FieldOutputTypes['__unbound__']['TripMember']['tripId'];
+    updatedAt: FieldOutputTypes['__unbound__']['TripMember']['updatedAt'];
+    userId: FieldOutputTypes['__unbound__']['TripMember']['userId'];
+    trip: unbound_Trip;
+    user: unbound_User | null;
+    readonly [RelationKeys]?: 'trip' | 'user';
   };
   export type unbound_User = {
+    createdAt: FieldOutputTypes['__unbound__']['User']['createdAt'];
+    defaultCurrency: FieldOutputTypes['__unbound__']['User']['defaultCurrency'];
     email: FieldOutputTypes['__unbound__']['User']['email'];
+    emailVerified: FieldOutputTypes['__unbound__']['User']['emailVerified'];
     id: FieldOutputTypes['__unbound__']['User']['id'];
+    image: FieldOutputTypes['__unbound__']['User']['image'];
     name: FieldOutputTypes['__unbound__']['User']['name'];
-    username: FieldOutputTypes['__unbound__']['User']['username'];
-    posts: unbound_Post[];
-    readonly [RelationKeys]?: 'posts';
+    updatedAt: FieldOutputTypes['__unbound__']['User']['updatedAt'];
+    accounts: unbound_Account[];
+    assignedChecklistItems: unbound_ChecklistItem[];
+    createdItineraryItems: unbound_ItineraryItem[];
+    ownedTrips: unbound_Trip[];
+    paidExpenses: unbound_Expense[];
+    sessions: unbound_Session[];
+    tripMemberships: unbound_TripMember[];
+    readonly [RelationKeys]?:
+      | 'accounts'
+      | 'assignedChecklistItems'
+      | 'createdItineraryItems'
+      | 'ownedTrips'
+      | 'paidExpenses'
+      | 'sessions'
+      | 'tripMemberships';
+  };
+  export type unbound_VerificationToken = {
+    expires: FieldOutputTypes['__unbound__']['VerificationToken']['expires'];
+    id: FieldOutputTypes['__unbound__']['VerificationToken']['id'];
+    identifier: FieldOutputTypes['__unbound__']['VerificationToken']['identifier'];
+    token: FieldOutputTypes['__unbound__']['VerificationToken']['token'];
+    readonly [RelationKeys]?: never;
   };
 }
 
 export declare const models: {
   __unbound__: {
-    Post: Models.unbound_Post;
+    Account: Models.unbound_Account;
+    ChecklistItem: Models.unbound_ChecklistItem;
+    Expense: Models.unbound_Expense;
+    ItineraryItem: Models.unbound_ItineraryItem;
+    Session: Models.unbound_Session;
+    Trip: Models.unbound_Trip;
+    TripMember: Models.unbound_TripMember;
     User: Models.unbound_User;
+    VerificationToken: Models.unbound_VerificationToken;
   };
 };
 
@@ -80,7 +270,23 @@ type ContractBase = Omit<
         readonly kind: 'mongo-database';
         readonly entries: {
           readonly collection: {
-            readonly posts: {
+            readonly accounts: {
+              readonly indexes: readonly [
+                {
+                  readonly keys: readonly [
+                    { readonly direction: 1; readonly field: 'provider' },
+                    { readonly direction: 1; readonly field: 'providerAccountId' },
+                  ];
+                  readonly kind: 'mongo-index';
+                  readonly name: 'provider_1_providerAccountId_1';
+                  readonly unique: true;
+                },
+                {
+                  readonly keys: readonly [{ readonly direction: 1; readonly field: 'userId' }];
+                  readonly kind: 'mongo-index';
+                  readonly name: 'userId_1';
+                },
+              ];
               readonly kind: 'mongo-collection';
               readonly validator: {
                 readonly jsonSchema: {
@@ -88,11 +294,397 @@ type ContractBase = Omit<
                   readonly bsonType: 'object';
                   readonly properties: {
                     readonly _id: { readonly bsonType: 'objectId' };
-                    readonly authorId: { readonly bsonType: 'objectId' };
-                    readonly content: { readonly bsonType: readonly ['null', 'string'] };
-                    readonly title: { readonly bsonType: 'string' };
+                    readonly access_token: { readonly bsonType: readonly ['null', 'string'] };
+                    readonly expires_at: { readonly bsonType: readonly ['null', 'int'] };
+                    readonly id_token: { readonly bsonType: readonly ['null', 'string'] };
+                    readonly provider: { readonly bsonType: 'string' };
+                    readonly providerAccountId: { readonly bsonType: 'string' };
+                    readonly refresh_token: { readonly bsonType: readonly ['null', 'string'] };
+                    readonly scope: { readonly bsonType: readonly ['null', 'string'] };
+                    readonly session_state: { readonly bsonType: readonly ['null', 'string'] };
+                    readonly token_type: { readonly bsonType: readonly ['null', 'string'] };
+                    readonly type: { readonly bsonType: 'string' };
+                    readonly userId: { readonly bsonType: 'objectId' };
                   };
-                  readonly required: readonly ['_id', 'authorId', 'title'];
+                  readonly required: readonly [
+                    '_id',
+                    'provider',
+                    'providerAccountId',
+                    'type',
+                    'userId',
+                  ];
+                };
+                readonly kind: 'mongo-validator';
+                readonly validationAction: 'error';
+                readonly validationLevel: 'strict';
+              };
+            };
+            readonly checklist_items: {
+              readonly indexes: readonly [
+                {
+                  readonly keys: readonly [
+                    { readonly direction: 1; readonly field: 'assignedToId' },
+                  ];
+                  readonly kind: 'mongo-index';
+                  readonly name: 'assignedToId_1';
+                },
+                {
+                  readonly keys: readonly [
+                    { readonly direction: 1; readonly field: 'tripId' },
+                    { readonly direction: 1; readonly field: 'order' },
+                  ];
+                  readonly kind: 'mongo-index';
+                  readonly name: 'tripId_1_order_1';
+                },
+              ];
+              readonly kind: 'mongo-collection';
+              readonly validator: {
+                readonly jsonSchema: {
+                  readonly additionalProperties: false;
+                  readonly bsonType: 'object';
+                  readonly properties: {
+                    readonly _id: { readonly bsonType: 'objectId' };
+                    readonly assignedToId: { readonly bsonType: readonly ['null', 'objectId'] };
+                    readonly createdAt: { readonly bsonType: 'date' };
+                    readonly group: { readonly bsonType: readonly ['null', 'string'] };
+                    readonly isCompleted: { readonly bsonType: 'bool' };
+                    readonly order: { readonly bsonType: 'int' };
+                    readonly title: { readonly bsonType: 'string' };
+                    readonly tripId: { readonly bsonType: 'objectId' };
+                    readonly updatedAt: { readonly bsonType: 'date' };
+                  };
+                  readonly required: readonly [
+                    '_id',
+                    'createdAt',
+                    'isCompleted',
+                    'order',
+                    'title',
+                    'tripId',
+                    'updatedAt',
+                  ];
+                };
+                readonly kind: 'mongo-validator';
+                readonly validationAction: 'error';
+                readonly validationLevel: 'strict';
+              };
+            };
+            readonly expenses: {
+              readonly indexes: readonly [
+                {
+                  readonly keys: readonly [{ readonly direction: 1; readonly field: 'paidById' }];
+                  readonly kind: 'mongo-index';
+                  readonly name: 'paidById_1';
+                },
+                {
+                  readonly keys: readonly [
+                    { readonly direction: 1; readonly field: 'tripId' },
+                    { readonly direction: 1; readonly field: 'category' },
+                  ];
+                  readonly kind: 'mongo-index';
+                  readonly name: 'tripId_1_category_1';
+                },
+                {
+                  readonly keys: readonly [
+                    { readonly direction: 1; readonly field: 'tripId' },
+                    { readonly direction: 1; readonly field: 'spentAt' },
+                  ];
+                  readonly kind: 'mongo-index';
+                  readonly name: 'tripId_1_spentAt_1';
+                },
+              ];
+              readonly kind: 'mongo-collection';
+              readonly validator: {
+                readonly jsonSchema: {
+                  readonly additionalProperties: false;
+                  readonly bsonType: 'object';
+                  readonly properties: {
+                    readonly _id: { readonly bsonType: 'objectId' };
+                    readonly amountCents: { readonly bsonType: 'int' };
+                    readonly category: {
+                      readonly bsonType: 'string';
+                      readonly enum: readonly [
+                        'flight',
+                        'accommodation',
+                        'food',
+                        'transport',
+                        'activity',
+                        'shopping',
+                        'other',
+                      ];
+                    };
+                    readonly createdAt: { readonly bsonType: 'date' };
+                    readonly currency: { readonly bsonType: 'string' };
+                    readonly itineraryItemId: { readonly bsonType: readonly ['null', 'objectId'] };
+                    readonly notes: { readonly bsonType: readonly ['null', 'string'] };
+                    readonly paidById: { readonly bsonType: 'objectId' };
+                    readonly spentAt: { readonly bsonType: 'date' };
+                    readonly title: { readonly bsonType: 'string' };
+                    readonly tripId: { readonly bsonType: 'objectId' };
+                    readonly updatedAt: { readonly bsonType: 'date' };
+                  };
+                  readonly required: readonly [
+                    '_id',
+                    'amountCents',
+                    'category',
+                    'createdAt',
+                    'currency',
+                    'paidById',
+                    'spentAt',
+                    'title',
+                    'tripId',
+                    'updatedAt',
+                  ];
+                };
+                readonly kind: 'mongo-validator';
+                readonly validationAction: 'error';
+                readonly validationLevel: 'strict';
+              };
+            };
+            readonly itinerary_items: {
+              readonly indexes: readonly [
+                {
+                  readonly keys: readonly [
+                    { readonly direction: 1; readonly field: 'createdById' },
+                  ];
+                  readonly kind: 'mongo-index';
+                  readonly name: 'createdById_1';
+                },
+                {
+                  readonly keys: readonly [
+                    { readonly direction: 1; readonly field: 'tripId' },
+                    { readonly direction: 1; readonly field: 'dayDate' },
+                    { readonly direction: 1; readonly field: 'order' },
+                  ];
+                  readonly kind: 'mongo-index';
+                  readonly name: 'tripId_1_dayDate_1_order_1';
+                },
+              ];
+              readonly kind: 'mongo-collection';
+              readonly validator: {
+                readonly jsonSchema: {
+                  readonly additionalProperties: false;
+                  readonly bsonType: 'object';
+                  readonly properties: {
+                    readonly _id: { readonly bsonType: 'objectId' };
+                    readonly bookingCode: { readonly bsonType: readonly ['null', 'string'] };
+                    readonly bookingUrl: { readonly bsonType: readonly ['null', 'string'] };
+                    readonly category: {
+                      readonly bsonType: 'string';
+                      readonly enum: readonly [
+                        'flight',
+                        'accommodation',
+                        'activity',
+                        'food',
+                        'transport',
+                        'other',
+                      ];
+                    };
+                    readonly createdAt: { readonly bsonType: 'date' };
+                    readonly createdById: { readonly bsonType: 'objectId' };
+                    readonly currency: { readonly bsonType: readonly ['null', 'string'] };
+                    readonly dayDate: { readonly bsonType: 'date' };
+                    readonly endTime: { readonly bsonType: readonly ['null', 'string'] };
+                    readonly estimatedCostCents: { readonly bsonType: readonly ['null', 'int'] };
+                    readonly isConfirmed: { readonly bsonType: 'bool' };
+                    readonly location: {
+                      readonly oneOf: readonly [
+                        { readonly bsonType: 'null' },
+                        {
+                          readonly additionalProperties: false;
+                          readonly bsonType: 'object';
+                          readonly properties: {
+                            readonly address: { readonly bsonType: readonly ['null', 'string'] };
+                            readonly city: { readonly bsonType: readonly ['null', 'string'] };
+                            readonly country: { readonly bsonType: readonly ['null', 'string'] };
+                            readonly latitude: { readonly bsonType: readonly ['null', 'double'] };
+                            readonly longitude: { readonly bsonType: readonly ['null', 'double'] };
+                            readonly name: { readonly bsonType: 'string' };
+                          };
+                          readonly required: readonly ['name'];
+                        },
+                      ];
+                    };
+                    readonly notes: { readonly bsonType: readonly ['null', 'string'] };
+                    readonly order: { readonly bsonType: 'int' };
+                    readonly startTime: { readonly bsonType: readonly ['null', 'string'] };
+                    readonly title: { readonly bsonType: 'string' };
+                    readonly tripId: { readonly bsonType: 'objectId' };
+                    readonly updatedAt: { readonly bsonType: 'date' };
+                  };
+                  readonly required: readonly [
+                    '_id',
+                    'category',
+                    'createdAt',
+                    'createdById',
+                    'dayDate',
+                    'isConfirmed',
+                    'order',
+                    'title',
+                    'tripId',
+                    'updatedAt',
+                  ];
+                };
+                readonly kind: 'mongo-validator';
+                readonly validationAction: 'error';
+                readonly validationLevel: 'strict';
+              };
+            };
+            readonly sessions: {
+              readonly indexes: readonly [
+                {
+                  readonly keys: readonly [
+                    { readonly direction: 1; readonly field: 'sessionToken' },
+                  ];
+                  readonly kind: 'mongo-index';
+                  readonly name: 'sessionToken_1';
+                  readonly unique: true;
+                },
+                {
+                  readonly keys: readonly [{ readonly direction: 1; readonly field: 'userId' }];
+                  readonly kind: 'mongo-index';
+                  readonly name: 'userId_1';
+                },
+              ];
+              readonly kind: 'mongo-collection';
+              readonly validator: {
+                readonly jsonSchema: {
+                  readonly additionalProperties: false;
+                  readonly bsonType: 'object';
+                  readonly properties: {
+                    readonly _id: { readonly bsonType: 'objectId' };
+                    readonly expires: { readonly bsonType: 'date' };
+                    readonly sessionToken: { readonly bsonType: 'string' };
+                    readonly userId: { readonly bsonType: 'objectId' };
+                  };
+                  readonly required: readonly ['_id', 'expires', 'sessionToken', 'userId'];
+                };
+                readonly kind: 'mongo-validator';
+                readonly validationAction: 'error';
+                readonly validationLevel: 'strict';
+              };
+            };
+            readonly trip_members: {
+              readonly indexes: readonly [
+                {
+                  readonly keys: readonly [{ readonly direction: 1; readonly field: 'tripId' }];
+                  readonly kind: 'mongo-index';
+                  readonly name: 'tripId_1';
+                },
+                {
+                  readonly keys: readonly [
+                    { readonly direction: 1; readonly field: 'tripId' },
+                    { readonly direction: 1; readonly field: 'invitedEmail' },
+                  ];
+                  readonly kind: 'mongo-index';
+                  readonly name: 'tripId_1_invitedEmail_1';
+                  readonly unique: true;
+                },
+                {
+                  readonly keys: readonly [{ readonly direction: 1; readonly field: 'userId' }];
+                  readonly kind: 'mongo-index';
+                  readonly name: 'userId_1';
+                },
+              ];
+              readonly kind: 'mongo-collection';
+              readonly validator: {
+                readonly jsonSchema: {
+                  readonly additionalProperties: false;
+                  readonly bsonType: 'object';
+                  readonly properties: {
+                    readonly _id: { readonly bsonType: 'objectId' };
+                    readonly createdAt: { readonly bsonType: 'date' };
+                    readonly invitedEmail: { readonly bsonType: 'string' };
+                    readonly role: {
+                      readonly bsonType: 'string';
+                      readonly enum: readonly ['owner', 'editor', 'viewer'];
+                    };
+                    readonly status: {
+                      readonly bsonType: 'string';
+                      readonly enum: readonly ['pending', 'accepted', 'declined'];
+                    };
+                    readonly tripId: { readonly bsonType: 'objectId' };
+                    readonly updatedAt: { readonly bsonType: 'date' };
+                    readonly userId: { readonly bsonType: readonly ['null', 'objectId'] };
+                  };
+                  readonly required: readonly [
+                    '_id',
+                    'createdAt',
+                    'invitedEmail',
+                    'role',
+                    'status',
+                    'tripId',
+                    'updatedAt',
+                  ];
+                };
+                readonly kind: 'mongo-validator';
+                readonly validationAction: 'error';
+                readonly validationLevel: 'strict';
+              };
+            };
+            readonly trips: {
+              readonly indexes: readonly [
+                {
+                  readonly keys: readonly [
+                    { readonly direction: 1; readonly field: 'ownerId' },
+                    { readonly direction: 1; readonly field: 'startDate' },
+                  ];
+                  readonly kind: 'mongo-index';
+                  readonly name: 'ownerId_1_startDate_1';
+                },
+              ];
+              readonly kind: 'mongo-collection';
+              readonly validator: {
+                readonly jsonSchema: {
+                  readonly additionalProperties: false;
+                  readonly bsonType: 'object';
+                  readonly properties: {
+                    readonly _id: { readonly bsonType: 'objectId' };
+                    readonly budgetCents: { readonly bsonType: readonly ['null', 'int'] };
+                    readonly coverImageUrl: { readonly bsonType: readonly ['null', 'string'] };
+                    readonly createdAt: { readonly bsonType: 'date' };
+                    readonly currency: { readonly bsonType: 'string' };
+                    readonly description: { readonly bsonType: readonly ['null', 'string'] };
+                    readonly destination: {
+                      readonly additionalProperties: false;
+                      readonly bsonType: 'object';
+                      readonly properties: {
+                        readonly address: { readonly bsonType: readonly ['null', 'string'] };
+                        readonly city: { readonly bsonType: readonly ['null', 'string'] };
+                        readonly country: { readonly bsonType: readonly ['null', 'string'] };
+                        readonly latitude: { readonly bsonType: readonly ['null', 'double'] };
+                        readonly longitude: { readonly bsonType: readonly ['null', 'double'] };
+                        readonly name: { readonly bsonType: 'string' };
+                      };
+                      readonly required: readonly ['name'];
+                    };
+                    readonly endDate: { readonly bsonType: 'date' };
+                    readonly ownerId: { readonly bsonType: 'objectId' };
+                    readonly startDate: { readonly bsonType: 'date' };
+                    readonly status: {
+                      readonly bsonType: 'string';
+                      readonly enum: readonly [
+                        'planning',
+                        'confirmed',
+                        'ongoing',
+                        'completed',
+                        'archived',
+                      ];
+                    };
+                    readonly title: { readonly bsonType: 'string' };
+                    readonly updatedAt: { readonly bsonType: 'date' };
+                  };
+                  readonly required: readonly [
+                    '_id',
+                    'createdAt',
+                    'currency',
+                    'destination',
+                    'endDate',
+                    'ownerId',
+                    'startDate',
+                    'status',
+                    'title',
+                    'updatedAt',
+                  ];
                 };
                 readonly kind: 'mongo-validator';
                 readonly validationAction: 'error';
@@ -115,15 +707,91 @@ type ContractBase = Omit<
                   readonly bsonType: 'object';
                   readonly properties: {
                     readonly _id: { readonly bsonType: 'objectId' };
+                    readonly createdAt: { readonly bsonType: 'date' };
+                    readonly defaultCurrency: { readonly bsonType: 'string' };
                     readonly email: { readonly bsonType: 'string' };
+                    readonly emailVerified: { readonly bsonType: readonly ['null', 'date'] };
+                    readonly image: { readonly bsonType: readonly ['null', 'string'] };
                     readonly name: { readonly bsonType: readonly ['null', 'string'] };
-                    readonly username: { readonly bsonType: readonly ['null', 'string'] };
+                    readonly updatedAt: { readonly bsonType: 'date' };
                   };
-                  readonly required: readonly ['_id', 'email'];
+                  readonly required: readonly [
+                    '_id',
+                    'createdAt',
+                    'defaultCurrency',
+                    'email',
+                    'updatedAt',
+                  ];
                 };
                 readonly kind: 'mongo-validator';
                 readonly validationAction: 'error';
                 readonly validationLevel: 'strict';
+              };
+            };
+            readonly verification_tokens: {
+              readonly indexes: readonly [
+                {
+                  readonly keys: readonly [
+                    { readonly direction: 1; readonly field: 'identifier' },
+                    { readonly direction: 1; readonly field: 'token' },
+                  ];
+                  readonly kind: 'mongo-index';
+                  readonly name: 'identifier_1_token_1';
+                  readonly unique: true;
+                },
+                {
+                  readonly keys: readonly [{ readonly direction: 1; readonly field: 'token' }];
+                  readonly kind: 'mongo-index';
+                  readonly name: 'token_1';
+                  readonly unique: true;
+                },
+              ];
+              readonly kind: 'mongo-collection';
+              readonly validator: {
+                readonly jsonSchema: {
+                  readonly additionalProperties: false;
+                  readonly bsonType: 'object';
+                  readonly properties: {
+                    readonly _id: { readonly bsonType: 'objectId' };
+                    readonly expires: { readonly bsonType: 'date' };
+                    readonly identifier: { readonly bsonType: 'string' };
+                    readonly token: { readonly bsonType: 'string' };
+                  };
+                  readonly required: readonly ['_id', 'expires', 'identifier', 'token'];
+                };
+                readonly kind: 'mongo-validator';
+                readonly validationAction: 'error';
+                readonly validationLevel: 'strict';
+              };
+            };
+          };
+          readonly valueObject: {
+            readonly Location: {
+              readonly fields: {
+                readonly address: {
+                  readonly nullable: true;
+                  readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+                };
+                readonly city: {
+                  readonly nullable: true;
+                  readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+                };
+                readonly country: {
+                  readonly nullable: true;
+                  readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+                };
+                readonly latitude: {
+                  readonly nullable: true;
+                  readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/double@1' };
+                };
+                readonly longitude: {
+                  readonly nullable: true;
+                  readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/double@1' };
+                };
+                readonly name: {
+                  readonly nullable: false;
+                  readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+                };
               };
             };
           };
@@ -137,34 +805,94 @@ type ContractBase = Omit<
   readonly target: 'mongo';
   readonly targetFamily: 'mongo';
   readonly roots: {
-    readonly posts: { readonly namespace: '__unbound__' & NamespaceId; readonly model: 'Post' };
+    readonly accounts: {
+      readonly namespace: '__unbound__' & NamespaceId;
+      readonly model: 'Account';
+    };
+    readonly checklist_items: {
+      readonly namespace: '__unbound__' & NamespaceId;
+      readonly model: 'ChecklistItem';
+    };
+    readonly expenses: {
+      readonly namespace: '__unbound__' & NamespaceId;
+      readonly model: 'Expense';
+    };
+    readonly itinerary_items: {
+      readonly namespace: '__unbound__' & NamespaceId;
+      readonly model: 'ItineraryItem';
+    };
+    readonly sessions: {
+      readonly namespace: '__unbound__' & NamespaceId;
+      readonly model: 'Session';
+    };
+    readonly trip_members: {
+      readonly namespace: '__unbound__' & NamespaceId;
+      readonly model: 'TripMember';
+    };
+    readonly trips: { readonly namespace: '__unbound__' & NamespaceId; readonly model: 'Trip' };
     readonly users: { readonly namespace: '__unbound__' & NamespaceId; readonly model: 'User' };
+    readonly verification_tokens: {
+      readonly namespace: '__unbound__' & NamespaceId;
+      readonly model: 'VerificationToken';
+    };
   };
   readonly domain: {
     readonly namespaces: {
       readonly __unbound__: {
         readonly models: {
-          readonly Post: {
+          readonly Account: {
             readonly fields: {
-              readonly authorId: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/objectId@1' };
-              };
-              readonly content: {
+              readonly access_token: {
                 readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly expires_at: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/int32@1' };
               };
               readonly id: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/objectId@1' };
               };
-              readonly title: {
+              readonly id_token: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly provider: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
               };
+              readonly providerAccountId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly refresh_token: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly scope: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly session_state: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly token_type: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly type: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly userId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/objectId@1' };
+              };
             };
             readonly relations: {
-              readonly author: {
+              readonly user: {
                 readonly to: {
                   readonly namespace: '__unbound__' & NamespaceId;
                   readonly model: 'User';
@@ -172,24 +900,124 @@ type ContractBase = Omit<
                 readonly cardinality: 'N:1';
                 readonly nullable: false;
                 readonly on: {
-                  readonly localFields: readonly ['authorId'];
+                  readonly localFields: readonly ['userId'];
                   readonly targetFields: readonly ['id'];
                 };
               };
             };
             readonly storage: {
-              readonly collection: 'posts';
+              readonly collection: 'accounts';
               readonly fields: {
-                readonly authorId: { readonly field: 'authorId' };
-                readonly content: { readonly field: 'content' };
+                readonly access_token: { readonly field: 'access_token' };
+                readonly expires_at: { readonly field: 'expires_at' };
                 readonly id: { readonly field: '_id' };
-                readonly title: { readonly field: 'title' };
+                readonly id_token: { readonly field: 'id_token' };
+                readonly provider: { readonly field: 'provider' };
+                readonly providerAccountId: { readonly field: 'providerAccountId' };
+                readonly refresh_token: { readonly field: 'refresh_token' };
+                readonly scope: { readonly field: 'scope' };
+                readonly session_state: { readonly field: 'session_state' };
+                readonly token_type: { readonly field: 'token_type' };
+                readonly type: { readonly field: 'type' };
+                readonly userId: { readonly field: 'userId' };
               };
             };
           };
-          readonly User: {
+          readonly ChecklistItem: {
             readonly fields: {
-              readonly email: {
+              readonly assignedToId: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/objectId@1' };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/date@1' };
+              };
+              readonly group: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/objectId@1' };
+              };
+              readonly isCompleted: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/bool@1' };
+              };
+              readonly order: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/int32@1' };
+              };
+              readonly title: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly tripId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/objectId@1' };
+              };
+              readonly updatedAt: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/date@1' };
+              };
+            };
+            readonly relations: {
+              readonly assignedTo: {
+                readonly to: {
+                  readonly namespace: '__unbound__' & NamespaceId;
+                  readonly model: 'User';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: true;
+                readonly on: {
+                  readonly localFields: readonly ['assignedToId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly trip: {
+                readonly to: {
+                  readonly namespace: '__unbound__' & NamespaceId;
+                  readonly model: 'Trip';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['tripId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly collection: 'checklist_items';
+              readonly fields: {
+                readonly assignedToId: { readonly field: 'assignedToId' };
+                readonly createdAt: { readonly field: 'createdAt' };
+                readonly group: { readonly field: 'group' };
+                readonly id: { readonly field: '_id' };
+                readonly isCompleted: { readonly field: 'isCompleted' };
+                readonly order: { readonly field: 'order' };
+                readonly title: { readonly field: 'title' };
+                readonly tripId: { readonly field: 'tripId' };
+                readonly updatedAt: { readonly field: 'updatedAt' };
+              };
+            };
+          };
+          readonly Expense: {
+            readonly fields: {
+              readonly amountCents: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/int32@1' };
+              };
+              readonly category: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/date@1' };
+              };
+              readonly currency: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
               };
@@ -197,44 +1025,849 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/objectId@1' };
               };
-              readonly name: {
+              readonly itineraryItemId: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/objectId@1' };
+              };
+              readonly notes: {
                 readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
               };
-              readonly username: {
-                readonly nullable: true;
+              readonly paidById: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/objectId@1' };
+              };
+              readonly spentAt: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/date-string@1' };
+              };
+              readonly title: {
+                readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly tripId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/objectId@1' };
+              };
+              readonly updatedAt: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/date@1' };
               };
             };
             readonly relations: {
-              readonly posts: {
+              readonly itineraryItem: {
                 readonly to: {
                   readonly namespace: '__unbound__' & NamespaceId;
-                  readonly model: 'Post';
+                  readonly model: 'ItineraryItem';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: true;
+                readonly on: {
+                  readonly localFields: readonly ['itineraryItemId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly paidBy: {
+                readonly to: {
+                  readonly namespace: '__unbound__' & NamespaceId;
+                  readonly model: 'User';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['paidById'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly trip: {
+                readonly to: {
+                  readonly namespace: '__unbound__' & NamespaceId;
+                  readonly model: 'Trip';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['tripId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly collection: 'expenses';
+              readonly fields: {
+                readonly amountCents: { readonly field: 'amountCents' };
+                readonly category: { readonly field: 'category' };
+                readonly createdAt: { readonly field: 'createdAt' };
+                readonly currency: { readonly field: 'currency' };
+                readonly id: { readonly field: '_id' };
+                readonly itineraryItemId: { readonly field: 'itineraryItemId' };
+                readonly notes: { readonly field: 'notes' };
+                readonly paidById: { readonly field: 'paidById' };
+                readonly spentAt: { readonly field: 'spentAt' };
+                readonly title: { readonly field: 'title' };
+                readonly tripId: { readonly field: 'tripId' };
+                readonly updatedAt: { readonly field: 'updatedAt' };
+              };
+            };
+          };
+          readonly ItineraryItem: {
+            readonly fields: {
+              readonly bookingCode: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly bookingUrl: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly category: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/date@1' };
+              };
+              readonly createdById: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/objectId@1' };
+              };
+              readonly currency: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly dayDate: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/date-string@1' };
+              };
+              readonly endTime: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/time-string@1' };
+              };
+              readonly estimatedCostCents: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/int32@1' };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/objectId@1' };
+              };
+              readonly isConfirmed: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/bool@1' };
+              };
+              readonly location: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'valueObject';
+                  readonly plane: 'storage';
+                  readonly namespaceId: '__unbound__';
+                  readonly entityKind: 'valueObject';
+                  readonly entityName: 'Location';
+                };
+              };
+              readonly notes: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly order: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/int32@1' };
+              };
+              readonly startTime: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/time-string@1' };
+              };
+              readonly title: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly tripId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/objectId@1' };
+              };
+              readonly updatedAt: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/date@1' };
+              };
+            };
+            readonly relations: {
+              readonly createdBy: {
+                readonly to: {
+                  readonly namespace: '__unbound__' & NamespaceId;
+                  readonly model: 'User';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['createdById'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly expenses: {
+                readonly to: {
+                  readonly namespace: '__unbound__' & NamespaceId;
+                  readonly model: 'Expense';
                 };
                 readonly cardinality: '1:N';
                 readonly on: {
                   readonly localFields: readonly ['id'];
-                  readonly targetFields: readonly ['authorId'];
+                  readonly targetFields: readonly ['itineraryItemId'];
+                };
+              };
+              readonly trip: {
+                readonly to: {
+                  readonly namespace: '__unbound__' & NamespaceId;
+                  readonly model: 'Trip';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['tripId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly collection: 'itinerary_items';
+              readonly fields: {
+                readonly bookingCode: { readonly field: 'bookingCode' };
+                readonly bookingUrl: { readonly field: 'bookingUrl' };
+                readonly category: { readonly field: 'category' };
+                readonly createdAt: { readonly field: 'createdAt' };
+                readonly createdById: { readonly field: 'createdById' };
+                readonly currency: { readonly field: 'currency' };
+                readonly dayDate: { readonly field: 'dayDate' };
+                readonly endTime: { readonly field: 'endTime' };
+                readonly estimatedCostCents: { readonly field: 'estimatedCostCents' };
+                readonly id: { readonly field: '_id' };
+                readonly isConfirmed: { readonly field: 'isConfirmed' };
+                readonly location: { readonly field: 'location' };
+                readonly notes: { readonly field: 'notes' };
+                readonly order: { readonly field: 'order' };
+                readonly startTime: { readonly field: 'startTime' };
+                readonly title: { readonly field: 'title' };
+                readonly tripId: { readonly field: 'tripId' };
+                readonly updatedAt: { readonly field: 'updatedAt' };
+              };
+            };
+          };
+          readonly Session: {
+            readonly fields: {
+              readonly expires: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/date@1' };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/objectId@1' };
+              };
+              readonly sessionToken: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly userId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/objectId@1' };
+              };
+            };
+            readonly relations: {
+              readonly user: {
+                readonly to: {
+                  readonly namespace: '__unbound__' & NamespaceId;
+                  readonly model: 'User';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['userId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly collection: 'sessions';
+              readonly fields: {
+                readonly expires: { readonly field: 'expires' };
+                readonly id: { readonly field: '_id' };
+                readonly sessionToken: { readonly field: 'sessionToken' };
+                readonly userId: { readonly field: 'userId' };
+              };
+            };
+          };
+          readonly Trip: {
+            readonly fields: {
+              readonly budgetCents: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/int32@1' };
+              };
+              readonly coverImageUrl: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/date@1' };
+              };
+              readonly currency: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly description: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly destination: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'valueObject';
+                  readonly plane: 'storage';
+                  readonly namespaceId: '__unbound__';
+                  readonly entityKind: 'valueObject';
+                  readonly entityName: 'Location';
+                };
+              };
+              readonly endDate: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/date-string@1' };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/objectId@1' };
+              };
+              readonly ownerId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/objectId@1' };
+              };
+              readonly startDate: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/date-string@1' };
+              };
+              readonly status: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly title: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly updatedAt: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/date@1' };
+              };
+            };
+            readonly relations: {
+              readonly checklistItems: {
+                readonly to: {
+                  readonly namespace: '__unbound__' & NamespaceId;
+                  readonly model: 'ChecklistItem';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['tripId'];
+                };
+              };
+              readonly expenses: {
+                readonly to: {
+                  readonly namespace: '__unbound__' & NamespaceId;
+                  readonly model: 'Expense';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['tripId'];
+                };
+              };
+              readonly itineraryItems: {
+                readonly to: {
+                  readonly namespace: '__unbound__' & NamespaceId;
+                  readonly model: 'ItineraryItem';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['tripId'];
+                };
+              };
+              readonly members: {
+                readonly to: {
+                  readonly namespace: '__unbound__' & NamespaceId;
+                  readonly model: 'TripMember';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['tripId'];
+                };
+              };
+              readonly owner: {
+                readonly to: {
+                  readonly namespace: '__unbound__' & NamespaceId;
+                  readonly model: 'User';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['ownerId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly collection: 'trips';
+              readonly fields: {
+                readonly budgetCents: { readonly field: 'budgetCents' };
+                readonly coverImageUrl: { readonly field: 'coverImageUrl' };
+                readonly createdAt: { readonly field: 'createdAt' };
+                readonly currency: { readonly field: 'currency' };
+                readonly description: { readonly field: 'description' };
+                readonly destination: { readonly field: 'destination' };
+                readonly endDate: { readonly field: 'endDate' };
+                readonly id: { readonly field: '_id' };
+                readonly ownerId: { readonly field: 'ownerId' };
+                readonly startDate: { readonly field: 'startDate' };
+                readonly status: { readonly field: 'status' };
+                readonly title: { readonly field: 'title' };
+                readonly updatedAt: { readonly field: 'updatedAt' };
+              };
+            };
+          };
+          readonly TripMember: {
+            readonly fields: {
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/date@1' };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/objectId@1' };
+              };
+              readonly invitedEmail: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly role: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly status: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly tripId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/objectId@1' };
+              };
+              readonly updatedAt: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/date@1' };
+              };
+              readonly userId: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/objectId@1' };
+              };
+            };
+            readonly relations: {
+              readonly trip: {
+                readonly to: {
+                  readonly namespace: '__unbound__' & NamespaceId;
+                  readonly model: 'Trip';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['tripId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly user: {
+                readonly to: {
+                  readonly namespace: '__unbound__' & NamespaceId;
+                  readonly model: 'User';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: true;
+                readonly on: {
+                  readonly localFields: readonly ['userId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly collection: 'trip_members';
+              readonly fields: {
+                readonly createdAt: { readonly field: 'createdAt' };
+                readonly id: { readonly field: '_id' };
+                readonly invitedEmail: { readonly field: 'invitedEmail' };
+                readonly role: { readonly field: 'role' };
+                readonly status: { readonly field: 'status' };
+                readonly tripId: { readonly field: 'tripId' };
+                readonly updatedAt: { readonly field: 'updatedAt' };
+                readonly userId: { readonly field: 'userId' };
+              };
+            };
+          };
+          readonly User: {
+            readonly fields: {
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/date@1' };
+              };
+              readonly defaultCurrency: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly email: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly emailVerified: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/date@1' };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/objectId@1' };
+              };
+              readonly image: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly name: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly updatedAt: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/date@1' };
+              };
+            };
+            readonly relations: {
+              readonly accounts: {
+                readonly to: {
+                  readonly namespace: '__unbound__' & NamespaceId;
+                  readonly model: 'Account';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['userId'];
+                };
+              };
+              readonly assignedChecklistItems: {
+                readonly to: {
+                  readonly namespace: '__unbound__' & NamespaceId;
+                  readonly model: 'ChecklistItem';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['assignedToId'];
+                };
+              };
+              readonly createdItineraryItems: {
+                readonly to: {
+                  readonly namespace: '__unbound__' & NamespaceId;
+                  readonly model: 'ItineraryItem';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['createdById'];
+                };
+              };
+              readonly ownedTrips: {
+                readonly to: {
+                  readonly namespace: '__unbound__' & NamespaceId;
+                  readonly model: 'Trip';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['ownerId'];
+                };
+              };
+              readonly paidExpenses: {
+                readonly to: {
+                  readonly namespace: '__unbound__' & NamespaceId;
+                  readonly model: 'Expense';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['paidById'];
+                };
+              };
+              readonly sessions: {
+                readonly to: {
+                  readonly namespace: '__unbound__' & NamespaceId;
+                  readonly model: 'Session';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['userId'];
+                };
+              };
+              readonly tripMemberships: {
+                readonly to: {
+                  readonly namespace: '__unbound__' & NamespaceId;
+                  readonly model: 'TripMember';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['userId'];
                 };
               };
             };
             readonly storage: {
               readonly collection: 'users';
               readonly fields: {
+                readonly createdAt: { readonly field: 'createdAt' };
+                readonly defaultCurrency: { readonly field: 'defaultCurrency' };
                 readonly email: { readonly field: 'email' };
+                readonly emailVerified: { readonly field: 'emailVerified' };
                 readonly id: { readonly field: '_id' };
+                readonly image: { readonly field: 'image' };
                 readonly name: { readonly field: 'name' };
-                readonly username: { readonly field: 'username' };
+                readonly updatedAt: { readonly field: 'updatedAt' };
               };
             };
           };
+          readonly VerificationToken: {
+            readonly fields: {
+              readonly expires: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/date@1' };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/objectId@1' };
+              };
+              readonly identifier: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly token: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+            };
+            readonly relations: Record<string, never>;
+            readonly storage: {
+              readonly collection: 'verification_tokens';
+              readonly fields: {
+                readonly expires: { readonly field: 'expires' };
+                readonly id: { readonly field: '_id' };
+                readonly identifier: { readonly field: 'identifier' };
+                readonly token: { readonly field: 'token' };
+              };
+            };
+          };
+        };
+        readonly enum: {
+          readonly ExpenseCategory: {
+            readonly codecId: 'mongo/string@1';
+            readonly members: readonly [
+              { readonly name: 'FLIGHT'; readonly value: 'flight' },
+              { readonly name: 'ACCOMMODATION'; readonly value: 'accommodation' },
+              { readonly name: 'FOOD'; readonly value: 'food' },
+              { readonly name: 'TRANSPORT'; readonly value: 'transport' },
+              { readonly name: 'ACTIVITY'; readonly value: 'activity' },
+              { readonly name: 'SHOPPING'; readonly value: 'shopping' },
+              { readonly name: 'OTHER'; readonly value: 'other' },
+            ];
+          };
+          readonly ItineraryCategory: {
+            readonly codecId: 'mongo/string@1';
+            readonly members: readonly [
+              { readonly name: 'FLIGHT'; readonly value: 'flight' },
+              { readonly name: 'ACCOMMODATION'; readonly value: 'accommodation' },
+              { readonly name: 'ACTIVITY'; readonly value: 'activity' },
+              { readonly name: 'FOOD'; readonly value: 'food' },
+              { readonly name: 'TRANSPORT'; readonly value: 'transport' },
+              { readonly name: 'OTHER'; readonly value: 'other' },
+            ];
+          };
+          readonly TripMemberRole: {
+            readonly codecId: 'mongo/string@1';
+            readonly members: readonly [
+              { readonly name: 'OWNER'; readonly value: 'owner' },
+              { readonly name: 'EDITOR'; readonly value: 'editor' },
+              { readonly name: 'VIEWER'; readonly value: 'viewer' },
+            ];
+          };
+          readonly TripMemberStatus: {
+            readonly codecId: 'mongo/string@1';
+            readonly members: readonly [
+              { readonly name: 'PENDING'; readonly value: 'pending' },
+              { readonly name: 'ACCEPTED'; readonly value: 'accepted' },
+              { readonly name: 'DECLINED'; readonly value: 'declined' },
+            ];
+          };
+          readonly TripStatus: {
+            readonly codecId: 'mongo/string@1';
+            readonly members: readonly [
+              { readonly name: 'PLANNING'; readonly value: 'planning' },
+              { readonly name: 'CONFIRMED'; readonly value: 'confirmed' },
+              { readonly name: 'ONGOING'; readonly value: 'ongoing' },
+              { readonly name: 'COMPLETED'; readonly value: 'completed' },
+              { readonly name: 'ARCHIVED'; readonly value: 'archived' },
+            ];
+          };
+        };
+        readonly enumMemberTypes?: {
+          readonly ExpenseCategory: readonly [
+            { readonly name: 'FLIGHT'; readonly value: 'flight' },
+            { readonly name: 'ACCOMMODATION'; readonly value: 'accommodation' },
+            { readonly name: 'FOOD'; readonly value: 'food' },
+            { readonly name: 'TRANSPORT'; readonly value: 'transport' },
+            { readonly name: 'ACTIVITY'; readonly value: 'activity' },
+            { readonly name: 'SHOPPING'; readonly value: 'shopping' },
+            { readonly name: 'OTHER'; readonly value: 'other' },
+          ];
+          readonly ItineraryCategory: readonly [
+            { readonly name: 'FLIGHT'; readonly value: 'flight' },
+            { readonly name: 'ACCOMMODATION'; readonly value: 'accommodation' },
+            { readonly name: 'ACTIVITY'; readonly value: 'activity' },
+            { readonly name: 'FOOD'; readonly value: 'food' },
+            { readonly name: 'TRANSPORT'; readonly value: 'transport' },
+            { readonly name: 'OTHER'; readonly value: 'other' },
+          ];
+          readonly TripMemberRole: readonly [
+            { readonly name: 'OWNER'; readonly value: 'owner' },
+            { readonly name: 'EDITOR'; readonly value: 'editor' },
+            { readonly name: 'VIEWER'; readonly value: 'viewer' },
+          ];
+          readonly TripMemberStatus: readonly [
+            { readonly name: 'PENDING'; readonly value: 'pending' },
+            { readonly name: 'ACCEPTED'; readonly value: 'accepted' },
+            { readonly name: 'DECLINED'; readonly value: 'declined' },
+          ];
+          readonly TripStatus: readonly [
+            { readonly name: 'PLANNING'; readonly value: 'planning' },
+            { readonly name: 'CONFIRMED'; readonly value: 'confirmed' },
+            { readonly name: 'ONGOING'; readonly value: 'ongoing' },
+            { readonly name: 'COMPLETED'; readonly value: 'completed' },
+            { readonly name: 'ARCHIVED'; readonly value: 'archived' },
+          ];
         };
       };
     };
   };
   readonly requiredCapabilities: readonly never[];
   readonly extensions: {};
+  readonly execution: {
+    readonly executionHash: ExecutionHash;
+    readonly mutations: {
+      readonly defaults: readonly [
+        {
+          readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'checklist_items';
+            readonly field: 'createdAt';
+            readonly namespace: '__unbound__';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly onUpdate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'checklist_items';
+            readonly field: 'updatedAt';
+            readonly namespace: '__unbound__';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'expenses';
+            readonly field: 'createdAt';
+            readonly namespace: '__unbound__';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly onUpdate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'expenses';
+            readonly field: 'updatedAt';
+            readonly namespace: '__unbound__';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'itinerary_items';
+            readonly field: 'createdAt';
+            readonly namespace: '__unbound__';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly onUpdate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'itinerary_items';
+            readonly field: 'updatedAt';
+            readonly namespace: '__unbound__';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'trip_members';
+            readonly field: 'createdAt';
+            readonly namespace: '__unbound__';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly onUpdate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'trip_members';
+            readonly field: 'updatedAt';
+            readonly namespace: '__unbound__';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'trips';
+            readonly field: 'createdAt';
+            readonly namespace: '__unbound__';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly onUpdate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'trips';
+            readonly field: 'updatedAt';
+            readonly namespace: '__unbound__';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'users';
+            readonly field: 'createdAt';
+            readonly namespace: '__unbound__';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly onUpdate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'users';
+            readonly field: 'updatedAt';
+            readonly namespace: '__unbound__';
+          };
+        },
+      ];
+    };
+  };
   readonly meta: {};
   readonly profileHash: ProfileHash;
 };

@@ -1,5 +1,7 @@
 import type { AuthOptions } from 'next-auth';
 import GoogleProvider from 'next-auth/providers/google';
+import { createPrismaAuthAdapter } from '@/lib/prisma-auth-adapter';
+import { db } from '@/prisma/db';
 
 function getRequiredEnv(name: string): string {
   const value = process.env[name];
@@ -10,8 +12,9 @@ function getRequiredEnv(name: string): string {
 }
 
 export const authOptions: AuthOptions = {
+  adapter: createPrismaAuthAdapter(db),
   session: {
-    strategy: 'jwt',
+    strategy: 'database',
   },
   providers: [
     GoogleProvider({
@@ -20,9 +23,9 @@ export const authOptions: AuthOptions = {
     }),
   ],
   callbacks: {
-    async session({ session, token }) {
-      if (session.user && token.sub) {
-        session.user.id = token.sub;
+    async session({ session, user }) {
+      if (session.user && user) {
+        session.user.id = user.id;
       }
       return session;
     },
