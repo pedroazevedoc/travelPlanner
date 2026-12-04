@@ -1,19 +1,232 @@
 // use prisma-8
+model mixin Timestamps {
+  createdAt DateTime @onCreate(now())
+  updatedAt DateTime @onCreate(now()) @onUpdate(now())
+}
+
+type Location {
+  name      String
+  address   String?
+  city      String?
+  country   String?
+  latitude  Float?
+  longitude Float?
+}
+
+enum TripStatus {
+  @@type("mongo/string@1")
+  PLANNING = "planning"
+  CONFIRMED = "confirmed"
+  ONGOING = "ongoing"
+  COMPLETED = "completed"
+  ARCHIVED = "archived"
+}
+
+enum TripMemberRole {
+  @@type("mongo/string@1")
+  OWNER = "owner"
+  EDITOR = "editor"
+  VIEWER = "viewer"
+}
+
+enum TripMemberStatus {
+  @@type("mongo/string@1")
+  PENDING = "pending"
+  ACCEPTED = "accepted"
+  DECLINED = "declined"
+}
+
+enum ItineraryCategory {
+  @@type("mongo/string@1")
+  FLIGHT = "flight"
+  ACCOMMODATION = "accommodation"
+  ACTIVITY = "activity"
+  FOOD = "food"
+  TRANSPORT = "transport"
+  OTHER = "other"
+}
+
+enum ExpenseCategory {
+  @@type("mongo/string@1")
+  FLIGHT = "flight"
+  ACCOMMODATION = "accommodation"
+  FOOD = "food"
+  TRANSPORT = "transport"
+  ACTIVITY = "activity"
+  SHOPPING = "shopping"
+  OTHER = "other"
+}
 
 model User {
-  id       ObjectId @id @map("_id")
-  email    String   @unique
-  username String?
-  name     String?
-  posts    Post[]
+  id                     ObjectId        @id @map("_id")
+  name                   String?
+  email                  String          @unique
+  emailVerified          DateTime?
+  image                  String?
+  defaultCurrency        String
+  +Timestamps
+
+  accounts               Account[]
+  sessions               Session[]
+  ownedTrips             Trip[]
+  tripMemberships        TripMember[]
+  createdItineraryItems  ItineraryItem[]
+  paidExpenses           Expense[]
+  assignedChecklistItems ChecklistItem[]
+
   @@map("users")
 }
 
-model Post {
-  id       ObjectId @id @map("_id")
-  title    String
-  content  String?
-  author   User     @relation(fields: [authorId], references: [id])
-  authorId ObjectId
-  @@map("posts")
+model Account {
+  id                ObjectId @id @map("_id")
+  userId            ObjectId
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+
+  user              User     @relation(fields: [userId], references: [id])
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+  @@map("accounts")
+}
+
+model Session {
+  id           ObjectId @id @map("_id")
+  sessionToken String   @unique
+  userId       ObjectId
+  expires      DateTime
+
+  user         User     @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@map("sessions")
+}
+
+model VerificationToken {
+  id         ObjectId @id @map("_id")
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+  @@map("verification_tokens")
+}
+
+model Trip {
+  id             ObjectId        @id @map("_id")
+  ownerId        ObjectId
+  title          String
+  description    String?
+  coverImageUrl  String?
+  destination    Location
+  startDate      Date
+  endDate        Date
+  status         TripStatus
+  budgetCents    Int?
+  currency       String
+  +Timestamps
+
+  owner          User            @relation(fields: [ownerId], references: [id])
+  members        TripMember[]
+  itineraryItems ItineraryItem[]
+  expenses       Expense[]
+  checklistItems ChecklistItem[]
+
+  @@index([ownerId, startDate])
+  @@map("trips")
+}
+
+model TripMember {
+  id           ObjectId         @id @map("_id")
+  tripId       ObjectId
+  userId       ObjectId?
+  invitedEmail String
+  role         TripMemberRole
+  status       TripMemberStatus
+  +Timestamps
+
+  trip         Trip             @relation(fields: [tripId], references: [id])
+  user         User?            @relation(fields: [userId], references: [id])
+
+  @@unique([tripId, invitedEmail])
+  @@index([userId])
+  @@index([tripId])
+  @@map("trip_members")
+}
+
+model ItineraryItem {
+  id                 ObjectId          @id @map("_id")
+  tripId             ObjectId
+  createdById        ObjectId
+  title              String
+  notes              String?
+  category           ItineraryCategory
+  dayDate            Date
+  startTime          Time?
+  endTime            Time?
+  order              Int
+  location           Location?
+  bookingCode        String?
+  bookingUrl         String?
+  isConfirmed        Boolean
+  estimatedCostCents Int?
+  currency           String?
+  +Timestamps
+
+  trip               Trip              @relation(fields: [tripId], references: [id])
+  createdBy          User              @relation(fields: [createdById], references: [id])
+  expenses           Expense[]
+
+  @@index([tripId, dayDate, order])
+  @@index([createdById])
+  @@map("itinerary_items")
+}
+
+model Expense {
+  id              ObjectId        @id @map("_id")
+  tripId          ObjectId
+  paidById        ObjectId
+  itineraryItemId ObjectId?
+  title           String
+  category        ExpenseCategory
+  amountCents     Int
+  currency        String
+  spentAt         Date
+  notes           String?
+  +Timestamps
+
+  trip            Trip            @relation(fields: [tripId], references: [id])
+  paidBy          User            @relation(fields: [paidById], references: [id])
+  itineraryItem   ItineraryItem?  @relation(fields: [itineraryItemId], references: [id])
+
+  @@index([tripId, spentAt])
+  @@index([tripId, category])
+  @@index([paidById])
+  @@map("expenses")
+}
+
+model ChecklistItem {
+  id           ObjectId  @id @map("_id")
+  tripId       ObjectId
+  assignedToId ObjectId?
+  title        String
+  group        String?
+  isCompleted  Boolean
+  order        Int
+  +Timestamps
+
+  trip         Trip      @relation(fields: [tripId], references: [id])
+  assignedTo   User?     @relation(fields: [assignedToId], references: [id])
+
+  @@index([tripId, order])
+  @@index([assignedToId])
+  @@map("checklist_items")
 }
