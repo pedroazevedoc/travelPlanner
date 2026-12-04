@@ -1,24 +1,44 @@
 # Planejador de Viagens (`travel-planner`)
 
-> Last updated: 2026-12-01
+> Last updated: 2026-12-04
 
-Aplicação web construída com Next.js, React, TypeScript, Tailwind CSS e shadcn/ui para planejamento e organização de viagens.
+Aplicação web construída com Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, Prisma 8 (MongoDB) e NextAuth para planejamento e organização de viagens.
 
 ## Pré-requisitos
 
 - Node.js 20+
 - npm
+- MongoDB >= 8.0 (local ou via Docker, ex.: `docker run mongo:8`)
 
 ## Primeiros passos
 
-Instale as dependências e inicie o servidor de desenvolvimento:
+1. Instale as dependências:
 
 ```bash
 npm install
+```
+
+2. Copie o arquivo de variáveis de ambiente e preencha os valores reais:
+
+```bash
+cp .env.example .env
+```
+
+Variáveis esperadas no `.env`:
+
+- `DATABASE_URL` — string de conexão do MongoDB (`mongodb://...`)
+- `NODE_ENV` — ambiente (`development`)
+- `NEXTAUTH_SECRET` — segredo usado pelo NextAuth
+- `NEXTAUTH_URL` — URL base da aplicação (ex.: `http://localhost:3000`)
+- `GOOGLE_CLIENT_ID` e `GOOGLE_CLIENT_SECRET` — credenciais OAuth do Google
+
+3. Inicie o servidor de desenvolvimento:
+
+```bash
 npm run dev
 ```
 
-Acesse [http://localhost:3000](http://localhost:3000) (página inicial) ou [http://localhost:3000/dashboard](http://localhost:3000/dashboard) (layout com sidebar).
+Acesse [http://localhost:3000](http://localhost:3000) (landing page) ou [http://localhost:3000/dashboard](http://localhost:3000/dashboard) (layout com sidebar).
 
 ## Scripts disponíveis
 
@@ -28,13 +48,17 @@ Acesse [http://localhost:3000](http://localhost:3000) (página inicial) ou [http
 | `npm run build` | Gera o build de produção (`next build`) |
 | `npm run start` | Inicia o servidor em modo produção (`next start`) |
 | `npm run lint` | Executa a verificação de lint (`eslint`) |
+| `npm run contract:emit` | Emite `contract.json` e `contract.d.ts` a partir de `src/prisma/contract.prisma` |
 
 ## Estrutura principal
 
-- `src/app/` — Rotas do App Router (`/` e `/dashboard`), layout raiz e estilos globais (`globals.css`).
-- `src/components/` — Componentes da aplicação (`app-sidebar.tsx`, `search-form.tsx`, `version-switcher.tsx`) e primitivos `shadcn/ui` em `src/components/ui/`.
+- `src/app/` — Rotas do App Router (`/`, `/dashboard`, `/api/auth/[...nextauth]`), componentes da landing page (`_components/`), layout raiz e estilos globais (`globals.css`).
+- `src/components/` — Componentes compartilhados (`app-header.tsx`, `app-sidebar.tsx`, `mode-toggle.tsx`, `search-form.tsx`, `version-switcher.tsx`) e primitivos `shadcn/ui` em `src/components/ui/`.
+- `src/prisma/` — Contrato Prisma 8 (`contract.prisma`), artefatos emitidos e cliente singleton do MongoDB (`db.ts`).
+- `src/providers/` — Providers React (`auth.tsx` e `theme-provider.tsx`).
 - `src/hooks/` — Hooks reutilizáveis (`use-mobile.ts`).
-- `src/lib/` — Utilitários (`utils.ts`).
+- `src/lib/` — Configuração de autenticação (`auth.ts`) e utilitários (`utils.ts`).
+- `migrations/` e `prisma.config.ts` — Snapshots de migrations e configuração do Prisma 8.
 
 ## Documentação
 
