@@ -16,6 +16,9 @@ export const authOptions: AuthOptions = {
   session: {
     strategy: 'database',
   },
+  pages: {
+    signIn: '/login',
+  },
   providers: [
     GoogleProvider({
       clientId: getRequiredEnv('GOOGLE_CLIENT_ID'),
