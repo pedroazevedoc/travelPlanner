@@ -127,10 +127,10 @@ export function ProfileAccountCard({ profile }: ProfileAccountCardProps) {
           variant="outline"
           size="sm"
           nativeButton={false}
-          render={<Link href="/dashboard" />}
+          render={<Link href="/explorar" />}
         >
           <Map data-icon="inline-start" />
-          <span>Ir para minhas viagens</span>
+          <span>Explorar viagens</span>
         </Button>
       </CardFooter>
     </Card>
