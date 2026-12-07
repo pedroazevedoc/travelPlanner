@@ -8,12 +8,20 @@
       "model": "Account",
       "namespace": "__unbound__"
     },
+    "cart_items": {
+      "model": "CartItem",
+      "namespace": "__unbound__"
+    },
     "checklist_items": {
       "model": "ChecklistItem",
       "namespace": "__unbound__"
     },
     "expenses": {
       "model": "Expense",
+      "namespace": "__unbound__"
+    },
+    "favorites": {
+      "model": "Favorite",
       "namespace": "__unbound__"
     },
     "itinerary_items": {
@@ -104,6 +112,27 @@
               {
                 "name": "OTHER",
                 "value": "other"
+              }
+            ]
+          },
+          "TravelItemType": {
+            "codecId": "mongo/string@1",
+            "members": [
+              {
+                "name": "DESTINATION",
+                "value": "destination"
+              },
+              {
+                "name": "ACCOMMODATION",
+                "value": "accommodation"
+              },
+              {
+                "name": "ACTIVITY",
+                "value": "activity"
+              },
+              {
+                "name": "PACKAGE",
+                "value": "package"
               }
             ]
           },
@@ -308,6 +337,159 @@
                 },
                 "type": {
                   "field": "type"
+                },
+                "userId": {
+                  "field": "userId"
+                }
+              }
+            }
+          },
+          "CartItem": {
+            "fields": {
+              "createdAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/date@1",
+                  "kind": "scalar"
+                }
+              },
+              "currency": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/objectId@1",
+                  "kind": "scalar"
+                }
+              },
+              "imageUrl": {
+                "nullable": true,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
+              },
+              "itemType": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                },
+                "valueSet": {
+                  "entityKind": "enum",
+                  "entityName": "TravelItemType",
+                  "namespaceId": "__unbound__",
+                  "plane": "domain"
+                }
+              },
+              "priceInCents": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/int32@1",
+                  "kind": "scalar"
+                }
+              },
+              "quantity": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/int32@1",
+                  "kind": "scalar"
+                }
+              },
+              "slug": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
+              },
+              "subtitle": {
+                "nullable": true,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
+              },
+              "title": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
+              },
+              "updatedAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/date@1",
+                  "kind": "scalar"
+                }
+              },
+              "userId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/objectId@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "user": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "userId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "User",
+                  "namespace": "__unbound__"
+                }
+              }
+            },
+            "storage": {
+              "collection": "cart_items",
+              "fields": {
+                "createdAt": {
+                  "field": "createdAt"
+                },
+                "currency": {
+                  "field": "currency"
+                },
+                "id": {
+                  "field": "_id"
+                },
+                "imageUrl": {
+                  "field": "imageUrl"
+                },
+                "itemType": {
+                  "field": "itemType"
+                },
+                "priceInCents": {
+                  "field": "priceInCents"
+                },
+                "quantity": {
+                  "field": "quantity"
+                },
+                "slug": {
+                  "field": "slug"
+                },
+                "subtitle": {
+                  "field": "subtitle"
+                },
+                "title": {
+                  "field": "title"
+                },
+                "updatedAt": {
+                  "field": "updatedAt"
                 },
                 "userId": {
                   "field": "userId"
@@ -629,6 +811,162 @@
                 },
                 "updatedAt": {
                   "field": "updatedAt"
+                }
+              }
+            }
+          },
+          "Favorite": {
+            "fields": {
+              "createdAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/date@1",
+                  "kind": "scalar"
+                }
+              },
+              "currency": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/objectId@1",
+                  "kind": "scalar"
+                }
+              },
+              "imageUrl": {
+                "nullable": true,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
+              },
+              "itemType": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                },
+                "valueSet": {
+                  "entityKind": "enum",
+                  "entityName": "TravelItemType",
+                  "namespaceId": "__unbound__",
+                  "plane": "domain"
+                }
+              },
+              "location": {
+                "nullable": false,
+                "type": {
+                  "entityKind": "valueObject",
+                  "entityName": "Location",
+                  "kind": "valueObject",
+                  "namespaceId": "__unbound__",
+                  "plane": "storage"
+                }
+              },
+              "priceInCents": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/int32@1",
+                  "kind": "scalar"
+                }
+              },
+              "slug": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
+              },
+              "subtitle": {
+                "nullable": true,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
+              },
+              "title": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
+              },
+              "updatedAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/date@1",
+                  "kind": "scalar"
+                }
+              },
+              "userId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/objectId@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "user": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "userId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "User",
+                  "namespace": "__unbound__"
+                }
+              }
+            },
+            "storage": {
+              "collection": "favorites",
+              "fields": {
+                "createdAt": {
+                  "field": "createdAt"
+                },
+                "currency": {
+                  "field": "currency"
+                },
+                "id": {
+                  "field": "_id"
+                },
+                "imageUrl": {
+                  "field": "imageUrl"
+                },
+                "itemType": {
+                  "field": "itemType"
+                },
+                "location": {
+                  "field": "location"
+                },
+                "priceInCents": {
+                  "field": "priceInCents"
+                },
+                "slug": {
+                  "field": "slug"
+                },
+                "subtitle": {
+                  "field": "subtitle"
+                },
+                "title": {
+                  "field": "title"
+                },
+                "updatedAt": {
+                  "field": "updatedAt"
+                },
+                "userId": {
+                  "field": "userId"
                 }
               }
             }
@@ -1398,6 +1736,21 @@
                   "namespace": "__unbound__"
                 }
               },
+              "cartItems": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "userId"
+                  ]
+                },
+                "to": {
+                  "model": "CartItem",
+                  "namespace": "__unbound__"
+                }
+              },
               "createdItineraryItems": {
                 "cardinality": "1:N",
                 "on": {
@@ -1410,6 +1763,21 @@
                 },
                 "to": {
                   "model": "ItineraryItem",
+                  "namespace": "__unbound__"
+                }
+              },
+              "favorites": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "userId"
+                  ]
+                },
+                "to": {
+                  "model": "Favorite",
                   "namespace": "__unbound__"
                 }
               },
@@ -1668,6 +2036,107 @@
                 "validationLevel": "strict"
               }
             },
+            "cart_items": {
+              "indexes": [
+                {
+                  "keys": [
+                    {
+                      "direction": 1,
+                      "field": "userId"
+                    }
+                  ],
+                  "kind": "mongo-index",
+                  "name": "userId_1"
+                },
+                {
+                  "keys": [
+                    {
+                      "direction": 1,
+                      "field": "userId"
+                    },
+                    {
+                      "direction": 1,
+                      "field": "slug"
+                    }
+                  ],
+                  "kind": "mongo-index",
+                  "name": "userId_1_slug_1",
+                  "unique": true
+                }
+              ],
+              "kind": "mongo-collection",
+              "validator": {
+                "jsonSchema": {
+                  "additionalProperties": false,
+                  "bsonType": "object",
+                  "properties": {
+                    "_id": {
+                      "bsonType": "objectId"
+                    },
+                    "createdAt": {
+                      "bsonType": "date"
+                    },
+                    "currency": {
+                      "bsonType": "string"
+                    },
+                    "imageUrl": {
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "itemType": {
+                      "bsonType": "string",
+                      "enum": [
+                        "destination",
+                        "accommodation",
+                        "activity",
+                        "package"
+                      ]
+                    },
+                    "priceInCents": {
+                      "bsonType": "int"
+                    },
+                    "quantity": {
+                      "bsonType": "int"
+                    },
+                    "slug": {
+                      "bsonType": "string"
+                    },
+                    "subtitle": {
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "title": {
+                      "bsonType": "string"
+                    },
+                    "updatedAt": {
+                      "bsonType": "date"
+                    },
+                    "userId": {
+                      "bsonType": "objectId"
+                    }
+                  },
+                  "required": [
+                    "_id",
+                    "createdAt",
+                    "currency",
+                    "itemType",
+                    "priceInCents",
+                    "quantity",
+                    "slug",
+                    "title",
+                    "updatedAt",
+                    "userId"
+                  ]
+                },
+                "kind": "mongo-validator",
+                "validationAction": "error",
+                "validationLevel": "strict"
+              }
+            },
             "checklist_items": {
               "indexes": [
                 {
@@ -1860,6 +2329,146 @@
                     "title",
                     "tripId",
                     "updatedAt"
+                  ]
+                },
+                "kind": "mongo-validator",
+                "validationAction": "error",
+                "validationLevel": "strict"
+              }
+            },
+            "favorites": {
+              "indexes": [
+                {
+                  "keys": [
+                    {
+                      "direction": 1,
+                      "field": "userId"
+                    }
+                  ],
+                  "kind": "mongo-index",
+                  "name": "userId_1"
+                },
+                {
+                  "keys": [
+                    {
+                      "direction": 1,
+                      "field": "userId"
+                    },
+                    {
+                      "direction": 1,
+                      "field": "slug"
+                    }
+                  ],
+                  "kind": "mongo-index",
+                  "name": "userId_1_slug_1",
+                  "unique": true
+                }
+              ],
+              "kind": "mongo-collection",
+              "validator": {
+                "jsonSchema": {
+                  "additionalProperties": false,
+                  "bsonType": "object",
+                  "properties": {
+                    "_id": {
+                      "bsonType": "objectId"
+                    },
+                    "createdAt": {
+                      "bsonType": "date"
+                    },
+                    "currency": {
+                      "bsonType": "string"
+                    },
+                    "imageUrl": {
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "itemType": {
+                      "bsonType": "string",
+                      "enum": [
+                        "destination",
+                        "accommodation",
+                        "activity",
+                        "package"
+                      ]
+                    },
+                    "location": {
+                      "additionalProperties": false,
+                      "bsonType": "object",
+                      "properties": {
+                        "address": {
+                          "bsonType": [
+                            "null",
+                            "string"
+                          ]
+                        },
+                        "city": {
+                          "bsonType": [
+                            "null",
+                            "string"
+                          ]
+                        },
+                        "country": {
+                          "bsonType": [
+                            "null",
+                            "string"
+                          ]
+                        },
+                        "latitude": {
+                          "bsonType": [
+                            "null",
+                            "double"
+                          ]
+                        },
+                        "longitude": {
+                          "bsonType": [
+                            "null",
+                            "double"
+                          ]
+                        },
+                        "name": {
+                          "bsonType": "string"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "priceInCents": {
+                      "bsonType": "int"
+                    },
+                    "slug": {
+                      "bsonType": "string"
+                    },
+                    "subtitle": {
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "title": {
+                      "bsonType": "string"
+                    },
+                    "updatedAt": {
+                      "bsonType": "date"
+                    },
+                    "userId": {
+                      "bsonType": "objectId"
+                    }
+                  },
+                  "required": [
+                    "_id",
+                    "createdAt",
+                    "currency",
+                    "itemType",
+                    "location",
+                    "priceInCents",
+                    "slug",
+                    "title",
+                    "updatedAt",
+                    "userId"
                   ]
                 },
                 "kind": "mongo-validator",
@@ -2540,6 +3149,15 @@
                 "other"
               ]
             },
+            "TravelItemType": {
+              "kind": "valueSet",
+              "values": [
+                "destination",
+                "accommodation",
+                "activity",
+                "package"
+              ]
+            },
             "TripMemberRole": {
               "kind": "valueSet",
               "values": [
@@ -2572,12 +3190,38 @@
         "kind": "mongo-database"
       }
     },
-    "storageHash": "9fc39cac9f11fc6c746b820cb2fe068b75925d6deb741d257db4d2404556682f"
+    "storageHash": "a9c66e40b6528629fb96a0774441e330c92ccfbe45f9f858209f2bfcd1c3cf3e"
   },
   "execution": {
-    "executionHash": "af8c8afdd3fdb06db7f918c36958733abd53a9893968c06a2ca6ed37c3135780",
+    "executionHash": "d93ce72a0471110e070a51576f76636650422cb3d1bbb68b67acb1d4d3aafa94",
     "mutations": {
       "defaults": [
+        {
+          "onCreate": {
+            "id": "timestampNow",
+            "kind": "generator"
+          },
+          "ref": {
+            "entry": "cart_items",
+            "field": "createdAt",
+            "namespace": "__unbound__"
+          }
+        },
+        {
+          "onCreate": {
+            "id": "timestampNow",
+            "kind": "generator"
+          },
+          "onUpdate": {
+            "id": "timestampNow",
+            "kind": "generator"
+          },
+          "ref": {
+            "entry": "cart_items",
+            "field": "updatedAt",
+            "namespace": "__unbound__"
+          }
+        },
         {
           "onCreate": {
             "id": "timestampNow",
@@ -2626,6 +3270,32 @@
           },
           "ref": {
             "entry": "expenses",
+            "field": "updatedAt",
+            "namespace": "__unbound__"
+          }
+        },
+        {
+          "onCreate": {
+            "id": "timestampNow",
+            "kind": "generator"
+          },
+          "ref": {
+            "entry": "favorites",
+            "field": "createdAt",
+            "namespace": "__unbound__"
+          }
+        },
+        {
+          "onCreate": {
+            "id": "timestampNow",
+            "kind": "generator"
+          },
+          "onUpdate": {
+            "id": "timestampNow",
+            "kind": "generator"
+          },
+          "ref": {
+            "entry": "favorites",
             "field": "updatedAt",
             "namespace": "__unbound__"
           }

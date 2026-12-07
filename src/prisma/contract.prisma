@@ -57,6 +57,14 @@ enum ExpenseCategory {
   OTHER = "other"
 }
 
+enum TravelItemType {
+  @@type("mongo/string@1")
+  DESTINATION = "destination"
+  ACCOMMODATION = "accommodation"
+  ACTIVITY = "activity"
+  PACKAGE = "package"
+}
+
 model User {
   id                     ObjectId        @id @map("_id")
   name                   String?
@@ -73,6 +81,8 @@ model User {
   createdItineraryItems  ItineraryItem[]
   paidExpenses           Expense[]
   assignedChecklistItems ChecklistItem[]
+  favorites              Favorite[]
+  cartItems              CartItem[]
 
   @@map("users")
 }
@@ -229,4 +239,44 @@ model ChecklistItem {
   @@index([tripId, order])
   @@index([assignedToId])
   @@map("checklist_items")
+}
+
+model Favorite {
+  id           ObjectId       @id @map("_id")
+  userId       ObjectId
+  slug         String
+  title        String
+  subtitle     String?
+  imageUrl     String?
+  location     Location
+  itemType     TravelItemType
+  priceInCents Int
+  currency     String
+  +Timestamps
+
+  user         User           @relation(fields: [userId], references: [id])
+
+  @@unique([userId, slug])
+  @@index([userId])
+  @@map("favorites")
+}
+
+model CartItem {
+  id           ObjectId       @id @map("_id")
+  userId       ObjectId
+  slug         String
+  title        String
+  subtitle     String?
+  imageUrl     String?
+  itemType     TravelItemType
+  priceInCents Int
+  currency     String
+  quantity     Int
+  +Timestamps
+
+  user         User           @relation(fields: [userId], references: [id])
+
+  @@unique([userId, slug])
+  @@index([userId])
+  @@map("cart_items")
 }

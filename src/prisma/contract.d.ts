@@ -18,9 +18,9 @@ import type {
 } from '@prisma/orm-mongo/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'9fc39cac9f11fc6c746b820cb2fe068b75925d6deb741d257db4d2404556682f'>;
+  StorageHashBase<'a9c66e40b6528629fb96a0774441e330c92ccfbe45f9f858209f2bfcd1c3cf3e'>;
 export type ExecutionHash =
-  ExecutionHashBase<'af8c8afdd3fdb06db7f918c36958733abd53a9893968c06a2ca6ed37c3135780'>;
+  ExecutionHashBase<'d93ce72a0471110e070a51576f76636650422cb3d1bbb68b67acb1d4d3aafa94'>;
 export type ProfileHash =
   ProfileHashBase<'67feb08173c52ded68d78fc12ab21d028c4bb9a0b90d162f518e67a8bad4c589'>;
 
@@ -46,12 +46,24 @@ export type LocationInput = ValueObjectInputTypes['__unbound__']['Location'];
 type FieldTypeOverrides = {
   readonly __unbound__: {
     readonly models: {
+      readonly CartItem: {
+        readonly itemType: {
+          readonly output: 'destination' | 'accommodation' | 'activity' | 'package';
+          readonly input: 'destination' | 'accommodation' | 'activity' | 'package';
+        };
+      };
       readonly Expense: {
         readonly category: {
           readonly output:
             'flight' | 'accommodation' | 'food' | 'transport' | 'activity' | 'shopping' | 'other';
           readonly input:
             'flight' | 'accommodation' | 'food' | 'transport' | 'activity' | 'shopping' | 'other';
+        };
+      };
+      readonly Favorite: {
+        readonly itemType: {
+          readonly output: 'destination' | 'accommodation' | 'activity' | 'package';
+          readonly input: 'destination' | 'accommodation' | 'activity' | 'package';
         };
       };
       readonly ItineraryItem: {
@@ -113,6 +125,22 @@ export namespace Models {
     user: unbound_User;
     readonly [RelationKeys]?: 'user';
   };
+  export type unbound_CartItem = {
+    createdAt: FieldOutputTypes['__unbound__']['CartItem']['createdAt'];
+    currency: FieldOutputTypes['__unbound__']['CartItem']['currency'];
+    id: FieldOutputTypes['__unbound__']['CartItem']['id'];
+    imageUrl: FieldOutputTypes['__unbound__']['CartItem']['imageUrl'];
+    itemType: FieldOutputTypes['__unbound__']['CartItem']['itemType'];
+    priceInCents: FieldOutputTypes['__unbound__']['CartItem']['priceInCents'];
+    quantity: FieldOutputTypes['__unbound__']['CartItem']['quantity'];
+    slug: FieldOutputTypes['__unbound__']['CartItem']['slug'];
+    subtitle: FieldOutputTypes['__unbound__']['CartItem']['subtitle'];
+    title: FieldOutputTypes['__unbound__']['CartItem']['title'];
+    updatedAt: FieldOutputTypes['__unbound__']['CartItem']['updatedAt'];
+    userId: FieldOutputTypes['__unbound__']['CartItem']['userId'];
+    user: unbound_User;
+    readonly [RelationKeys]?: 'user';
+  };
   export type unbound_ChecklistItem = {
     assignedToId: FieldOutputTypes['__unbound__']['ChecklistItem']['assignedToId'];
     createdAt: FieldOutputTypes['__unbound__']['ChecklistItem']['createdAt'];
@@ -144,6 +172,22 @@ export namespace Models {
     paidBy: unbound_User;
     trip: unbound_Trip;
     readonly [RelationKeys]?: 'itineraryItem' | 'paidBy' | 'trip';
+  };
+  export type unbound_Favorite = {
+    createdAt: FieldOutputTypes['__unbound__']['Favorite']['createdAt'];
+    currency: FieldOutputTypes['__unbound__']['Favorite']['currency'];
+    id: FieldOutputTypes['__unbound__']['Favorite']['id'];
+    imageUrl: FieldOutputTypes['__unbound__']['Favorite']['imageUrl'];
+    itemType: FieldOutputTypes['__unbound__']['Favorite']['itemType'];
+    location: FieldOutputTypes['__unbound__']['Favorite']['location'];
+    priceInCents: FieldOutputTypes['__unbound__']['Favorite']['priceInCents'];
+    slug: FieldOutputTypes['__unbound__']['Favorite']['slug'];
+    subtitle: FieldOutputTypes['__unbound__']['Favorite']['subtitle'];
+    title: FieldOutputTypes['__unbound__']['Favorite']['title'];
+    updatedAt: FieldOutputTypes['__unbound__']['Favorite']['updatedAt'];
+    userId: FieldOutputTypes['__unbound__']['Favorite']['userId'];
+    user: unbound_User;
+    readonly [RelationKeys]?: 'user';
   };
   export type unbound_ItineraryItem = {
     bookingCode: FieldOutputTypes['__unbound__']['ItineraryItem']['bookingCode'];
@@ -223,7 +267,9 @@ export namespace Models {
     updatedAt: FieldOutputTypes['__unbound__']['User']['updatedAt'];
     accounts: unbound_Account[];
     assignedChecklistItems: unbound_ChecklistItem[];
+    cartItems: unbound_CartItem[];
     createdItineraryItems: unbound_ItineraryItem[];
+    favorites: unbound_Favorite[];
     ownedTrips: unbound_Trip[];
     paidExpenses: unbound_Expense[];
     sessions: unbound_Session[];
@@ -231,7 +277,9 @@ export namespace Models {
     readonly [RelationKeys]?:
       | 'accounts'
       | 'assignedChecklistItems'
+      | 'cartItems'
       | 'createdItineraryItems'
+      | 'favorites'
       | 'ownedTrips'
       | 'paidExpenses'
       | 'sessions'
@@ -249,8 +297,10 @@ export namespace Models {
 export declare const models: {
   __unbound__: {
     Account: Models.unbound_Account;
+    CartItem: Models.unbound_CartItem;
     ChecklistItem: Models.unbound_ChecklistItem;
     Expense: Models.unbound_Expense;
+    Favorite: Models.unbound_Favorite;
     ItineraryItem: Models.unbound_ItineraryItem;
     Session: Models.unbound_Session;
     Trip: Models.unbound_Trip;
@@ -311,6 +361,68 @@ type ContractBase = Omit<
                     'provider',
                     'providerAccountId',
                     'type',
+                    'userId',
+                  ];
+                };
+                readonly kind: 'mongo-validator';
+                readonly validationAction: 'error';
+                readonly validationLevel: 'strict';
+              };
+            };
+            readonly cart_items: {
+              readonly indexes: readonly [
+                {
+                  readonly keys: readonly [{ readonly direction: 1; readonly field: 'userId' }];
+                  readonly kind: 'mongo-index';
+                  readonly name: 'userId_1';
+                },
+                {
+                  readonly keys: readonly [
+                    { readonly direction: 1; readonly field: 'userId' },
+                    { readonly direction: 1; readonly field: 'slug' },
+                  ];
+                  readonly kind: 'mongo-index';
+                  readonly name: 'userId_1_slug_1';
+                  readonly unique: true;
+                },
+              ];
+              readonly kind: 'mongo-collection';
+              readonly validator: {
+                readonly jsonSchema: {
+                  readonly additionalProperties: false;
+                  readonly bsonType: 'object';
+                  readonly properties: {
+                    readonly _id: { readonly bsonType: 'objectId' };
+                    readonly createdAt: { readonly bsonType: 'date' };
+                    readonly currency: { readonly bsonType: 'string' };
+                    readonly imageUrl: { readonly bsonType: readonly ['null', 'string'] };
+                    readonly itemType: {
+                      readonly bsonType: 'string';
+                      readonly enum: readonly [
+                        'destination',
+                        'accommodation',
+                        'activity',
+                        'package',
+                      ];
+                    };
+                    readonly priceInCents: { readonly bsonType: 'int' };
+                    readonly quantity: { readonly bsonType: 'int' };
+                    readonly slug: { readonly bsonType: 'string' };
+                    readonly subtitle: { readonly bsonType: readonly ['null', 'string'] };
+                    readonly title: { readonly bsonType: 'string' };
+                    readonly updatedAt: { readonly bsonType: 'date' };
+                    readonly userId: { readonly bsonType: 'objectId' };
+                  };
+                  readonly required: readonly [
+                    '_id',
+                    'createdAt',
+                    'currency',
+                    'itemType',
+                    'priceInCents',
+                    'quantity',
+                    'slug',
+                    'title',
+                    'updatedAt',
                     'userId',
                   ];
                 };
@@ -433,6 +545,80 @@ type ContractBase = Omit<
                     'title',
                     'tripId',
                     'updatedAt',
+                  ];
+                };
+                readonly kind: 'mongo-validator';
+                readonly validationAction: 'error';
+                readonly validationLevel: 'strict';
+              };
+            };
+            readonly favorites: {
+              readonly indexes: readonly [
+                {
+                  readonly keys: readonly [{ readonly direction: 1; readonly field: 'userId' }];
+                  readonly kind: 'mongo-index';
+                  readonly name: 'userId_1';
+                },
+                {
+                  readonly keys: readonly [
+                    { readonly direction: 1; readonly field: 'userId' },
+                    { readonly direction: 1; readonly field: 'slug' },
+                  ];
+                  readonly kind: 'mongo-index';
+                  readonly name: 'userId_1_slug_1';
+                  readonly unique: true;
+                },
+              ];
+              readonly kind: 'mongo-collection';
+              readonly validator: {
+                readonly jsonSchema: {
+                  readonly additionalProperties: false;
+                  readonly bsonType: 'object';
+                  readonly properties: {
+                    readonly _id: { readonly bsonType: 'objectId' };
+                    readonly createdAt: { readonly bsonType: 'date' };
+                    readonly currency: { readonly bsonType: 'string' };
+                    readonly imageUrl: { readonly bsonType: readonly ['null', 'string'] };
+                    readonly itemType: {
+                      readonly bsonType: 'string';
+                      readonly enum: readonly [
+                        'destination',
+                        'accommodation',
+                        'activity',
+                        'package',
+                      ];
+                    };
+                    readonly location: {
+                      readonly additionalProperties: false;
+                      readonly bsonType: 'object';
+                      readonly properties: {
+                        readonly address: { readonly bsonType: readonly ['null', 'string'] };
+                        readonly city: { readonly bsonType: readonly ['null', 'string'] };
+                        readonly country: { readonly bsonType: readonly ['null', 'string'] };
+                        readonly latitude: { readonly bsonType: readonly ['null', 'double'] };
+                        readonly longitude: { readonly bsonType: readonly ['null', 'double'] };
+                        readonly name: { readonly bsonType: 'string' };
+                      };
+                      readonly required: readonly ['name'];
+                    };
+                    readonly priceInCents: { readonly bsonType: 'int' };
+                    readonly slug: { readonly bsonType: 'string' };
+                    readonly subtitle: { readonly bsonType: readonly ['null', 'string'] };
+                    readonly title: { readonly bsonType: 'string' };
+                    readonly updatedAt: { readonly bsonType: 'date' };
+                    readonly userId: { readonly bsonType: 'objectId' };
+                  };
+                  readonly required: readonly [
+                    '_id',
+                    'createdAt',
+                    'currency',
+                    'itemType',
+                    'location',
+                    'priceInCents',
+                    'slug',
+                    'title',
+                    'updatedAt',
+                    'userId',
                   ];
                 };
                 readonly kind: 'mongo-validator';
@@ -809,6 +995,10 @@ type ContractBase = Omit<
       readonly namespace: '__unbound__' & NamespaceId;
       readonly model: 'Account';
     };
+    readonly cart_items: {
+      readonly namespace: '__unbound__' & NamespaceId;
+      readonly model: 'CartItem';
+    };
     readonly checklist_items: {
       readonly namespace: '__unbound__' & NamespaceId;
       readonly model: 'ChecklistItem';
@@ -816,6 +1006,10 @@ type ContractBase = Omit<
     readonly expenses: {
       readonly namespace: '__unbound__' & NamespaceId;
       readonly model: 'Expense';
+    };
+    readonly favorites: {
+      readonly namespace: '__unbound__' & NamespaceId;
+      readonly model: 'Favorite';
     };
     readonly itinerary_items: {
       readonly namespace: '__unbound__' & NamespaceId;
@@ -919,6 +1113,89 @@ type ContractBase = Omit<
                 readonly session_state: { readonly field: 'session_state' };
                 readonly token_type: { readonly field: 'token_type' };
                 readonly type: { readonly field: 'type' };
+                readonly userId: { readonly field: 'userId' };
+              };
+            };
+          };
+          readonly CartItem: {
+            readonly fields: {
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/date@1' };
+              };
+              readonly currency: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/objectId@1' };
+              };
+              readonly imageUrl: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly itemType: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly priceInCents: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/int32@1' };
+              };
+              readonly quantity: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/int32@1' };
+              };
+              readonly slug: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly subtitle: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly title: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly updatedAt: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/date@1' };
+              };
+              readonly userId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/objectId@1' };
+              };
+            };
+            readonly relations: {
+              readonly user: {
+                readonly to: {
+                  readonly namespace: '__unbound__' & NamespaceId;
+                  readonly model: 'User';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['userId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly collection: 'cart_items';
+              readonly fields: {
+                readonly createdAt: { readonly field: 'createdAt' };
+                readonly currency: { readonly field: 'currency' };
+                readonly id: { readonly field: '_id' };
+                readonly imageUrl: { readonly field: 'imageUrl' };
+                readonly itemType: { readonly field: 'itemType' };
+                readonly priceInCents: { readonly field: 'priceInCents' };
+                readonly quantity: { readonly field: 'quantity' };
+                readonly slug: { readonly field: 'slug' };
+                readonly subtitle: { readonly field: 'subtitle' };
+                readonly title: { readonly field: 'title' };
+                readonly updatedAt: { readonly field: 'updatedAt' };
                 readonly userId: { readonly field: 'userId' };
               };
             };
@@ -1107,6 +1384,95 @@ type ContractBase = Omit<
                 readonly title: { readonly field: 'title' };
                 readonly tripId: { readonly field: 'tripId' };
                 readonly updatedAt: { readonly field: 'updatedAt' };
+              };
+            };
+          };
+          readonly Favorite: {
+            readonly fields: {
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/date@1' };
+              };
+              readonly currency: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/objectId@1' };
+              };
+              readonly imageUrl: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly itemType: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly location: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'valueObject';
+                  readonly plane: 'storage';
+                  readonly namespaceId: '__unbound__';
+                  readonly entityKind: 'valueObject';
+                  readonly entityName: 'Location';
+                };
+              };
+              readonly priceInCents: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/int32@1' };
+              };
+              readonly slug: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly subtitle: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly title: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
+              };
+              readonly updatedAt: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/date@1' };
+              };
+              readonly userId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/objectId@1' };
+              };
+            };
+            readonly relations: {
+              readonly user: {
+                readonly to: {
+                  readonly namespace: '__unbound__' & NamespaceId;
+                  readonly model: 'User';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['userId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly collection: 'favorites';
+              readonly fields: {
+                readonly createdAt: { readonly field: 'createdAt' };
+                readonly currency: { readonly field: 'currency' };
+                readonly id: { readonly field: '_id' };
+                readonly imageUrl: { readonly field: 'imageUrl' };
+                readonly itemType: { readonly field: 'itemType' };
+                readonly location: { readonly field: 'location' };
+                readonly priceInCents: { readonly field: 'priceInCents' };
+                readonly slug: { readonly field: 'slug' };
+                readonly subtitle: { readonly field: 'subtitle' };
+                readonly title: { readonly field: 'title' };
+                readonly updatedAt: { readonly field: 'updatedAt' };
+                readonly userId: { readonly field: 'userId' };
               };
             };
           };
@@ -1566,6 +1932,17 @@ type ContractBase = Omit<
                   readonly targetFields: readonly ['assignedToId'];
                 };
               };
+              readonly cartItems: {
+                readonly to: {
+                  readonly namespace: '__unbound__' & NamespaceId;
+                  readonly model: 'CartItem';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['userId'];
+                };
+              };
               readonly createdItineraryItems: {
                 readonly to: {
                   readonly namespace: '__unbound__' & NamespaceId;
@@ -1575,6 +1952,17 @@ type ContractBase = Omit<
                 readonly on: {
                   readonly localFields: readonly ['id'];
                   readonly targetFields: readonly ['createdById'];
+                };
+              };
+              readonly favorites: {
+                readonly to: {
+                  readonly namespace: '__unbound__' & NamespaceId;
+                  readonly model: 'Favorite';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['userId'];
                 };
               };
               readonly ownedTrips: {
@@ -1691,6 +2079,15 @@ type ContractBase = Omit<
               { readonly name: 'OTHER'; readonly value: 'other' },
             ];
           };
+          readonly TravelItemType: {
+            readonly codecId: 'mongo/string@1';
+            readonly members: readonly [
+              { readonly name: 'DESTINATION'; readonly value: 'destination' },
+              { readonly name: 'ACCOMMODATION'; readonly value: 'accommodation' },
+              { readonly name: 'ACTIVITY'; readonly value: 'activity' },
+              { readonly name: 'PACKAGE'; readonly value: 'package' },
+            ];
+          };
           readonly TripMemberRole: {
             readonly codecId: 'mongo/string@1';
             readonly members: readonly [
@@ -1736,6 +2133,12 @@ type ContractBase = Omit<
             { readonly name: 'TRANSPORT'; readonly value: 'transport' },
             { readonly name: 'OTHER'; readonly value: 'other' },
           ];
+          readonly TravelItemType: readonly [
+            { readonly name: 'DESTINATION'; readonly value: 'destination' },
+            { readonly name: 'ACCOMMODATION'; readonly value: 'accommodation' },
+            { readonly name: 'ACTIVITY'; readonly value: 'activity' },
+            { readonly name: 'PACKAGE'; readonly value: 'package' },
+          ];
           readonly TripMemberRole: readonly [
             { readonly name: 'OWNER'; readonly value: 'owner' },
             { readonly name: 'EDITOR'; readonly value: 'editor' },
@@ -1766,6 +2169,23 @@ type ContractBase = Omit<
         {
           readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
           readonly ref: {
+            readonly entry: 'cart_items';
+            readonly field: 'createdAt';
+            readonly namespace: '__unbound__';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly onUpdate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'cart_items';
+            readonly field: 'updatedAt';
+            readonly namespace: '__unbound__';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly ref: {
             readonly entry: 'checklist_items';
             readonly field: 'createdAt';
             readonly namespace: '__unbound__';
@@ -1793,6 +2213,23 @@ type ContractBase = Omit<
           readonly onUpdate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
           readonly ref: {
             readonly entry: 'expenses';
+            readonly field: 'updatedAt';
+            readonly namespace: '__unbound__';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'favorites';
+            readonly field: 'createdAt';
+            readonly namespace: '__unbound__';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly onUpdate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'favorites';
             readonly field: 'updatedAt';
             readonly namespace: '__unbound__';
           };
