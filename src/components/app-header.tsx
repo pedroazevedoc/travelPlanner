@@ -1,5 +1,14 @@
+import { CartSheet } from "./cart-sheet";
 import { ModeToggle } from "./mode-toggle";
-import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "./ui/breadcrumb";
+import { ProfileSheet } from "./profile-sheet";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "./ui/breadcrumb";
 import { Separator } from "./ui/separator";
 import { SidebarTrigger } from "./ui/sidebar";
 
@@ -14,17 +23,20 @@ export function AppHeader() {
       <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem className="hidden md:block">
-            <BreadcrumbLink href="#">Build Your Application</BreadcrumbLink>
+            <BreadcrumbLink href="/">Planejador de Viagens</BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator className="hidden md:block" />
           <BreadcrumbItem>
-            <BreadcrumbPage>Data Fetching</BreadcrumbPage>
+            <BreadcrumbPage>Painel</BreadcrumbPage>
           </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>
-      <div className="ml-auto">
+
+      <div className="ml-auto flex items-center gap-2">
+        <CartSheet />
         <ModeToggle />
+        <ProfileSheet />
       </div>
     </header>
-  )
+  );
 }
