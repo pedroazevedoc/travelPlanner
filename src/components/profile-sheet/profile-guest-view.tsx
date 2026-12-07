@@ -34,7 +34,7 @@ export function ProfileGuestView({ onCloseSheet }: ProfileGuestViewProps) {
         </EmptyHeader>
 
         <EmptyContent>
-          <GoogleSignInButton callbackUrl="/dashboard" />
+          <GoogleSignInButton callbackUrl="/explorar" />
           <Button
             variant="ghost"
             size="sm"

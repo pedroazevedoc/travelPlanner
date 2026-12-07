@@ -14,7 +14,7 @@ export interface UseGoogleAuthOptions {
 }
 
 export function useGoogleAuth({
-  defaultCallbackUrl = "/dashboard",
+  defaultCallbackUrl = "/explorar",
   defaultSignOutUrl = "/",
   onSignOutSuccess,
 }: UseGoogleAuthOptions = {}) {
