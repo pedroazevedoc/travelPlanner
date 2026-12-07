@@ -9,10 +9,15 @@ import type { CartItem } from "./cart-types"
 
 export interface CartItemRowProps {
   item: CartItem
+  isDisabled?: boolean
   onRemove: (itemId: string) => void
 }
 
-export function CartItemRow({ item, onRemove }: CartItemRowProps) {
+export function CartItemRow({
+  item,
+  isDisabled = false,
+  onRemove,
+}: CartItemRowProps) {
   const lineTotalInCents = item.priceInCents * item.quantity
 
   const handleRemoveClick = () => {
@@ -38,7 +43,7 @@ export function CartItemRow({ item, onRemove }: CartItemRowProps) {
         ) : null}
 
         <span className="text-sm font-semibold text-foreground">
-          {formatCurrencyFromCents(lineTotalInCents)}
+          {formatCurrencyFromCents(lineTotalInCents, item.currency)}
         </span>
       </div>
 
@@ -46,6 +51,7 @@ export function CartItemRow({ item, onRemove }: CartItemRowProps) {
         type="button"
         variant="ghost"
         size="icon-sm"
+        disabled={isDisabled}
         onClick={handleRemoveClick}
         aria-label={`Remover ${item.title} do carrinho`}
       >

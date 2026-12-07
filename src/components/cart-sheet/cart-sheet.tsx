@@ -16,6 +16,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
+import { Spinner } from "@/components/ui/spinner"
 import { formatCurrencyFromCents } from "@/lib/formatters"
 import { CartEmptyState } from "./cart-empty-state"
 import { CartItemRow } from "./cart-item-row"
@@ -32,8 +33,10 @@ export function CartSheet({ initialItems = [], onCheckout }: CartSheetProps) {
   const {
     items,
     hasItems,
+    isPending,
     totalItemCount,
     subtotalInCents,
+    primaryCurrency,
     handleRemoveItem,
     handleClearCart,
   } = useCartState(initialItems)
@@ -91,6 +94,7 @@ export function CartSheet({ initialItems = [], onCheckout }: CartSheetProps) {
                   <CartItemRow
                     key={item.id}
                     item={item}
+                    isDisabled={isPending}
                     onRemove={handleRemoveItem}
                   />
                 ))}
@@ -103,12 +107,13 @@ export function CartSheet({ initialItems = [], onCheckout }: CartSheetProps) {
               <div className="flex items-center justify-between pb-1 text-sm">
                 <span className="text-muted-foreground">Subtotal estimado</span>
                 <span className="text-base font-semibold text-foreground">
-                  {formatCurrencyFromCents(subtotalInCents)}
+                  {formatCurrencyFromCents(subtotalInCents, primaryCurrency)}
                 </span>
               </div>
 
               <Button
                 type="button"
+                disabled={isPending}
                 onClick={handleCheckoutClick}
                 className="w-full"
               >
@@ -120,10 +125,12 @@ export function CartSheet({ initialItems = [], onCheckout }: CartSheetProps) {
                 type="button"
                 variant="ghost"
                 size="sm"
+                disabled={isPending}
                 onClick={handleClearCart}
                 className="w-full text-muted-foreground"
               >
-                Limpar carrinho
+                {isPending ? <Spinner data-icon="inline-start" /> : null}
+                <span>Limpar carrinho</span>
               </Button>
             </SheetFooter>
           </>
