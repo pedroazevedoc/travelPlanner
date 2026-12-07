@@ -1,4 +1,4 @@
-const DEFAULT_CALLBACK_PATH = "/dashboard"
+const DEFAULT_CALLBACK_PATH = "/explorar"
 
 /**
  * Garante que a URL de retorno pós-login seja sempre um caminho interno válido,

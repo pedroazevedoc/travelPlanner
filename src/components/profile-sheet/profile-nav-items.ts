@@ -26,9 +26,9 @@ export const PROFILE_NAV_ITEMS: readonly ProfileNavItem[] = [
   },
   {
     id: "trips",
-    label: "Minhas viagens",
-    description: "Acesse seus roteiros e planejamentos ativos",
-    href: "/dashboard",
+    label: "Explorar viagens",
+    description: "Descubra pacotes, destinos e experiências disponíveis",
+    href: "/explorar",
     icon: Map,
   },
 ]

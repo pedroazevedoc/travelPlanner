@@ -35,7 +35,7 @@ export function CartEmptyState({ onExplore }: CartEmptyStateProps) {
             variant="outline"
             size="sm"
             nativeButton={false}
-            render={<Link href="/#destinos" onClick={onExplore} />}
+            render={<Link href="/explorar" onClick={onExplore} />}
           >
             <Compass data-icon="inline-start" />
             <span>Explorar destinos</span>

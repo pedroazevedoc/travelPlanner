@@ -67,16 +67,16 @@ export const DEFAULT_DESTINATIONS: DestinationItem[] = [
 ];
 
 export const DEFAULT_NAVIGATION: NavItem[] = [
-  { label: "Destinos", href: "#destinos" },
-  { label: "Painel", href: "/dashboard" },
+  { label: "Destinos", href: "/explorar" },
+  { label: "Explorar", href: "/explorar" },
 ];
 
 export const DEFAULT_PRIMARY_ACTION: ActionLink = {
   label: "Planejar minha viagem",
-  href: "/dashboard",
+  href: "/explorar",
 };
 
 export const DEFAULT_SECONDARY_ACTION: ActionLink = {
   label: "Explorar destinos",
-  href: "#destinos",
+  href: "/explorar",
 };

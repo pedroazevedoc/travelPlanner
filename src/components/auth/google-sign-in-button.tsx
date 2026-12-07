@@ -18,7 +18,7 @@ export interface GoogleSignInButtonProps {
 }
 
 export function GoogleSignInButton({
-  callbackUrl = "/dashboard",
+  callbackUrl = "/explorar",
   label = "Continuar com Google",
   loadingLabel = "Conectando ao Google...",
   variant = "outline",
