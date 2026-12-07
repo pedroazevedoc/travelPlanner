@@ -1,0 +1,1316 @@
+[
+  {
+    "id": "collection.cart_items.create",
+    "label": "Create collection cart_items",
+    "operationClass": "additive",
+    "precheck": [
+      {
+        "description": "collection cart_items does not exist",
+        "source": {
+          "kind": "listCollections"
+        },
+        "filter": {
+          "kind": "field",
+          "field": "name",
+          "op": "$eq",
+          "value": "cart_items"
+        },
+        "expect": "notExists",
+        "object": "collection \"cart_items\""
+      }
+    ],
+    "execute": [
+      {
+        "description": "create collection cart_items",
+        "command": {
+          "kind": "createCollection",
+          "collection": "cart_items",
+          "validator": {
+            "$jsonSchema": {
+              "additionalProperties": false,
+              "bsonType": "object",
+              "properties": {
+                "_id": {
+                  "bsonType": "objectId"
+                },
+                "createdAt": {
+                  "bsonType": "date"
+                },
+                "currency": {
+                  "bsonType": "string"
+                },
+                "imageUrl": {
+                  "bsonType": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "itemType": {
+                  "bsonType": "string",
+                  "enum": [
+                    "destination",
+                    "accommodation",
+                    "activity",
+                    "package"
+                  ]
+                },
+                "priceInCents": {
+                  "bsonType": "int"
+                },
+                "quantity": {
+                  "bsonType": "int"
+                },
+                "slug": {
+                  "bsonType": "string"
+                },
+                "subtitle": {
+                  "bsonType": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "title": {
+                  "bsonType": "string"
+                },
+                "updatedAt": {
+                  "bsonType": "date"
+                },
+                "userId": {
+                  "bsonType": "objectId"
+                }
+              },
+              "required": [
+                "_id",
+                "createdAt",
+                "currency",
+                "itemType",
+                "priceInCents",
+                "quantity",
+                "slug",
+                "title",
+                "updatedAt",
+                "userId"
+              ]
+            }
+          },
+          "validationLevel": "strict",
+          "validationAction": "error"
+        }
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "collection cart_items exists with the options it is created with",
+        "source": {
+          "kind": "listCollections"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "name",
+              "op": "$eq",
+              "value": "cart_items"
+            },
+            {
+              "kind": "field",
+              "field": "type",
+              "op": "$eq",
+              "value": "collection"
+            },
+            {
+              "kind": "field",
+              "field": "options.validator",
+              "op": "$eq",
+              "value": {
+                "$jsonSchema": {
+                  "additionalProperties": false,
+                  "bsonType": "object",
+                  "properties": {
+                    "_id": {
+                      "bsonType": "objectId"
+                    },
+                    "createdAt": {
+                      "bsonType": "date"
+                    },
+                    "currency": {
+                      "bsonType": "string"
+                    },
+                    "imageUrl": {
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "itemType": {
+                      "bsonType": "string",
+                      "enum": [
+                        "destination",
+                        "accommodation",
+                        "activity",
+                        "package"
+                      ]
+                    },
+                    "priceInCents": {
+                      "bsonType": "int"
+                    },
+                    "quantity": {
+                      "bsonType": "int"
+                    },
+                    "slug": {
+                      "bsonType": "string"
+                    },
+                    "subtitle": {
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "title": {
+                      "bsonType": "string"
+                    },
+                    "updatedAt": {
+                      "bsonType": "date"
+                    },
+                    "userId": {
+                      "bsonType": "objectId"
+                    }
+                  },
+                  "required": [
+                    "_id",
+                    "createdAt",
+                    "currency",
+                    "itemType",
+                    "priceInCents",
+                    "quantity",
+                    "slug",
+                    "title",
+                    "updatedAt",
+                    "userId"
+                  ]
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "field": "options.validationLevel",
+              "op": "$eq",
+              "value": "strict"
+            },
+            {
+              "kind": "field",
+              "field": "options.validationAction",
+              "op": "$eq",
+              "value": "error"
+            },
+            {
+              "kind": "exists",
+              "field": "options.capped",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.size",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.max",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.timeseries",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.collation",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.changeStreamPreAndPostImages",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.clusteredIndex",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.viewOn",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.pipeline",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.expireAfterSeconds",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.storageEngine",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.indexOptionDefaults",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.encryptedFields",
+              "exists": false
+            }
+          ]
+        },
+        "expect": "exists",
+        "object": "collection \"cart_items\""
+      }
+    ]
+  },
+  {
+    "id": "collection.favorites.create",
+    "label": "Create collection favorites",
+    "operationClass": "additive",
+    "precheck": [
+      {
+        "description": "collection favorites does not exist",
+        "source": {
+          "kind": "listCollections"
+        },
+        "filter": {
+          "kind": "field",
+          "field": "name",
+          "op": "$eq",
+          "value": "favorites"
+        },
+        "expect": "notExists",
+        "object": "collection \"favorites\""
+      }
+    ],
+    "execute": [
+      {
+        "description": "create collection favorites",
+        "command": {
+          "kind": "createCollection",
+          "collection": "favorites",
+          "validator": {
+            "$jsonSchema": {
+              "additionalProperties": false,
+              "bsonType": "object",
+              "properties": {
+                "_id": {
+                  "bsonType": "objectId"
+                },
+                "createdAt": {
+                  "bsonType": "date"
+                },
+                "currency": {
+                  "bsonType": "string"
+                },
+                "imageUrl": {
+                  "bsonType": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "itemType": {
+                  "bsonType": "string",
+                  "enum": [
+                    "destination",
+                    "accommodation",
+                    "activity",
+                    "package"
+                  ]
+                },
+                "location": {
+                  "additionalProperties": false,
+                  "bsonType": "object",
+                  "properties": {
+                    "address": {
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "city": {
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "country": {
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "latitude": {
+                      "bsonType": [
+                        "null",
+                        "double"
+                      ]
+                    },
+                    "longitude": {
+                      "bsonType": [
+                        "null",
+                        "double"
+                      ]
+                    },
+                    "name": {
+                      "bsonType": "string"
+                    }
+                  },
+                  "required": [
+                    "name"
+                  ]
+                },
+                "priceInCents": {
+                  "bsonType": "int"
+                },
+                "slug": {
+                  "bsonType": "string"
+                },
+                "subtitle": {
+                  "bsonType": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "title": {
+                  "bsonType": "string"
+                },
+                "updatedAt": {
+                  "bsonType": "date"
+                },
+                "userId": {
+                  "bsonType": "objectId"
+                }
+              },
+              "required": [
+                "_id",
+                "createdAt",
+                "currency",
+                "itemType",
+                "location",
+                "priceInCents",
+                "slug",
+                "title",
+                "updatedAt",
+                "userId"
+              ]
+            }
+          },
+          "validationLevel": "strict",
+          "validationAction": "error"
+        }
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "collection favorites exists with the options it is created with",
+        "source": {
+          "kind": "listCollections"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "name",
+              "op": "$eq",
+              "value": "favorites"
+            },
+            {
+              "kind": "field",
+              "field": "type",
+              "op": "$eq",
+              "value": "collection"
+            },
+            {
+              "kind": "field",
+              "field": "options.validator",
+              "op": "$eq",
+              "value": {
+                "$jsonSchema": {
+                  "additionalProperties": false,
+                  "bsonType": "object",
+                  "properties": {
+                    "_id": {
+                      "bsonType": "objectId"
+                    },
+                    "createdAt": {
+                      "bsonType": "date"
+                    },
+                    "currency": {
+                      "bsonType": "string"
+                    },
+                    "imageUrl": {
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "itemType": {
+                      "bsonType": "string",
+                      "enum": [
+                        "destination",
+                        "accommodation",
+                        "activity",
+                        "package"
+                      ]
+                    },
+                    "location": {
+                      "additionalProperties": false,
+                      "bsonType": "object",
+                      "properties": {
+                        "address": {
+                          "bsonType": [
+                            "null",
+                            "string"
+                          ]
+                        },
+                        "city": {
+                          "bsonType": [
+                            "null",
+                            "string"
+                          ]
+                        },
+                        "country": {
+                          "bsonType": [
+                            "null",
+                            "string"
+                          ]
+                        },
+                        "latitude": {
+                          "bsonType": [
+                            "null",
+                            "double"
+                          ]
+                        },
+                        "longitude": {
+                          "bsonType": [
+                            "null",
+                            "double"
+                          ]
+                        },
+                        "name": {
+                          "bsonType": "string"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "priceInCents": {
+                      "bsonType": "int"
+                    },
+                    "slug": {
+                      "bsonType": "string"
+                    },
+                    "subtitle": {
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "title": {
+                      "bsonType": "string"
+                    },
+                    "updatedAt": {
+                      "bsonType": "date"
+                    },
+                    "userId": {
+                      "bsonType": "objectId"
+                    }
+                  },
+                  "required": [
+                    "_id",
+                    "createdAt",
+                    "currency",
+                    "itemType",
+                    "location",
+                    "priceInCents",
+                    "slug",
+                    "title",
+                    "updatedAt",
+                    "userId"
+                  ]
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "field": "options.validationLevel",
+              "op": "$eq",
+              "value": "strict"
+            },
+            {
+              "kind": "field",
+              "field": "options.validationAction",
+              "op": "$eq",
+              "value": "error"
+            },
+            {
+              "kind": "exists",
+              "field": "options.capped",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.size",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.max",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.timeseries",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.collation",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.changeStreamPreAndPostImages",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.clusteredIndex",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.viewOn",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.pipeline",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.expireAfterSeconds",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.storageEngine",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.indexOptionDefaults",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "options.encryptedFields",
+              "exists": false
+            }
+          ]
+        },
+        "expect": "exists",
+        "object": "collection \"favorites\""
+      }
+    ]
+  },
+  {
+    "id": "index.cart_items.create(userId_1)",
+    "label": "Create index userId_1 on cart_items (userId:1)",
+    "operationClass": "additive",
+    "precheck": [
+      {
+        "description": "no index named userId_1 exists on cart_items",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "cart_items"
+        },
+        "filter": {
+          "kind": "field",
+          "field": "name",
+          "op": "$eq",
+          "value": "userId_1"
+        },
+        "expect": "notExists",
+        "object": "an index named \"userId_1\" in \"cart_items\""
+      },
+      {
+        "description": "no index with the same keys and options exists on cart_items",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "cart_items"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "key",
+              "op": "$eq",
+              "value": {
+                "userId": 1
+              }
+            },
+            {
+              "kind": "not",
+              "expr": {
+                "kind": "field",
+                "field": "unique",
+                "op": "$eq",
+                "value": true
+              }
+            },
+            {
+              "kind": "not",
+              "expr": {
+                "kind": "field",
+                "field": "sparse",
+                "op": "$eq",
+                "value": true
+              }
+            },
+            {
+              "kind": "exists",
+              "field": "expireAfterSeconds",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "partialFilterExpression",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "wildcardProjection",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "collation",
+              "exists": false
+            }
+          ]
+        },
+        "expect": "notExists",
+        "object": "an index on { userId: 1 } in \"cart_items\""
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index userId_1 on cart_items",
+        "command": {
+          "kind": "createIndex",
+          "collection": "cart_items",
+          "keys": [
+            {
+              "direction": 1,
+              "field": "userId"
+            }
+          ],
+          "name": "userId_1"
+        }
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "index userId_1 exists on cart_items",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "cart_items"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "name",
+              "op": "$eq",
+              "value": "userId_1"
+            },
+            {
+              "kind": "and",
+              "exprs": [
+                {
+                  "kind": "field",
+                  "field": "key",
+                  "op": "$eq",
+                  "value": {
+                    "userId": 1
+                  }
+                },
+                {
+                  "kind": "not",
+                  "expr": {
+                    "kind": "field",
+                    "field": "unique",
+                    "op": "$eq",
+                    "value": true
+                  }
+                },
+                {
+                  "kind": "not",
+                  "expr": {
+                    "kind": "field",
+                    "field": "sparse",
+                    "op": "$eq",
+                    "value": true
+                  }
+                },
+                {
+                  "kind": "exists",
+                  "field": "expireAfterSeconds",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "partialFilterExpression",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "wildcardProjection",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "collation",
+                  "exists": false
+                }
+              ]
+            }
+          ]
+        },
+        "expect": "exists"
+      }
+    ]
+  },
+  {
+    "id": "index.cart_items.create(userId_1_slug_1)",
+    "label": "Create index userId_1_slug_1 on cart_items (userId:1, slug:1)",
+    "operationClass": "additive",
+    "precheck": [
+      {
+        "description": "no index named userId_1_slug_1 exists on cart_items",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "cart_items"
+        },
+        "filter": {
+          "kind": "field",
+          "field": "name",
+          "op": "$eq",
+          "value": "userId_1_slug_1"
+        },
+        "expect": "notExists",
+        "object": "an index named \"userId_1_slug_1\" in \"cart_items\""
+      },
+      {
+        "description": "no index with the same keys and options exists on cart_items",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "cart_items"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "key",
+              "op": "$eq",
+              "value": {
+                "userId": 1,
+                "slug": 1
+              }
+            },
+            {
+              "kind": "field",
+              "field": "unique",
+              "op": "$eq",
+              "value": true
+            },
+            {
+              "kind": "not",
+              "expr": {
+                "kind": "field",
+                "field": "sparse",
+                "op": "$eq",
+                "value": true
+              }
+            },
+            {
+              "kind": "exists",
+              "field": "expireAfterSeconds",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "partialFilterExpression",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "wildcardProjection",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "collation",
+              "exists": false
+            }
+          ]
+        },
+        "expect": "notExists",
+        "object": "an index on { userId: 1, slug: 1 } in \"cart_items\""
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index userId_1_slug_1 on cart_items",
+        "command": {
+          "kind": "createIndex",
+          "collection": "cart_items",
+          "keys": [
+            {
+              "direction": 1,
+              "field": "userId"
+            },
+            {
+              "direction": 1,
+              "field": "slug"
+            }
+          ],
+          "unique": true,
+          "name": "userId_1_slug_1"
+        }
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "index userId_1_slug_1 exists on cart_items",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "cart_items"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "name",
+              "op": "$eq",
+              "value": "userId_1_slug_1"
+            },
+            {
+              "kind": "and",
+              "exprs": [
+                {
+                  "kind": "field",
+                  "field": "key",
+                  "op": "$eq",
+                  "value": {
+                    "userId": 1,
+                    "slug": 1
+                  }
+                },
+                {
+                  "kind": "field",
+                  "field": "unique",
+                  "op": "$eq",
+                  "value": true
+                },
+                {
+                  "kind": "not",
+                  "expr": {
+                    "kind": "field",
+                    "field": "sparse",
+                    "op": "$eq",
+                    "value": true
+                  }
+                },
+                {
+                  "kind": "exists",
+                  "field": "expireAfterSeconds",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "partialFilterExpression",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "wildcardProjection",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "collation",
+                  "exists": false
+                }
+              ]
+            }
+          ]
+        },
+        "expect": "exists"
+      }
+    ]
+  },
+  {
+    "id": "index.favorites.create(userId_1)",
+    "label": "Create index userId_1 on favorites (userId:1)",
+    "operationClass": "additive",
+    "precheck": [
+      {
+        "description": "no index named userId_1 exists on favorites",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "favorites"
+        },
+        "filter": {
+          "kind": "field",
+          "field": "name",
+          "op": "$eq",
+          "value": "userId_1"
+        },
+        "expect": "notExists",
+        "object": "an index named \"userId_1\" in \"favorites\""
+      },
+      {
+        "description": "no index with the same keys and options exists on favorites",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "favorites"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "key",
+              "op": "$eq",
+              "value": {
+                "userId": 1
+              }
+            },
+            {
+              "kind": "not",
+              "expr": {
+                "kind": "field",
+                "field": "unique",
+                "op": "$eq",
+                "value": true
+              }
+            },
+            {
+              "kind": "not",
+              "expr": {
+                "kind": "field",
+                "field": "sparse",
+                "op": "$eq",
+                "value": true
+              }
+            },
+            {
+              "kind": "exists",
+              "field": "expireAfterSeconds",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "partialFilterExpression",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "wildcardProjection",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "collation",
+              "exists": false
+            }
+          ]
+        },
+        "expect": "notExists",
+        "object": "an index on { userId: 1 } in \"favorites\""
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index userId_1 on favorites",
+        "command": {
+          "kind": "createIndex",
+          "collection": "favorites",
+          "keys": [
+            {
+              "direction": 1,
+              "field": "userId"
+            }
+          ],
+          "name": "userId_1"
+        }
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "index userId_1 exists on favorites",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "favorites"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "name",
+              "op": "$eq",
+              "value": "userId_1"
+            },
+            {
+              "kind": "and",
+              "exprs": [
+                {
+                  "kind": "field",
+                  "field": "key",
+                  "op": "$eq",
+                  "value": {
+                    "userId": 1
+                  }
+                },
+                {
+                  "kind": "not",
+                  "expr": {
+                    "kind": "field",
+                    "field": "unique",
+                    "op": "$eq",
+                    "value": true
+                  }
+                },
+                {
+                  "kind": "not",
+                  "expr": {
+                    "kind": "field",
+                    "field": "sparse",
+                    "op": "$eq",
+                    "value": true
+                  }
+                },
+                {
+                  "kind": "exists",
+                  "field": "expireAfterSeconds",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "partialFilterExpression",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "wildcardProjection",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "collation",
+                  "exists": false
+                }
+              ]
+            }
+          ]
+        },
+        "expect": "exists"
+      }
+    ]
+  },
+  {
+    "id": "index.favorites.create(userId_1_slug_1)",
+    "label": "Create index userId_1_slug_1 on favorites (userId:1, slug:1)",
+    "operationClass": "additive",
+    "precheck": [
+      {
+        "description": "no index named userId_1_slug_1 exists on favorites",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "favorites"
+        },
+        "filter": {
+          "kind": "field",
+          "field": "name",
+          "op": "$eq",
+          "value": "userId_1_slug_1"
+        },
+        "expect": "notExists",
+        "object": "an index named \"userId_1_slug_1\" in \"favorites\""
+      },
+      {
+        "description": "no index with the same keys and options exists on favorites",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "favorites"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "key",
+              "op": "$eq",
+              "value": {
+                "userId": 1,
+                "slug": 1
+              }
+            },
+            {
+              "kind": "field",
+              "field": "unique",
+              "op": "$eq",
+              "value": true
+            },
+            {
+              "kind": "not",
+              "expr": {
+                "kind": "field",
+                "field": "sparse",
+                "op": "$eq",
+                "value": true
+              }
+            },
+            {
+              "kind": "exists",
+              "field": "expireAfterSeconds",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "partialFilterExpression",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "wildcardProjection",
+              "exists": false
+            },
+            {
+              "kind": "exists",
+              "field": "collation",
+              "exists": false
+            }
+          ]
+        },
+        "expect": "notExists",
+        "object": "an index on { userId: 1, slug: 1 } in \"favorites\""
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index userId_1_slug_1 on favorites",
+        "command": {
+          "kind": "createIndex",
+          "collection": "favorites",
+          "keys": [
+            {
+              "direction": 1,
+              "field": "userId"
+            },
+            {
+              "direction": 1,
+              "field": "slug"
+            }
+          ],
+          "unique": true,
+          "name": "userId_1_slug_1"
+        }
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "index userId_1_slug_1 exists on favorites",
+        "source": {
+          "kind": "listIndexes",
+          "collection": "favorites"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "name",
+              "op": "$eq",
+              "value": "userId_1_slug_1"
+            },
+            {
+              "kind": "and",
+              "exprs": [
+                {
+                  "kind": "field",
+                  "field": "key",
+                  "op": "$eq",
+                  "value": {
+                    "userId": 1,
+                    "slug": 1
+                  }
+                },
+                {
+                  "kind": "field",
+                  "field": "unique",
+                  "op": "$eq",
+                  "value": true
+                },
+                {
+                  "kind": "not",
+                  "expr": {
+                    "kind": "field",
+                    "field": "sparse",
+                    "op": "$eq",
+                    "value": true
+                  }
+                },
+                {
+                  "kind": "exists",
+                  "field": "expireAfterSeconds",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "partialFilterExpression",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "wildcardProjection",
+                  "exists": false
+                },
+                {
+                  "kind": "exists",
+                  "field": "collation",
+                  "exists": false
+                }
+              ]
+            }
+          ]
+        },
+        "expect": "exists"
+      }
+    ]
+  }
+]
