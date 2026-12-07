@@ -1,3 +1,4 @@
+import { io } from 'next/cache';
 import type {
   Adapter,
   AdapterAccount,
@@ -74,16 +75,19 @@ export function createPrismaAuthAdapter(db: PrismaDbClient = defaultDb): Adapter
         return null;
       }
 
+      await io();
       const user = await db.orm.users.where({ id }).first();
       return user ? toAdapterUser(user) : null;
     },
 
     async getUserByEmail(email) {
+      await io();
       const user = await db.orm.users.where({ email }).first();
       return user ? toAdapterUser(user) : null;
     },
 
     async getUserByAccount({ provider, providerAccountId }) {
+      await io();
       const account = await db.orm.accounts
         .where({ provider, providerAccountId })
         .include('user')
@@ -161,6 +165,7 @@ export function createPrismaAuthAdapter(db: PrismaDbClient = defaultDb): Adapter
     },
 
     async getSessionAndUser(sessionToken) {
+      await io();
       const sessionWithUser = await db.orm.sessions
         .where({ sessionToken })
         .include('user')
