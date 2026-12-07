@@ -31,13 +31,15 @@ travel-planner/
 │   ├── @types/
 │   │   └── next-auth.d.ts          # Extensão de tipos da sessão NextAuth
 │   ├── app/
+│   │   ├── (store)/                # Route group com StoreLayout + AppHeader
+│   │   │   ├── explorar/           # Rota /explorar (vitrine, filtros URL, Quick View)
+│   │   │   ├── favoritos/          # Rota /favoritos (_components, data-access, actions)
+│   │   │   ├── perfil/             # Rota /perfil (_components, data-access, actions)
+│   │   │   └── layout.tsx          # Layout compartilhado da vitrine
 │   │   ├── _components/            # Componentes da landing page (hero e galeria 3D)
 │   │   ├── api/auth/[...nextauth]/
 │   │   │   └── route.ts            # Handler GET/POST do NextAuth
-│   │   ├── dashboard/page.tsx      # Rota /dashboard (sidebar-02 + AppHeader)
-│   │   ├── favoritos/              # Rota /favoritos (_components, data-access, actions)
 │   │   ├── login/                  # Rota /login (_components com LoginSessionGate)
-│   │   ├── perfil/                 # Rota /perfil (_components, data-access, actions)
 │   │   ├── globals.css             # Tailwind v4 e tokens de tema (stone + emerald)
 │   │   ├── layout.tsx              # RootLayout (pt-BR, Inter/JetBrains_Mono, providers, Toaster)
 │   │   └── page.tsx                # Rota / (landing page)
@@ -46,12 +48,11 @@ travel-planner/
 │   │   ├── auth/                   # Botão e ícone de login com Google
 │   │   ├── cart-sheet/             # Sheet do carrinho de viagem e estado cliente
 │   │   ├── profile-sheet/          # Sheet de perfil (autenticado e visitante)
-│   │   ├── app-header.tsx          # Cabeçalho interno (Breadcrumb + HeaderUserActions)
-│   │   ├── app-sidebar.tsx         # Sidebar principal (client component)
+│   │   ├── app-header.tsx          # Cabeçalho da vitrine (logo, nav, mobile menu, user actions)
+│   │   ├── app-header-nav.tsx      # Navegação desktop da header
+│   │   ├── app-header-mobile-menu.tsx # Menu mobile da header
 │   │   ├── header-user-actions.tsx # Ações da header (CartSheet, ProfileSheet, ModeToggle)
-│   │   ├── mode-toggle.tsx         # Alternador de tema claro/escuro
-│   │   ├── search-form.tsx         # Campo de busca da sidebar
-│   │   └── version-switcher.tsx    # Seletor de versão da sidebar
+│   │   └── mode-toggle.tsx         # Alternador de tema claro/escuro
 │   ├── hooks/
 │   │   ├── use-google-auth.ts      # Hook de login/logout com Google via NextAuth
 │   │   └── use-mobile.ts           # Detecção de viewport mobile
@@ -64,14 +65,18 @@ travel-planner/
 │   │   ├── travel-item-validation.ts # Validação de itens de viagem (favoritos/carrinho)
 │   │   └── utils.ts                # Utilitários compartilhados
 │   ├── prisma/
-│   │   ├── contract.prisma         # Contrato/modelos MongoDB (11 coleções)
+│   │   ├── contract.prisma         # Contrato/modelos MongoDB (12 coleções)
 │   │   ├── contract.json / .d.ts   # Artefatos emitidos por `prisma contract emit`
-│   │   └── db.ts                   # Cliente singleton `@prisma/orm-mongo/runtime`
+│   │   ├── db.ts                   # Cliente singleton `@prisma/orm-mongo/runtime`
+│   │   ├── seed-catalog.ts         # Script de seed do catálogo (`npm run db:seed`)
+│   │   └── catalog-seed-data.json  # Dados iniciais de `catalog_items`
 │   ├── providers/
 │   │   ├── auth.tsx                # SessionProvider (NextAuth)
 │   │   └── theme-provider.tsx      # ThemeProvider (next-themes)
 │   └── services/
-│       └── cart/                   # DAL (`cart-dal.ts`) e Server Actions (`cart-actions.ts`)
+│       ├── cart/                   # DAL (`cart-dal.ts`) e Server Actions (`cart-actions.ts`)
+│       ├── catalog/                # DAL do catálogo (`catalog-dal.ts`)
+│       └── favorites/              # Server Action compartilhada (`toggle-favorite-action.ts`)
 ├── .env.example                    # Modelo de variáveis de ambiente
 ├── components.json                 # Configuração do shadcn/ui
 ├── next.config.ts                  # Configuração do Next.js, imagens e Turbopack
@@ -85,7 +90,7 @@ travel-planner/
 
 - `serverExternalPackages` externaliza pacotes do Prisma 8 (`@prisma/orm-mongo`, `@prisma/orm-family-mongo`, `@prisma/orm-target-mongo`, `@prisma/orm-framework`) e `mongodb` / `mongodb-connection-string-url`.
 - `cacheComponents: true` e `partialPrefetching: true` habilitados.
-- `images.remotePatterns` libera `https://images.unsplash.com` (galeria) e `https://lh3.googleusercontent.com` (avatares do Google).
+- `images.remotePatterns` libera `https://images.unsplash.com` (galeria/catálogo) e `https://lh3.googleusercontent.com` (avatares do Google).
 - `turbopack.rules` configurado com loader `@tailwindcss/turbopack` para `*.css`.
 - `allowedDevOrigins: ['127.0.0.1']` e `experimental.agentFeedback: true`.
 
@@ -101,8 +106,8 @@ travel-planner/
 
 ## Camadas de dados, rotas e autenticação
 
-- **Roteamento e colocation:** Next.js App Router em `src/app/` com `/`, `/login`, `/dashboard`, `/perfil`, `/favoritos` e `/api/auth/[...nextauth]`. Rotas com persistência colocam UI, DAL e Server Actions em `_components/`, `data-access/` e `actions/`; o carrinho compartilhado fica em `src/services/cart/`.
-- **Banco de dados / ORM:** Prisma 8 para MongoDB (`@prisma/orm-mongo`). O contrato em `src/prisma/contract.prisma` define 11 coleções — autenticação (`User`, `Account`, `Session`, `VerificationToken`) e domínio (`Trip`, `TripMember`, `ItineraryItem`, `Expense`, `ChecklistItem`, `Favorite`, `CartItem`) — compiladas via `npm run contract:emit` e versionadas em `migrations/app/` (`baseline`, `initial_travel_planner_schema`, `add_favorites_and_cart_items`). O cliente `db` (`src/prisma/db.ts`) usa singleton em `globalThis` fora de produção.
+- **Roteamento e colocation:** Next.js App Router em `src/app/` com `/`, `/login`, `/api/auth/[...nextauth]` e o route group `(store)` (`/explorar`, `/perfil`, `/favoritos`) compartilhando `AppHeader`. Rotas com persistência colocam UI, DAL e Server Actions em `_components/`, `data-access/` e `actions/`; serviços reutilizados entre rotas ficam em `src/services/` (`cart/`, `catalog/`, `favorites/`).
+- **Banco de dados / ORM:** Prisma 8 para MongoDB (`@prisma/orm-mongo`). O contrato em `src/prisma/contract.prisma` define 12 coleções — autenticação (`User`, `Account`, `Session`, `VerificationToken`) e domínio (`Trip`, `TripMember`, `ItineraryItem`, `Expense`, `ChecklistItem`, `Favorite`, `CartItem`, `CatalogItem`) — compiladas via `npm run contract:emit` e versionadas em `migrations/app/` (`baseline`, `initial_travel_planner_schema`, `add_favorites_and_cart_items`, `add_catalog_items`). O catálogo pode ser populado via `npm run db:seed`. O cliente `db` (`src/prisma/db.ts`) usa singleton em `globalThis` fora de produção.
 - **Autenticação e isolamento de prerender:** NextAuth v4 (`src/lib/auth.ts`) com `GoogleProvider`, `strategy: 'database'`, página customizada `/login` e adapter `createPrismaAuthAdapter(db)` (`src/lib/prisma-auth-adapter.ts`). Leituras de sessão no servidor passam por `getAuthenticatedUser` e `requireAuthenticatedUser` (`src/lib/get-authenticated-user.ts`), que chamam `await io()` (`next/cache`) + `cache()` do React para isolar o acesso ao Prisma 8 do prerender com `cacheComponents` e `partialPrefetching`.
 
 ## Documentação relacionada
