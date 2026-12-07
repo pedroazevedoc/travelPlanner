@@ -14,6 +14,7 @@ import { db } from "@/prisma/db"
 
 export interface CartActionResult {
   ok: boolean
+  requiresAuth?: boolean
   message: string
 }
 
@@ -24,7 +25,8 @@ export async function addToCartAction(
   if (!user) {
     return {
       ok: false,
-      message: "Faça login para adicionar itens ao carrinho.",
+      requiresAuth: true,
+      message: "Faça login com o Google para adicionar itens ao carrinho.",
     }
   }
 
