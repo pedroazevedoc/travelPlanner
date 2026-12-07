@@ -280,3 +280,32 @@ model CartItem {
   @@index([userId])
   @@map("cart_items")
 }
+
+model CatalogItem {
+  id                   ObjectId       @id @map("_id")
+  slug                 String         @unique
+  title                String
+  subtitle             String
+  description          String
+  imageUrl             String
+  location             Location
+  continent            String
+  itemType             TravelItemType
+  durationLabel        String
+  recommendedSeason    String
+  rating               Float
+  reviewCount          Int
+  maxGuests            Int
+  highlights           String[]
+  priceInCents         Int
+  originalPriceInCents Int?
+  currency             String
+  priceUnitLabel       String
+  isFeatured           Boolean
+  isActive             Boolean
+  +Timestamps
+
+  @@index([itemType, isActive])
+  @@index([isFeatured, isActive])
+  @@map("catalog_items")
+}
