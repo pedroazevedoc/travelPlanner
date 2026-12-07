@@ -1,50 +1,35 @@
 import { Suspense } from "react"
+import Link from "next/link"
+import { Compass } from "lucide-react"
 
+import { AppHeaderMobileMenu } from "./app-header-mobile-menu"
+import { AppHeaderNav } from "./app-header-nav"
 import {
   HeaderUserActions,
   HeaderUserActionsSkeleton,
 } from "./header-user-actions"
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "./ui/breadcrumb"
-import { Separator } from "./ui/separator"
-import { SidebarTrigger } from "./ui/sidebar"
 
-export interface AppHeaderProps {
-  currentPage?: string
-}
-
-export function AppHeader({ currentPage = "Painel" }: AppHeaderProps) {
+export function AppHeader() {
   return (
-    <header className="sticky top-0 z-10 flex h-16 shrink-0 items-center gap-2 border-b bg-background px-4">
-      <SidebarTrigger className="-ml-1" />
-      <Separator
-        orientation="vertical"
-        className="mr-2 data-vertical:h-4 data-vertical:self-auto"
-      />
-      <Breadcrumb>
-        <BreadcrumbList>
-          <BreadcrumbItem className="hidden md:block">
-            <BreadcrumbLink href="/dashboard">
-              Planejador de Viagens
-            </BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator className="hidden md:block" />
-          <BreadcrumbItem>
-            <BreadcrumbPage>{currentPage}</BreadcrumbPage>
-          </BreadcrumbItem>
-        </BreadcrumbList>
-      </Breadcrumb>
+    <header className="sticky top-0 z-20 border-b border-border/80 bg-background/80 backdrop-blur-md">
+      <div className="mx-auto flex h-[68px] max-w-[1232px] items-center px-5 sm:h-[76px] sm:px-6 lg:px-8">
+        <Link
+          href="/"
+          aria-label="Planejador de Viagens — início"
+          className="inline-flex items-center gap-2.5 text-lg font-bold tracking-tight text-foreground transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:text-xl"
+        >
+          <Compass className="size-6 shrink-0 text-primary" aria-hidden="true" />
+          <span>Planejador de Viagens</span>
+        </Link>
 
-      <div className="ml-auto">
-        <Suspense fallback={<HeaderUserActionsSkeleton />}>
-          <HeaderUserActions />
-        </Suspense>
+        <AppHeaderNav />
+
+        <div className="ml-auto flex items-center gap-2 sm:gap-3">
+          <Suspense fallback={<HeaderUserActionsSkeleton />}>
+            <HeaderUserActions />
+          </Suspense>
+          <AppHeaderMobileMenu />
+        </div>
       </div>
     </header>
   )

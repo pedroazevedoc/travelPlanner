@@ -10,19 +10,24 @@ import {
 } from "@/components/ui/empty"
 import { Separator } from "@/components/ui/separator"
 import { requireAuthenticatedUser } from "@/lib/get-authenticated-user"
-import { CURATED_CATALOG_ITEMS } from "../data-access/catalog-destinations"
+import { getActiveCatalogOffers } from "@/services/catalog/catalog-dal"
 import { getUserFavorites } from "../data-access/get-user-favorites"
 import { CatalogSuggestionCard } from "./catalog-suggestion-card"
 import { FavoriteItemCard } from "./favorite-item-card"
 
 export async function FavoritesContent() {
   const user = await requireAuthenticatedUser("/favoritos")
-  const favorites = await getUserFavorites(user.id)
+  const [favorites, catalogOffers] = await Promise.all([
+    getUserFavorites(user.id),
+    getActiveCatalogOffers(),
+  ])
+
   const favoritedSlugs = new Set(favorites.map((item) => item.slug))
   const hasFavorites = favorites.length > 0
+  const suggestedItems = catalogOffers.slice(0, 6)
 
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col gap-8">
+    <div className="flex w-full flex-col gap-8">
       <section className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-col gap-1">
@@ -53,37 +58,41 @@ export async function FavoritesContent() {
               </EmptyMedia>
               <EmptyTitle>Você ainda não salvou favoritos</EmptyTitle>
               <EmptyDescription>
-                Explore as sugestões abaixo para favoritar destinos ou
-                adicioná-los diretamente ao seu carrinho.
+                Explore as sugestões abaixo ou acesse a vitrine Explorar para
+                favoritar destinos e adicioná-los ao carrinho.
               </EmptyDescription>
             </EmptyHeader>
           </Empty>
         )}
       </section>
 
-      <Separator />
+      {suggestedItems.length > 0 ? (
+        <>
+          <Separator />
 
-      <section className="flex flex-col gap-4">
-        <div className="flex flex-col gap-1">
-          <h2 className="font-heading text-lg font-medium text-foreground">
-            Sugestões para sua próxima jornada
-          </h2>
-          <p className="text-sm text-muted-foreground">
-            Salve nos favoritos para comparar depois ou envie direto para o
-            carrinho no cabeçalho.
-          </p>
-        </div>
+          <section className="flex flex-col gap-4">
+            <div className="flex flex-col gap-1">
+              <h2 className="font-heading text-lg font-medium text-foreground">
+                Sugestões para sua próxima jornada
+              </h2>
+              <p className="text-sm text-muted-foreground">
+                Salve nos favoritos para comparar depois ou envie direto para o
+                carrinho no cabeçalho.
+              </p>
+            </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {CURATED_CATALOG_ITEMS.map((item) => (
-            <CatalogSuggestionCard
-              key={item.slug}
-              item={item}
-              isAlreadyFavorited={favoritedSlugs.has(item.slug)}
-            />
-          ))}
-        </div>
-      </section>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {suggestedItems.map((item) => (
+                <CatalogSuggestionCard
+                  key={item.slug}
+                  item={item}
+                  isAlreadyFavorited={favoritedSlugs.has(item.slug)}
+                />
+              ))}
+            </div>
+          </section>
+        </>
+      ) : null}
     </div>
   )
 }
