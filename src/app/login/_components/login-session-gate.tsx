@@ -1,11 +1,10 @@
 import { redirect } from "next/navigation"
-import { getServerSession } from "next-auth"
 
-import { authOptions } from "@/lib/auth"
 import {
   getAuthErrorMessage,
   sanitizeCallbackUrl,
 } from "@/lib/auth-redirect"
+import { getAuthenticatedUser } from "@/lib/get-authenticated-user"
 import { LoginCard } from "./login-card"
 
 export interface LoginSearchParams {
@@ -18,20 +17,15 @@ export interface LoginSessionGateProps {
 }
 
 export async function LoginSessionGate({ searchParams }: LoginSessionGateProps) {
-  const resolvedParams = await searchParams
+  const [resolvedParams, user] = await Promise.all([
+    searchParams,
+    getAuthenticatedUser(),
+  ])
+
   const callbackUrl = sanitizeCallbackUrl(resolvedParams.callbackUrl)
   const errorMessage = getAuthErrorMessage(resolvedParams.error)
 
-  let isAlreadyAuthenticated = false
-
-  try {
-    const session = await getServerSession(authOptions)
-    isAlreadyAuthenticated = Boolean(session?.user)
-  } catch {
-    isAlreadyAuthenticated = false
-  }
-
-  if (isAlreadyAuthenticated) {
+  if (user) {
     redirect(callbackUrl)
   }
 
