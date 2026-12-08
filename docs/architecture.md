@@ -81,7 +81,11 @@ travel-planner/
 │       ├── catalog/                # DAL do catálogo (`catalog-dal.ts`)
 │       ├── favorites/              # Server Action compartilhada (`toggle-favorite-action.ts`)
 │       └── trips/                  # Criação de viagem via carrinho (`create-trip-from-cart-action.ts`)
+├── .dockerignore                   # Exclusões de contexto do build Docker
 ├── .env.example                    # Modelo de variáveis de ambiente
+├── Dockerfile                      # Build multi-stage (dev + runner standalone)
+├── Makefile                        # Atalhos para Docker, Prisma 8 e qualidade
+├── compose.yaml                    # Orquestração dev (app + mongo:8 opcional)
 ├── components.json                 # Configuração do shadcn/ui
 ├── next.config.ts                  # Configuração do Next.js, imagens e Turbopack
 ├── prisma.config.ts                # Configuração do Prisma 8 e skills de agentes
@@ -92,11 +96,18 @@ travel-planner/
 
 ### `next.config.ts`
 
+- `output: "standalone"` habilitado para empacotamento mínimo na imagem Docker de produção (`runner`).
 - `serverExternalPackages` externaliza pacotes do Prisma 8 (`@prisma/orm-mongo`, `@prisma/orm-family-mongo`, `@prisma/orm-target-mongo`, `@prisma/orm-framework`) e `mongodb` / `mongodb-connection-string-url`.
 - `cacheComponents: true` e `partialPrefetching: true` habilitados.
 - `images.remotePatterns` libera `https://images.unsplash.com` (galeria/catálogo) e `https://lh3.googleusercontent.com` (avatares do Google).
 - `turbopack.rules` configurado com loader `@tailwindcss/turbopack` para `*.css`.
 - `allowedDevOrigins: ['127.0.0.1']` e `experimental.agentFeedback: true`.
+
+### Containerização (`Dockerfile`, `compose.yaml` e `Makefile`)
+
+- `Dockerfile` multi-stage sobre `node:24-slim` com estágios `deps` (cache BuildKit), `dev` (hot reload com Turbopack como usuário `node`), `builder` (`contract:emit` + `next build`) e `runner` (runtime mínimo com `.next/standalone` como usuário não-root `nextjs`).
+- `compose.yaml` executa o serviço `app` com volumes isolados para `node_modules` e `.next`, healthcheck HTTP e serviço opcional `mongo:8` sob `--profile local-db` inicializado em replica set `rs0` (requisito do Prisma 8 para transações/change streams).
+- `Makefile` padroniza comandos de container (`make up`, `up-local-db`, `db-init`, `db-seed`, `check`, `build-prod`) e atalhos locais (`dev-local`, `lint-local`, `typecheck-local`).
 
 ### `prisma.config.ts`
 
