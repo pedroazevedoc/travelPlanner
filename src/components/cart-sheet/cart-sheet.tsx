@@ -21,6 +21,7 @@ import { formatCurrencyFromCents } from "@/lib/formatters"
 import { CartEmptyState } from "./cart-empty-state"
 import { CartItemRow } from "./cart-item-row"
 import type { CartItem } from "./cart-types"
+import { CheckoutTripDialog } from "./checkout-trip-dialog"
 import { useCartState } from "./use-cart-state"
 
 export interface CartSheetProps {
@@ -30,6 +31,7 @@ export interface CartSheetProps {
 
 export function CartSheet({ initialItems = [], onCheckout }: CartSheetProps) {
   const [isOpen, setIsOpen] = useState(false)
+  const [isCheckoutOpen, setIsCheckoutOpen] = useState(false)
   const {
     items,
     hasItems,
@@ -47,7 +49,7 @@ export function CartSheet({ initialItems = [], onCheckout }: CartSheetProps) {
 
   const handleCheckoutClick = () => {
     onCheckout?.(items)
-    handleCloseSheet()
+    setIsCheckoutOpen(true)
   }
 
   const itemCountDescription = hasItems
@@ -138,6 +140,15 @@ export function CartSheet({ initialItems = [], onCheckout }: CartSheetProps) {
           <CartEmptyState onExplore={handleCloseSheet} />
         )}
       </SheetContent>
+
+      <CheckoutTripDialog
+        isOpen={isCheckoutOpen}
+        onOpenChange={setIsCheckoutOpen}
+        items={items}
+        subtotalInCents={subtotalInCents}
+        primaryCurrency={primaryCurrency}
+        onSuccess={handleCloseSheet}
+      />
     </Sheet>
   )
 }
