@@ -4,10 +4,26 @@ import { Compass } from "lucide-react"
 
 import { AppHeaderMobileMenu } from "./app-header-mobile-menu"
 import { AppHeaderNav } from "./app-header-nav"
+import { APP_HEADER_NAV_ITEMS } from "./app-header-nav-items"
 import {
   HeaderUserActions,
   HeaderUserActionsSkeleton,
 } from "./header-user-actions"
+
+function AppHeaderNavFallback() {
+  return (
+    <nav
+      aria-label="Navegação principal"
+      className="ml-10 hidden items-center gap-7 text-sm font-medium text-muted-foreground sm:flex lg:ml-14 lg:gap-8"
+    >
+      {APP_HEADER_NAV_ITEMS.map((item) => (
+        <Link key={item.href} href={item.href} className="hover:text-foreground">
+          {item.label}
+        </Link>
+      ))}
+    </nav>
+  )
+}
 
 export function AppHeader() {
   return (
@@ -22,13 +38,17 @@ export function AppHeader() {
           <span>Planejador de Viagens</span>
         </Link>
 
-        <AppHeaderNav />
+        <Suspense fallback={<AppHeaderNavFallback />}>
+          <AppHeaderNav />
+        </Suspense>
 
         <div className="ml-auto flex items-center gap-2 sm:gap-3">
           <Suspense fallback={<HeaderUserActionsSkeleton />}>
             <HeaderUserActions />
           </Suspense>
-          <AppHeaderMobileMenu />
+          <Suspense fallback={<div className="size-8 sm:hidden" />}>
+            <AppHeaderMobileMenu />
+          </Suspense>
         </div>
       </div>
     </header>
