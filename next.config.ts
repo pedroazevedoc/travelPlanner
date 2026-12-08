@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
+  output: "standalone",
   serverExternalPackages: [
     "@prisma/orm-mongo",
     "@prisma/orm-family-mongo",
