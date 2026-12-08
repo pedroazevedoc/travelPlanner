@@ -1,0 +1,42 @@
+# Git & VCS
+.git
+.gitignore
+.gitattributes
+
+# Dependências e artefatos de build/cache locais
+node_modules
+.next
+out
+build
+coverage
+*.tsbuildinfo
+next-env.d.ts
+
+# Variáveis de ambiente e segredos
+.env
+.env.*
+!.env.example
+
+# Logs e arquivos temporários
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+.DS_Store
+*.pem
+
+# Documentação e artefatos de agentes/IA
+.agents
+skills
+skills-lock.json
+prompts
+docs
+AGENTS.md
+prisma-8.md
+README.md
+LICENSE
+
+# Docker
+Dockerfile*
+compose*.yaml
+compose*.yml
+docker-compose*.yml
