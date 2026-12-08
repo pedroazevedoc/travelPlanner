@@ -35,8 +35,9 @@ prisma-8.md
 README.md
 LICENSE
 
-# Docker
+# Docker e automação
 Dockerfile*
 compose*.yaml
 compose*.yml
 docker-compose*.yml
+Makefile
