@@ -1,6 +1,6 @@
 # Architecture & Technical Decisions — `travel-planner`
 
-> Last updated: 2026-12-07
+> Last updated: 2026-12-08
 
 ## Stack
 
@@ -12,6 +12,7 @@
 | Estilização | Tailwind CSS + `@tailwindcss/turbopack` | `4.3.3` |
 | Animações | `motion` + `tw-animate-css` | `^14.14.0` / `^1.4.0` |
 | Design System | shadcn/ui (`base-nova`) + `@base-ui/react` | `^4.23.1` / `^1.9.0` |
+| Formulários e validação | `react-hook-form`, `@hookform/resolvers`, `zod` | `^7.93.0` / `^7.0.12` / `^4.6.7` |
 | Temas | `next-themes` | `^0.4.6` |
 | Ícones | `lucide-react` | `^1.85.0` |
 | Variantes de classe | `class-variance-authority`, `cn` | `^0.7.1` / `^0.5.2` |
@@ -35,6 +36,7 @@ travel-planner/
 │   │   │   ├── explorar/           # Rota /explorar (vitrine, filtros URL, Quick View)
 │   │   │   ├── favoritos/          # Rota /favoritos (_components, data-access, actions)
 │   │   │   ├── perfil/             # Rota /perfil (_components, data-access, actions)
+│   │   │   ├── viagens/            # Rota /viagens (KPIs, filtros, CRUD) e [id]/ (roteiro, checklist, despesas)
 │   │   │   └── layout.tsx          # Layout compartilhado da vitrine
 │   │   ├── _components/            # Componentes da landing page (hero e galeria 3D)
 │   │   ├── api/auth/[...nextauth]/
@@ -46,10 +48,10 @@ travel-planner/
 │   ├── components/
 │   │   ├── ui/                     # Primitivos do shadcn/ui (base-nova)
 │   │   ├── auth/                   # Botão e ícone de login com Google
-│   │   ├── cart-sheet/             # Sheet do carrinho de viagem e estado cliente
+│   │   ├── cart-sheet/             # Sheet do carrinho, estado cliente e CheckoutTripDialog
 │   │   ├── profile-sheet/          # Sheet de perfil (autenticado e visitante)
 │   │   ├── app-header.tsx          # Cabeçalho da vitrine (logo, nav, mobile menu, user actions)
-│   │   ├── app-header-nav.tsx      # Navegação desktop da header
+│   │   ├── app-header-nav.tsx      # Navegação desktop da header (`app-header-nav-items.ts`)
 │   │   ├── app-header-mobile-menu.tsx # Menu mobile da header
 │   │   ├── header-user-actions.tsx # Ações da header (CartSheet, ProfileSheet, ModeToggle)
 │   │   └── mode-toggle.tsx         # Alternador de tema claro/escuro
@@ -57,9 +59,10 @@ travel-planner/
 │   │   ├── use-google-auth.ts      # Hook de login/logout com Google via NextAuth
 │   │   └── use-mobile.ts           # Detecção de viewport mobile
 │   ├── lib/
+│   │   ├── trips/                  # Constantes (`trip-constants.ts`) e schemas Zod (`trip-schemas.ts`)
 │   │   ├── auth.ts                 # Configuração authOptions do NextAuth
 │   │   ├── auth-redirect.ts        # Sanitização de callbackUrl
-│   │   ├── formatters.ts           # Formatação de moeda/valores
+│   │   ├── formatters.ts           # Formatação de moeda, valores e datas
 │   │   ├── get-authenticated-user.ts # Helpers de sessão server-side (`await io()`)
 │   │   ├── prisma-auth-adapter.ts  # Adapter NextAuth customizado para Prisma 8 MongoDB
 │   │   ├── travel-item-validation.ts # Validação de itens de viagem (favoritos/carrinho)
@@ -76,7 +79,8 @@ travel-planner/
 │   └── services/
 │       ├── cart/                   # DAL (`cart-dal.ts`) e Server Actions (`cart-actions.ts`)
 │       ├── catalog/                # DAL do catálogo (`catalog-dal.ts`)
-│       └── favorites/              # Server Action compartilhada (`toggle-favorite-action.ts`)
+│       ├── favorites/              # Server Action compartilhada (`toggle-favorite-action.ts`)
+│       └── trips/                  # Criação de viagem via carrinho (`create-trip-from-cart-action.ts`)
 ├── .env.example                    # Modelo de variáveis de ambiente
 ├── components.json                 # Configuração do shadcn/ui
 ├── next.config.ts                  # Configuração do Next.js, imagens e Turbopack
@@ -106,7 +110,8 @@ travel-planner/
 
 ## Camadas de dados, rotas e autenticação
 
-- **Roteamento e colocation:** Next.js App Router em `src/app/` com `/`, `/login`, `/api/auth/[...nextauth]` e o route group `(store)` (`/explorar`, `/perfil`, `/favoritos`) compartilhando `AppHeader`. Rotas com persistência colocam UI, DAL e Server Actions em `_components/`, `data-access/` e `actions/`; serviços reutilizados entre rotas ficam em `src/services/` (`cart/`, `catalog/`, `favorites/`).
+- **Roteamento e colocation:** Next.js App Router em `src/app/` com `/`, `/login`, `/api/auth/[...nextauth]` e o route group `(store)` (`/explorar`, `/viagens`, `/viagens/[id]`, `/perfil`, `/favoritos`) compartilhando `AppHeader` (com navegação via `usePathname` envolvida em `<Suspense>`). Rotas com persistência colocam UI, DAL e Server Actions em `_components/`, `data-access/` e `actions/`; serviços compartilhados ficam em `src/services/` (`cart/`, `catalog/`, `favorites/`, `trips/`).
+- **Validação e formulários:** Schemas `zod` em `src/lib/trips/trip-schemas.ts` integrados a `react-hook-form` (`@hookform/resolvers`) nos diálogos de viagem, roteiro, despesas e checkout do carrinho, e reutilizados na validação server-side das Server Actions.
 - **Banco de dados / ORM:** Prisma 8 para MongoDB (`@prisma/orm-mongo`). O contrato em `src/prisma/contract.prisma` define 12 coleções — autenticação (`User`, `Account`, `Session`, `VerificationToken`) e domínio (`Trip`, `TripMember`, `ItineraryItem`, `Expense`, `ChecklistItem`, `Favorite`, `CartItem`, `CatalogItem`) — compiladas via `npm run contract:emit` e versionadas em `migrations/app/` (`baseline`, `initial_travel_planner_schema`, `add_favorites_and_cart_items`, `add_catalog_items`). O catálogo pode ser populado via `npm run db:seed`. O cliente `db` (`src/prisma/db.ts`) usa singleton em `globalThis` fora de produção.
 - **Autenticação e isolamento de prerender:** NextAuth v4 (`src/lib/auth.ts`) com `GoogleProvider`, `strategy: 'database'`, página customizada `/login` e adapter `createPrismaAuthAdapter(db)` (`src/lib/prisma-auth-adapter.ts`). Leituras de sessão no servidor passam por `getAuthenticatedUser` e `requireAuthenticatedUser` (`src/lib/get-authenticated-user.ts`), que chamam `await io()` (`next/cache`) + `cache()` do React para isolar o acesso ao Prisma 8 do prerender com `cacheComponents` e `partialPrefetching`.
 

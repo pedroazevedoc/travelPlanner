@@ -1,6 +1,6 @@
 # Planejador de Viagens (`travel-planner`)
 
-> Last updated: 2026-12-07
+> Last updated: 2026-12-08
 
 Aplicação web construída com Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, Prisma 8 (MongoDB) e NextAuth para descoberta, planejamento e organização de viagens.
 
@@ -49,6 +49,7 @@ Rotas disponíveis em desenvolvimento:
 - [http://localhost:3000](http://localhost:3000) — landing page
 - [http://localhost:3000/login](http://localhost:3000/login) — login com Google
 - [http://localhost:3000/explorar](http://localhost:3000/explorar) — vitrine do catálogo com busca, filtros e Quick View
+- [http://localhost:3000/viagens](http://localhost:3000/viagens) — minhas viagens com KPIs, filtros, CRUD e detalhes em `/viagens/[id]` (requer autenticação)
 - [http://localhost:3000/perfil](http://localhost:3000/perfil) — perfil e preferências (requer autenticação)
 - [http://localhost:3000/favoritos](http://localhost:3000/favoritos) — favoritos integrados ao carrinho (requer autenticação)
 
@@ -65,13 +66,13 @@ Rotas disponíveis em desenvolvimento:
 
 ## Estrutura principal
 
-- `src/app/` — Rotas do App Router (`/`, `/login`, `/api/auth/[...nextauth]` e route group `(store)` com `/explorar`, `/perfil`, `/favoritos`), com `_components/`, `data-access/` e `actions/` colocados por rota, layout raiz e `globals.css`.
+- `src/app/` — Rotas do App Router (`/`, `/login`, `/api/auth/[...nextauth]` e route group `(store)` com `/explorar`, `/viagens`, `/viagens/[id]`, `/perfil`, `/favoritos`), com `_components/`, `data-access/` e `actions/` colocados por rota, layout raiz e `globals.css`.
 - `src/components/` — Componentes compartilhados (`app-header.tsx`, `app-header-nav.tsx`, `app-header-mobile-menu.tsx`, `header-user-actions.tsx`, `mode-toggle.tsx`, `auth/`, `cart-sheet/`, `profile-sheet/`) e primitivos `shadcn/ui` em `src/components/ui/`.
-- `src/services/` — Serviços de domínio compartilhados (`cart/`, `catalog/` e `favorites/`).
+- `src/services/` — Serviços de domínio compartilhados (`cart/`, `catalog/`, `favorites/` e `trips/`).
 - `src/prisma/` — Contrato Prisma 8 (`contract.prisma`), artefatos emitidos, cliente singleton (`db.ts`) e seed do catálogo (`seed-catalog.ts`).
 - `src/providers/` — Providers React (`auth.tsx` e `theme-provider.tsx`).
 - `src/hooks/` — Hooks reutilizáveis (`use-google-auth.ts`, `use-mobile.ts`).
-- `src/lib/` — Configuração de autenticação (`auth.ts`), adapter Prisma (`prisma-auth-adapter.ts`), helpers de sessão server-side (`get-authenticated-user.ts`), validações e utilitários.
+- `src/lib/` — Configuração de autenticação (`auth.ts`), adapter Prisma (`prisma-auth-adapter.ts`), helpers de sessão server-side (`get-authenticated-user.ts`), schemas/constantes de viagens (`trips/`), validações e utilitários.
 - `migrations/` e `prisma.config.ts` — Migrations/snapshots e configuração do Prisma 8.
 
 ## Documentação
