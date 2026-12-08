@@ -139,7 +139,7 @@ export function CheckoutTripDialog({
 
       onOpenChange(false)
       onSuccess()
-      router.push("/viagens")
+      router.push(result.tripId ? `/viagens/${result.tripId}` : "/viagens")
       router.refresh()
     })
   })
