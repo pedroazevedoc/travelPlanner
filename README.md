@@ -6,11 +6,89 @@ Aplicação web construída com Next.js, React, TypeScript, Tailwind CSS, shadcn
 
 ## Pré-requisitos
 
-- Node.js 20+
-- npm
-- MongoDB >= 8.0 (local ou via Docker, ex.: `docker run mongo:8`)
+Escolha uma das opções abaixo para rodar o projeto:
 
-## Primeiros passos
+- **Com Docker (recomendado):** Docker Engine + Docker Compose v2+
+- **Sem Docker (local):** Node.js 24+ (para execução nativa de TypeScript no `db:seed`), npm e MongoDB >= 8.0 (Atlas ou local)
+
+## Configuração inicial (do zero)
+
+1. Clone o repositório e entre na pasta do projeto:
+
+```bash
+git clone <url-do-repositorio>
+cd travel-planner
+```
+
+2. Crie o arquivo `.env` a partir do modelo:
+
+```bash
+cp .env.example .env
+```
+
+3. Preencha as variáveis no `.env`:
+
+- `DATABASE_URL` — string de conexão do MongoDB >= 8.0 (inclua o nome do banco no path, ex.: `/travel-planner`)
+- `NODE_ENV` — ambiente (`development`)
+- `NEXTAUTH_SECRET` — segredo usado pelo NextAuth (gere com `openssl rand -base64 32`)
+- `NEXTAUTH_URL` — URL base da aplicação (`http://localhost:3000`)
+- `GOOGLE_CLIENT_ID` e `GOOGLE_CLIENT_SECRET` — credenciais OAuth do Google Cloud Console (com callback `http://localhost:3000/api/auth/callback/google`)
+
+---
+
+## Executando com Docker (Desenvolvimento)
+
+### Opção A — Usando MongoDB Atlas (padrão)
+
+Com o `DATABASE_URL` apontando para o seu cluster Atlas no `.env`, suba apenas o container da aplicação (com hot reload via Turbopack):
+
+```bash
+docker compose up --build
+```
+
+Na primeira execução, inicialize as coleções e (opcionalmente) popule o catálogo de destinos:
+
+```bash
+docker compose exec app npx prisma db init
+docker compose exec app npm run db:seed
+```
+
+### Opção B — Usando MongoDB 8 local em container (`local-db`)
+
+1. No `.env`, configure `DATABASE_URL` apontando para o serviço `mongo` do Compose (já configurado como replica set `rs0`, requisito do Prisma 8):
+
+```env
+DATABASE_URL="mongodb://mongo:27017/travel-planner?replicaSet=rs0&directConnection=true"
+```
+
+2. Suba a aplicação junto com o MongoDB 8 local:
+
+```bash
+docker compose --profile local-db up --build
+```
+
+3. Aguarde o container `mongo` ficar `healthy` e inicialize o banco e o seed:
+
+```bash
+docker compose exec app npx prisma db init
+docker compose exec app npm run db:seed
+```
+
+### Comandos úteis no ambiente Docker
+
+| Comando | Descrição |
+| --- | --- |
+| `docker compose up` | Inicia o servidor de desenvolvimento na porta `3000` |
+| `docker compose down` | Encerra os containers preservando os volumes |
+| `docker compose up --build -V` | Reconstroi a imagem e renova o volume `node_modules` após alterar `package.json` |
+| `docker compose exec app npm run contract:emit` | Reemite `contract.json` e `contract.d.ts` após editar `src/prisma/contract.prisma` |
+| `docker compose exec app npx shadcn@latest add <comp>` | Adiciona componentes `shadcn/ui` sincronizados com o host |
+| `docker compose exec app npm run lint` | Executa o ESLint dentro do container |
+| `docker build --target runner -t travel-planner:prod .` | Gera a imagem mínima de produção (`output: "standalone"`) |
+
+---
+
+## Executando localmente (sem Docker)
 
 1. Instale as dependências:
 
@@ -18,33 +96,22 @@ Aplicação web construída com Next.js, React, TypeScript, Tailwind CSS, shadcn
 npm install
 ```
 
-2. Copie o arquivo de variáveis de ambiente e preencha os valores reais:
+2. Inicialize as coleções no MongoDB e (opcionalmente) popule o catálogo inicial:
 
 ```bash
-cp .env.example .env
-```
-
-Variáveis esperadas no `.env`:
-
-- `DATABASE_URL` — string de conexão do MongoDB (`mongodb://...`)
-- `NODE_ENV` — ambiente (`development`)
-- `NEXTAUTH_SECRET` — segredo usado pelo NextAuth
-- `NEXTAUTH_URL` — URL base da aplicação (ex.: `http://localhost:3000`)
-- `GOOGLE_CLIENT_ID` e `GOOGLE_CLIENT_SECRET` — credenciais OAuth do Google
-
-3. (Opcional) Popule o catálogo inicial de destinos e ofertas no MongoDB:
-
-```bash
+npx prisma db init
 npm run db:seed
 ```
 
-4. Inicie o servidor de desenvolvimento:
+3. Inicie o servidor de desenvolvimento:
 
 ```bash
 npm run dev
 ```
 
-Rotas disponíveis em desenvolvimento:
+---
+
+## Rotas disponíveis em desenvolvimento
 
 - [http://localhost:3000](http://localhost:3000) — landing page
 - [http://localhost:3000/login](http://localhost:3000/login) — login com Google
