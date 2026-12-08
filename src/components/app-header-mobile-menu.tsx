@@ -15,7 +15,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet"
 import { cn } from "@/lib/utils"
-import { APP_HEADER_NAV_ITEMS } from "./app-header-nav"
+import { APP_HEADER_NAV_ITEMS } from "./app-header-nav-items"
 
 export function AppHeaderMobileMenu() {
   const pathname = usePathname()
